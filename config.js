@@ -30,6 +30,11 @@ window.CONFIG = {
   skill_cd_mage: { value: 8, min: 1, max: 30, step: 0.5 },     // mage 화염 폭발
   skill_star_bonus: { value: 0.25, min: 0, max: 1, step: 0.05 }, // skill power added per star above ★2
   survive_exp_bonus: { value: 0.1, min: 0, max: 1, step: 0.05 }, // extra EXP (leader and units) when every ally survives a win
+  daily_free_gems: { value: 20, min: 0, max: 500, step: 5 },     // guild daily shop: free gems per claim
+  daily_free_gold: { value: 200, min: 0, max: 100000, step: 50 }, // guild daily shop: free gold per claim
+  daily_free_meat: { value: 10, min: 0, max: 100, step: 1 },      // guild daily shop: free meat per claim (may go over the meat cap)
+  daily_free_max: { value: 2, min: 1, max: 10, step: 1 },         // guild daily shop: claims per free item per day
+  meat_regen_sec: { value: 60, min: 10, max: 600, step: 10 },    // seconds to regain 1 meat
   melee_range: { value: 45, min: 20, max: 80, step: 1 },      // px between centers where melee units start hitting
   unit_exp_per_gold: { value: 2, min: 0.1, max: 5, step: 0.05 }, // unit EXP = gold × this (level need and win reward)
   stage_gold_start: { value: 100, min: 1, max: 5000, step: 10 },                   // win gold at the first stage
