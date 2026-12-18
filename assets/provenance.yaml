@@ -1,0 +1,80 @@
+# Where each file came from, one entry per file. The door brought these files in as they
+# were, so each one's origin is unknown until you say: ai (with tool), you, cc0, licensed.
+# - path: index.html         # relative to this game's folder
+#   sha256: <its hash>       # the bytes it came in with
+#   origin: unknown          # ai | bought | cc0 | you | outsourced | template | plugin | licensed | code | unknown
+- path: .omc/state/subagent-tracking.json
+  sha256: 132dba22e28997df527de8f4f32129f138bbd87df306973f74e3f507119ac73a
+  origin: unknown
+- path: f1_lobby.png
+  sha256: c0efdcb4332353231d88719a4a5e7ee793ca7b62ab464242d1e81e6cd78cbbaa
+  origin: unknown
+- path: f2_chap.png
+  sha256: 7442d48e26203d865d6666b87245bd38d838a3863b1f4ab844b6aa12765246fb
+  origin: unknown
+- path: f3_info.png
+  sha256: b28865900133252e8b9c4c3c76d2d7aa2d03848d74038b2c0dc2ceecba590cbd
+  origin: unknown
+- path: f4_result.png
+  sha256: e592fdd55980a2f5b0bdc91ca2cb0030599e6ac6fa647b9483ed2e6f8afc7c33
+  origin: unknown
+- path: index.html
+  sha256: 5e78b601b716e2ce0edadba817e6278647732ae5b3ec793f59bb2fc4a8afd1e6
+  origin: unknown
+- path: kb/.omc/state/subagent-tracking.json
+  sha256: ab682dca91fef7d6f444f407b4f927e7951398a79e03106eb3a35c5b512830f7
+  origin: unknown
+- path: kb/account.md
+  sha256: bce2e51ce06c0196f06dfa5a61c80da0348eeb70d95df5850329904d98da8b7d
+  origin: unknown
+- path: kb/balance.md
+  sha256: 8824b45632962b003e234fff7ba1de9faca679613c4e08e548aa950493c85928
+  origin: unknown
+- path: kb/battle.md
+  sha256: 46cda2c9a93738d5a0007e50f98e6bc56464648b2c2271757018f07405887e51
+  origin: unknown
+- path: kb/crafting.md
+  sha256: 574fc760f918244f30dd1b6da0b8829f9e4e43db56d8494ee0e80de4a6986664
+  origin: unknown
+- path: kb/decisions-log.md
+  sha256: 43a19797d3d215d82117d82e1d0b7097b2f27d7e0ee6a99c7bb955fedd70a8a2
+  origin: unknown
+- path: kb/deploy.md
+  sha256: 0d22462dfcc81187de4ee10bd32cb076c23706e2f1ffb5baff9a1731bd0b0b7c
+  origin: unknown
+- path: kb/growth.md
+  sha256: cb8cbcba3627dbdad82c3bd7d9f01613ab14bf8f0af100a7897592bf973cc15d
+  origin: unknown
+- path: kb/index.md
+  sha256: e801ece0f3bfc04ff0c9fdf5e49e4e35bfda63fd35732e9f5dc7a73ed15edeac
+  origin: unknown
+- path: kb/open-questions.md
+  sha256: 4a202c432efb4e581a9017c38d939208be63fca690f8bfb90d969cf2dc999e80
+  origin: unknown
+- path: kb/overview.md
+  sha256: 4b4bfd0dfdf133de53d902e3aaf71b9b219f1378e506b73ad9a599254fcab6f8
+  origin: unknown
+- path: kb/stages.md
+  sha256: a8b793cf2c073d236abcff2ce7e3677a20cde92e5c6c8d5f9ff184b53b742c43
+  origin: unknown
+- path: kb/summon-and-guild.md
+  sha256: 8c85d89f248c909e0664cd2a6dd869363984f0d6de044d2bad7b311ef76b2be7
+  origin: unknown
+- path: kb/ui-rules.md
+  sha256: f8b5960898e59978dbd0246e403d6eeae4da53c90670b3853f51f33fd3764ace
+  origin: unknown
+- path: assets/fonts/Galmuri11.woff2
+  sha256: f467d1b10e6b88dfa8399c9f93b38c7643e050abfe4fc15800ac0b000f5a57d6
+  origin: licensed
+  source: npm galmuri 2.40.3 (https://github.com/quiple/galmuri)
+  licence: SIL Open Font License 1.1 (assets/fonts/Galmuri-OFL.txt)
+- path: assets/fonts/Galmuri11-Bold.woff2
+  sha256: 8643094f395aa2dbad6bc4385cc043314801eaec2e759d549435ec8ac4f2d078
+  origin: licensed
+  source: npm galmuri 2.40.3 (https://github.com/quiple/galmuri)
+  licence: SIL Open Font License 1.1 (assets/fonts/Galmuri-OFL.txt)
+- path: assets/fonts/Galmuri-OFL.txt
+  sha256: 86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1
+  origin: licensed
+  source: npm galmuri 2.40.3, the font's licence text
+  licence: SIL Open Font License 1.1
