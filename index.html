@@ -462,11 +462,11 @@ const KEY='collect_rpg_save_v1';
 // 그때는 메모리에만 저장한다 (새로고침하면 처음부터)
 const store=(()=>{try{const ls=window.localStorage;ls.getItem(KEY);return ls}
   catch(e){console.warn('localStorage 사용 불가, 진행 상황이 저장되지 않습니다:',e.message);const m={};return {getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
-let S=JSON.parse(store.getItem(KEY)||'null')||{gold:500,gems:300,units:{u1:{id:'rookie',lv:1}},nextUid:2,party:['u1'],cleared:-1,v:2};
-if(!S.v){ // 챕터당 5스테이지 시절 세이브 → 클리어한 챕터 비율대로 옮김
-  const c=Math.floor((S.cleared+1)/5),part=(S.cleared+1)%5;
-  S.cleared=c>=CHAPTERS.length?LAST:START[c]+Math.floor(part/5*LEN[c])-1; S.v=2;
-}
+// 저장 데이터 버전: 규칙이 크게 바뀌어 예전 저장과 맞지 않으면 이 숫자를 올린다. 다른 버전의 저장은 버리고 처음부터 시작한다
+const SAVE_VERSION=3;
+let S=(()=>{let o=null;try{o=JSON.parse(store.getItem(KEY)||'null')}catch(e){}
+  if(o&&o.ver!==SAVE_VERSION){console.info(`저장 데이터 버전 ${o.ver||'없음'} → ${SAVE_VERSION}: 초기화합니다`);store.removeItem(KEY);o=null}
+  return o||{ver:SAVE_VERSION,gold:500,gems:300,units:{u1:{id:'rookie',lv:1}},nextUid:2,party:['u1'],cleared:-1}})();
 S.stars=S.stars||{}; // 스테이지별 최고 별 개수
 // 용병은 개체 단위로 보유한다 (같은 용병 여러 명 가능). units: {uid:{id,lv,pb}}, 파티·진형은 uid로 가리킨다
 const newUnit=id=>{const u='u'+S.nextUid++;S.units[u]={id,lv:1};return u};
