@@ -10,16 +10,25 @@ window.CONFIG = {
   boss_hp: { value: 2.2, min: 1, max: 5, step: 0.1 },      // boss HP multiplier
   boss_atk: { value: 1.5, min: 1, max: 3, step: 0.1 },     // boss attack multiplier
   pity: { value: 70, min: 10, max: 200, step: 1 },         // summons until the banner's goal is certain
+  unit_body: { value: 0.65, min: 0.3, max: 1.2, step: 0.05 }, // same-side spacing box: 1 = old size, lower = units may overlap more
   unit_size: { value: 0.75, min: 0.4, max: 1.2, step: 0.05 }, // battle sprite size multiplier (1 = original 2.8x)
   lv_cost_start: { value: 20, min: 1, max: 1000, step: 1 },                // gold for ★1 Lv.1→2 (geometric curve start)
   lv_cost_end: { value: 1000000, min: 10000, max: 10000000, step: 10000 },  // gold for ★1 Lv.199→200 (geometric curve end)
   lv_cost_star_mul: { value: 1.25, min: 1, max: 3, step: 0.05 },           // cost multiplier ★1→★2 and ★2→★3
   lv_cost_mul_4: { value: 1.5, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★3→★4
   lv_cost_mul_5: { value: 1.5, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★4→★5
-  star1_atk: { value: 3, min: 0, max: 10, step: 1 },          // ★1 attack gained per level
-  star1_def: { value: 1, min: 0, max: 5, step: 0.5 },         // ★1 defense gained per level
-  promo1_bonus_min: { value: 15, min: 0, max: 100, step: 1 },  // permanent attack bonus when promoting ★1→★2 at Lv.30
-  promo1_bonus_max: { value: 100, min: 0, max: 500, step: 5 }, // ... at Lv.200 (linear in between)
+  star1_atk: { value: 3, min: 0, max: 20, step: 0.5 },        // attack gained per level at ★1 (warrior; other classes by base-stat ratio)
+  star1_def: { value: 1, min: 0, max: 10, step: 0.5 },        // defense gained per level at ★1
+  star2_atk: { value: 4, min: 0, max: 20, step: 0.5 },        // ... at ★2
+  star2_def: { value: 1.5, min: 0, max: 10, step: 0.5 },
+  star3_atk: { value: 5, min: 0, max: 20, step: 0.5 },        // ... at ★3
+  star3_def: { value: 2, min: 0, max: 10, step: 0.5 },
+  star4_atk: { value: 6, min: 0, max: 20, step: 0.5 },        // ... at ★4
+  star4_def: { value: 2.5, min: 0, max: 10, step: 0.5 },
+  star5_atk: { value: 7, min: 0, max: 20, step: 0.5 },        // ... at ★5
+  star5_def: { value: 3, min: 0, max: 10, step: 0.5 },
+  hp_per_atk: { value: 10, min: 2, max: 30, step: 1 },        // HP gained per level = attack gained per level × this
+  promo_lv_per_atk: { value: 2, min: 1, max: 10, step: 1 }, // promotion (★1→★2 and ★2→★3): +1 permanent attack per this many levels at promotion
   hire2_price: { value: 20000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
   relic_shard_per_fail: { value: 1, min: 1, max: 20, step: 1 },  // relic shards from a failed 초월 아이템 summon
   relic_shard_price: { value: 200, min: 10, max: 1000, step: 10 }, // relic shards for one chosen 초월 아이템 at the guild
@@ -28,6 +37,7 @@ window.CONFIG = {
   skill_cd_rogue: { value: 7, min: 1, max: 30, step: 0.5 },    // rogue 연속 베기
   skill_cd_archer: { value: 7, min: 1, max: 30, step: 0.5 },   // archer 화살비
   skill_cd_mage: { value: 8, min: 1, max: 30, step: 0.5 },     // mage 화염 폭발
+  skill_stun_sec: { value: 1, min: 0, max: 5, step: 0.25 }, // squire 방패 돌진: stun on the target (no action, no movement)
   skill_star_bonus: { value: 0.25, min: 0, max: 1, step: 0.05 }, // skill power added per star above ★2
   survive_exp_bonus: { value: 0.1, min: 0, max: 1, step: 0.05 }, // extra EXP (leader and units) when every ally survives a win
   daily_free_gems: { value: 20, min: 0, max: 500, step: 5 },     // guild daily shop: free gems per claim
