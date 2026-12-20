@@ -592,12 +592,12 @@ const maxLv=c=>200;
 const TIER0=[0,200,400,600,800],totLv=(c,lv)=>TIER0[c.star-1]+lv;
 const GROW=[[1,2],[200,6.56],[400,9.09],[600,20.2],[800,37.7],[1000,64.4]]; // [누적 레벨, 능력치 배율] 사이는 직선
 const lerpT=(T,t)=>{for(let i=1;i<T.length;i++){const[a,x]=T[i-1],[b,y]=T[i];if(t<=b)return x+(y-x)*(t-a)/(b-a)}return T.at(-1)[1]},growM=t=>lerpT(GROW,t);
-// 전직은 Lv.30, 마스터는 Lv.80부터 가능. 올릴 때 영구 공격력 보너스(고정 수치), 더해지고 조합 뒤에도 유지:
+// 전직은 Lv.40(promo_lv_1), 마스터는 Lv.80(promo_lv_2)부터 가능. 올릴 때 영구 공격력 보너스(고정 수치), 더해지고 조합 뒤에도 유지:
 // 전직·마스터 보너스(영구 공격력): 전직하는 순간의 레벨 2마다 +1 (promo_lv_per_atk). 전직서로 일찍 전직해도 그 레벨만큼 받는다 (Lv.4 → +2)
 // ★2 때 받은 보너스는 ★3 마스터 때 그대로 이어지고, 그 위에 ★2 레벨 보너스를 더한다
 const PB2=lv=>Math.floor(lv/tune.promo_lv_per_atk);
 const canPromo=uid=>{const o=S.units[uid],c=o&&BYID[o.id];return !!(c&&c.star<=2&&NEXT(c).length&&(o.lv>=promoLv(c)||(c.star===1&&S.items.job>0)))}; // 신전에서 지금 전직(★1)·마스터(★2)할 수 있는가
-const promoLv=c=>c.star===1?30:80,PB_MIN=c=>PB2(promoLv(c)),PB_MAX=c=>PB2(maxLv(c)),
+const promoLv=c=>c.star===1?tune.promo_lv_1:tune.promo_lv_2,PB_MIN=c=>PB2(promoLv(c)),PB_MAX=c=>PB2(maxLv(c)),
   promoBonus=(c,lv)=>PB2(lv);
 const NEXT=c=>c.star>2?[]:CHARS.filter(x=>x.star===c.star+1&&(c.star===1||x.cls===c.cls)); // 신입은 2성 5종 중 하나, 2성은 같은 직업 3성 두 갈래
 // 4·5성은 조합으로만 얻는다: 조합서(모집에서 나옴) + 최대 레벨 재료 용병. 칸마다 들어갈 수 있는 용병 목록
@@ -929,8 +929,8 @@ function renderTemple(){
   if(!tmSel){ // 고르기 전 안내: 무엇이 무엇이 되는지(칩 →), 보너스 범위(막대), 고르라는 화살표
     const sN=n=>`<span style="color:var(--s${n})">★${n}</span>`; // 별 n개 대신 ★n으로 짧게
     const ch=t=>`<span class="chip">${t}</span>`,ar='<span class="arr">▶</span>',bar=(a,b)=>`<div class="tgBar">영구 공격력 보너스<i></i><div><span>Lv.${a[0]} <b>+${a[1]}</b></span><span>Lv.${b[0]} <b>+${b[1]}</b></span></div></div>`;
-    const G={job:['전직',[ch(`${sN(1)} 신입`),ch('Lv.30 이상'),ar,ch(`${sN(2)} 용병`)],bar([30,PB_MIN(BYID.rookie)],[200,PB_MAX(BYID.rookie)])],
-      master:['마스터',[ch(`${sN(2)} 용병`),ch('Lv.80 이상'),ar,ch(`${sN(3)} 두 갈래 중 하나`)],bar([promoLv(BYID.merc),PB_MIN(BYID.merc)],[200,PB_MAX(BYID.merc)])],
+    const G={job:['전직',[ch(`${sN(1)} 신입`),ch(`Lv.${promoLv(BYID.rookie)} 이상`),ar,ch(`${sN(2)} 용병`)],bar([promoLv(BYID.rookie),PB_MIN(BYID.rookie)],[200,PB_MAX(BYID.rookie)])],
+      master:['마스터',[ch(`${sN(2)} 용병`),ch(`Lv.${promoLv(BYID.merc)} 이상`),ar,ch(`${sN(3)} 두 갈래 중 하나`)],bar([promoLv(BYID.merc),PB_MIN(BYID.merc)],[200,PB_MAX(BYID.merc)])],
       craft:['조합',[ch('조합서'),ch('재료'),ar,ch(`${sN(4)} 용병`)],''],
       trans:['초월',[ch('초월서'),ch(`${sN(4)} 용병`),ch('초월 아이템'),ar,ch(`${sN(5)} 용병`)],'']}[ttab];
     sel.innerHTML=`<div class="tmGuide"><div class="tgT">${G[0]}</div><div class="flow">${G[1].join('')}</div>${G[2]}<div class="tgPick">카드 선택 ▶▶</div></div>`;return}
@@ -1176,11 +1176,11 @@ const eBase=k=>({...CLS[ENEMY[k].cls],...EMOD[ENEMY[k].cls]});
 function compStr(comp,s,l,f){const W=CLS.warrior;let H=0,D=0;for(const [k,m] of comp){const b=eBase(k);H+=starStat('hp',s,l)*b.hp/W.hp*m.hp*(b.hpM||1)*f;D+=starStat('atk',s,l)*b.atk/W.atk*m.atk*f*b.spd/100}return Math.sqrt(H*D)}
 // 예전 세기 곡선(enemyP, enemy_power_mult 포함)의 세기: 목표 곡선의 기준점(1-1과 각 챕터 보스 앞 스테이지)으로만 쓴다
 function oldStr(i){const p=enemyP(i);let H=0,D=0;for(const [k,m] of enemyComp(i)){const b=eBase(k);H+=70/120*eStat('hp',p)*m.hp*(b.hpM||1);D+=9/12*eStat('atk',p)*m.atk*b.spd/100}return Math.sqrt(H*D)}
-const tgMemo={},slMemo={},tKey=()=>['enemy_power_mult','boss_step','chapter_start','stage_step_max','boss_hp','boss_atk','early_ease','early_stages'].map(k=>tune[k]).join()+[2,3,4,5].map(t=>['hp','atk'].map(k=>tune['star'+t+'_base_'+k])).join()+[1,2,3,4,5].map(t=>INC('hp',t)+','+INC('atk',t)).join();
+const tgMemo={},slMemo={},tKey=()=>['enemy_power_mult','boss_step','chapter_start','stage_step_max','boss_hp','boss_atk','early_ease','early_stages','ch9_first',...[1,2,3,4,5,6,7,8].map(c=>'boss_str_'+c)].map(k=>tune[k]).join()+[2,3,4,5].map(t=>['hp','atk'].map(k=>tune['star'+t+'_base_'+k])).join()+[1,2,3,4,5].map(t=>INC('hp',t)+','+INC('atk',t)).join();
 // 스테이지별 목표 세기 (kb/balance.md 스테이지 곡선): 챕터 안은 일정 비율로 오르고(최대 stage_step_max배),
 // 보스는 앞 스테이지 × boss_step, 새 챕터 첫 스테이지는 이전 보스 × chapter_start
 function stageTargets(){const key=tKey();if(tgMemo[key])return tgMemo[key];const t=[];
-  for(let c=0;c<9;c++){const a=START[c],L=LEN[c],end=oldStr(a+L-2);let st=c?t[a-1]*tune.chapter_start:oldStr(0);
+  for(let c=0;c<9;c++){const a=START[c],L=LEN[c],end=c<8?tune['boss_str_'+(c+1)]/tune.boss_step:oldStr(a+L-2);let st=c===8?tune.ch9_first:c?t[a-1]*tune.chapter_start:oldStr(0); // 1~8챕터 보스는 성장 한계 표(kb/balance.md)에 맞춘 고정 세기, 9-1은 ★5 Lv.200이 못 깨는 세기
     st=Math.max(st,end/Math.pow(tune.stage_step_max*0.99,L-2)); // 한 칸 상승이 상한을 넘지 않게 시작점을 올린다 (0.99: 능력치 반올림 여유)
     const r=Math.pow(end/st,1/(L-2));for(let k=0;k<L-1;k++)t.push(st*Math.pow(r,k));t.push(t.at(-1)*tune.boss_step)}
   const E=Math.round(tune.early_stages);for(let k=0;k<E;k++)t[k]*=Math.pow(tune.early_ease,(E-k)/E); // 1-1~1-E는 더 약하게 (1-1이 early_ease배, 1-(E+1)부터 원래 곡선)

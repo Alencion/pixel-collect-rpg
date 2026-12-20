@@ -30,6 +30,17 @@ window.CONFIG = {
   stage_step_max: { value: 1.25, min: 1.05, max: 2, step: 0.01 }, // enemy strength may rise at most this much from one stage to the next in a chapter (kb/balance.md)
   boss_step: { value: 1.45, min: 1, max: 3, step: 0.05 }, // a boss stage is this many times the stage before it
   chapter_start: { value: 0.5, min: 0.2, max: 1, step: 0.05 }, // a chapter's first stage is this many times the previous boss
+  boss_str_1: { value: 4800, min: 500, max: 200000, step: 100 }, // chapter 1 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_2: { value: 11600, min: 500, max: 200000, step: 100 }, // chapter 2 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_3: { value: 21700, min: 500, max: 200000, step: 100 }, // chapter 3 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_4: { value: 35600, min: 500, max: 200000, step: 100 }, // chapter 4 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_5: { value: 35000, min: 500, max: 200000, step: 100 }, // chapter 5 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_6: { value: 34500, min: 500, max: 200000, step: 100 }, // chapter 6 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_7: { value: 39600, min: 500, max: 200000, step: 100 }, // chapter 7 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_8: { value: 41500, min: 500, max: 200000, step: 100 }, // chapter 8 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  ch9_first: { value: 46400, min: 1000, max: 300000, step: 100 }, // stage 9-1 strength: above what a no-gear star-5 Lv.200 party can beat
+  promo_lv_1: { value: 40, min: 1, max: 200, step: 1 }, // a star-1 rookie can be promoted from this level
+  promo_lv_2: { value: 80, min: 1, max: 200, step: 1 }, // a star-2 mercenary can be mastered from this level
   early_ease: { value: 0.45, min: 0.1, max: 1, step: 0.05 }, // stage 1-1 is this many times the normal curve, easing back to it by 1-(early_stages+1)
   early_stages: { value: 5, min: 0, max: 10, step: 1 }, // how many of the first stages are eased
   enemy_power_mult: { value: 1.2, min: 0.5, max: 4, step: 0.05 }, // enemy strength past the ★1 range: 1 up to ★1 Lv.200, rising to this by ★2 Lv.200 and staying there
