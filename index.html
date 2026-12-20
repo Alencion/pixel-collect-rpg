@@ -699,7 +699,7 @@ const questNow=()=>QUESTS[S.q||0];
 // 퀘스트가 시키는 행동은 무료: 해당 스테이지 고기, 신입 고용, 레벨업(Lv.10 될 때까지), 골드 던전 입장권
 const qFree=(k,i)=>{const q=questNow();if(!q||q.ok())return false;const t=q.t;
   if(k==='stage')return (t==='첫 전투'&&i===0)||(t==='숲 더 깊이'&&i<=2&&i===S.cleared+1)||(t==='숲 너머'&&i<=4&&i===S.cleared+1)||(t==='숲의 보스'&&i===START[0]+LEN[0]-1);
-  return (k==='hire'&&(t==='신입 고용'||t==='파티 6명'))||(k==='lv'&&t==='레벨업')||(k==='dg'&&t==='골드 던전')};
+  return (k==='hire'&&t==='신입 고용')||(k==='lv'&&t==='레벨업')||(k==='dg'&&t==='골드 던전')};
 // 퀘스트 안내: 글 대신 지금 눌러야 할 곳을 반짝인다. [화면, 선택자] 또는 [화면, 선택자, 들어 있는 글자]. 해당 화면이 아니면 [뒤로]가 반짝인다
 // 목표 스테이지에서 졌고 골드로 레벨을 올릴 수 있으면 먼저 용병단 레벨업으로 안내한다
 const canLv=k=>{const o=S.units[k],c=BYID[o.id];return o.lv<maxLv(c)&&S.gold>=lvCost(c,o.lv)};
