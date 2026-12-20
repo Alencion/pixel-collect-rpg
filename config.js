@@ -27,6 +27,24 @@ window.CONFIG = {
   star4_def: { value: 2.5, min: 0, max: 10, step: 0.5 },
   star5_atk: { value: 7, min: 0, max: 20, step: 0.5 },        // ... at ★5
   star5_def: { value: 3, min: 0, max: 10, step: 0.5 },
+  stage_step_max: { value: 1.25, min: 1.05, max: 2, step: 0.01 }, // enemy strength may rise at most this much from one stage to the next in a chapter (kb/balance.md)
+  boss_step: { value: 1.45, min: 1, max: 3, step: 0.05 }, // a boss stage is this many times the stage before it
+  chapter_start: { value: 0.5, min: 0.2, max: 1, step: 0.05 }, // a chapter's first stage is this many times the previous boss
+  early_ease: { value: 0.45, min: 0.1, max: 1, step: 0.05 }, // stage 1-1 is this many times the normal curve, easing back to it by 1-(early_stages+1)
+  early_stages: { value: 5, min: 0, max: 10, step: 1 }, // how many of the first stages are eased
+  enemy_power_mult: { value: 1.2, min: 0.5, max: 4, step: 0.05 }, // enemy strength past the ★1 range: 1 up to ★1 Lv.200, rising to this by ★2 Lv.200 and staying there
+  star2_base_hp: { value: 1000, min: 100, max: 50000, step: 50 },   // ★2 Lv.1 warrior HP (other classes by base-stat ratio)
+  star2_base_atk: { value: 80, min: 10, max: 5000, step: 5 },  // ★2 Lv.1 warrior attack
+  star2_base_def: { value: 40, min: 5, max: 3000, step: 5 },   // ★2 Lv.1 warrior defense
+  star3_base_hp: { value: 2500, min: 100, max: 50000, step: 50 },   // ★3 Lv.1 warrior HP (other classes by base-stat ratio)
+  star3_base_atk: { value: 200, min: 10, max: 5000, step: 5 },  // ★3 Lv.1 warrior attack
+  star3_base_def: { value: 80, min: 5, max: 3000, step: 5 },   // ★3 Lv.1 warrior defense
+  star4_base_hp: { value: 4000, min: 100, max: 50000, step: 50 },   // ★4 Lv.1 warrior HP (other classes by base-stat ratio)
+  star4_base_atk: { value: 400, min: 10, max: 5000, step: 5 },  // ★4 Lv.1 warrior attack
+  star4_base_def: { value: 175, min: 5, max: 3000, step: 5 },   // ★4 Lv.1 warrior defense
+  star5_base_hp: { value: 7000, min: 100, max: 50000, step: 50 },   // ★5 Lv.1 warrior HP (other classes by base-stat ratio)
+  star5_base_atk: { value: 700, min: 10, max: 5000, step: 5 },  // ★5 Lv.1 warrior attack
+  star5_base_def: { value: 300, min: 5, max: 3000, step: 5 },   // ★5 Lv.1 warrior defense
   hp_per_atk: { value: 10, min: 2, max: 30, step: 1 },        // HP gained per level = attack gained per level × this
   promo_lv_per_atk: { value: 2, min: 1, max: 10, step: 1 }, // promotion (★1→★2 and ★2→★3): +1 permanent attack per this many levels at promotion
   hire2_price: { value: 20000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
