@@ -12,7 +12,7 @@ window.CONFIG = {
   pity: { value: 70, min: 10, max: 200, step: 1 },         // summons until the banner's goal is certain
   unit_body: { value: 0.65, min: 0.3, max: 1.2, step: 0.05 }, // same-side spacing box: 1 = old size, lower = units may overlap more
   unit_size: { value: 0.75, min: 0.4, max: 1.2, step: 0.05 }, // battle sprite size multiplier (1 = original 2.8x)
-  lv_cost_start: { value: 20, min: 1, max: 1000, step: 1 },                // gold for ★1 Lv.1→2 (geometric curve start)
+  lv_cost_start: { value: 92, min: 1, max: 1000, step: 1 },                // gold for ★1 Lv.1→2 (geometric curve start)
   lv_cost_end: { value: 1000000, min: 10000, max: 10000000, step: 10000 },  // gold for ★1 Lv.199→200 (geometric curve end)
   lv_cost_star_mul: { value: 1.25, min: 1, max: 3, step: 0.05 },           // cost multiplier ★1→★2 and ★2→★3
   lv_cost_mul_4: { value: 1.5, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★3→★4
@@ -41,6 +41,7 @@ window.CONFIG = {
   ch9_first: { value: 46400, min: 1000, max: 300000, step: 100 }, // stage 9-1 strength: above what a no-gear star-5 Lv.200 party can beat
   promo_lv_1: { value: 40, min: 1, max: 200, step: 1 }, // a star-1 rookie can be promoted from this level
   promo_lv_2: { value: 80, min: 1, max: 200, step: 1 }, // a star-2 mercenary can be mastered from this level
+  roster_max: { value: 50, min: 6, max: 500, step: 1 }, // roster size shown as (n/max) in 용병단; display only, nothing blocks hiring past it yet
   early_ease: { value: 0.45, min: 0.1, max: 1, step: 0.05 }, // stage 1-1 is this many times the normal curve, easing back to it by 1-(early_stages+1)
   early_stages: { value: 5, min: 0, max: 10, step: 1 }, // how many of the first stages are eased
   enemy_power_mult: { value: 1.2, min: 0.5, max: 4, step: 0.05 }, // enemy strength past the ★1 range: 1 up to ★1 Lv.200, rising to this by ★2 Lv.200 and staying there
@@ -58,7 +59,7 @@ window.CONFIG = {
   star5_base_def: { value: 300, min: 5, max: 3000, step: 5 },   // ★5 Lv.1 warrior defense
   hp_per_atk: { value: 10, min: 2, max: 30, step: 1 },        // HP gained per level = attack gained per level × this
   promo_lv_per_atk: { value: 2, min: 1, max: 10, step: 1 }, // promotion (★1→★2 and ★2→★3): +1 permanent attack per this many levels at promotion
-  hire2_price: { value: 20000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
+  hire2_price: { value: 10000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
   relic_shard_per_fail: { value: 1, min: 1, max: 20, step: 1 },  // relic shards from a failed 초월 아이템 summon
   relic_shard_price: { value: 200, min: 10, max: 1000, step: 10 }, // relic shards for one chosen 초월 아이템 at the guild
   skill_cd_warrior: { value: 6, min: 1, max: 30, step: 0.5 },  // skill cooldown (s): warrior 강타
@@ -76,7 +77,7 @@ window.CONFIG = {
   meat_regen_sec: { value: 60, min: 10, max: 600, step: 10 },    // seconds to regain 1 meat
   melee_range: { value: 45, min: 20, max: 80, step: 1 },      // px between centers where melee units start hitting
   unit_exp_per_gold: { value: 2, min: 0.1, max: 5, step: 0.05 }, // unit EXP = gold × this (level need and win reward)
-  stage_gold_start: { value: 125, min: 1, max: 5000, step: 10 },                   // win gold at the first stage
+  stage_gold_start: { value: 300, min: 1, max: 5000, step: 10 },                   // win gold at the first stage
   stage_exp_per_gold: { value: 0.5, min: 0.1, max: 2, step: 0.05 },              // unit EXP won = stage gold × this (1-1: 100 gold → 50 EXP)
   stage_gold_end: { value: 20000, min: 1000, max: 1000000, step: 1000 },    // win gold at the last stage (geometric in between)
   leader_exp_first: { value: 10, min: 1, max: 100, step: 1 },     // leader EXP for winning stage 1-1
