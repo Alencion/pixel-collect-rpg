@@ -187,7 +187,10 @@ canvas#bt{border:3px solid var(--trim);box-shadow:0 0 0 3px var(--ink)}
 /* 로비: 가운데 파티, 아래 왼쪽 아이콘 버튼 넷(용병단·소환·신전·길드), 아래 오른쪽 모험 */
 #lobby:not(.hidden){position:relative;display:flex;flex-direction:column;min-height:520px}
 #reset{position:absolute;top:10px;right:10px;margin:0}
-@keyframes guidePulse{0%,100%{box-shadow:0 0 0 3px #ffd84a,0 0 14px 4px #ffd84a99}50%{box-shadow:0 0 0 3px #fff6c0,0 0 24px 10px #ffd84acc}}.guide{animation:guidePulse 1s infinite;position:relative;z-index:5}.guide::after{content:'👆';position:absolute;right:-10px;bottom:-22px;font-size:26px;animation:guideTap .8s infinite;pointer-events:none;z-index:6}@keyframes guideTap{50%{transform:translate(-4px,-6px)}}
+@keyframes guidePulse{0%,100%{box-shadow:0 0 0 3px #ffd84a,0 0 14px 4px #ffd84a99}50%{box-shadow:0 0 0 3px #fff6c0,0 0 24px 10px #ffd84acc}}.guide{animation:guidePulse 1s infinite;position:relative;z-index:5}.guide::after{content:'👆';position:absolute;right:2px;bottom:0;font-size:22px;line-height:1;animation:guideTap .8s infinite;pointer-events:none;z-index:6}@keyframes guideTap{50%{transform:translateY(-6px)}} /* 손가락은 버튼 안쪽에만: 바깥으로 나가면 패널에 스크롤이 생겼다 없어진다 */
+#guideDim{position:fixed;left:0;top:0;width:0;height:0;border-radius:8px;box-shadow:0 0 0 200vmax #05040ccc;pointer-events:none;z-index:50;transition:opacity .2s;opacity:0}#guideDim.on{opacity:1}.guide{z-index:51}
+#coach{position:absolute;top:13%;right:1%;width:min(390px,52%);background:#14112a;border:2px solid #f2c94c;border-radius:6px;padding:10px 12px;color:#fff;font-size:13px;line-height:1.55;z-index:52}
+#coach b{color:#f2c94c}#coach .m{opacity:.55}#coach .m.cur{opacity:1;color:#f2c94c}#coach button{margin-top:8px;float:right}
 #lobbyTip:empty,#lobbyQuest:empty{display:none}#lobbyQuest{align-self:center;width:560px;padding:8px 14px;background:#0b0a1add;border:2px solid #8a7cff;text-align:left;display:flex;gap:12px;align-items:center}#lobbyQuest .qt{flex:1}#lobbyQuest b{color:var(--gold)}#lobbyQuest .qd{font-size:13px;color:#cfd0ff;margin-top:3px;line-height:1.4}#lobbyQuest .qp{font-size:12px;color:#9a9ac0;margin-top:3px}#lobbyQuest button{min-width:86px}#lobbyTip{align-self:center;max-width:620px;margin-top:6px;padding:6px 14px;background:#0b0a1acc;border:2px solid var(--gold);color:var(--gold);font-size:14px;text-align:center}
 #lobby{background-size:cover;background-position:center bottom;image-rendering:pixelated}
 .lobbyMid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:30px}
@@ -687,6 +690,7 @@ const QUESTS=[
  {t:'파티 편성',d:'파티 2명',ok:()=>S.party.length>=2,p:()=>`${Math.min(S.party.length,2)}/2`,r:{gems:50}},
  {t:'레벨업',d:'아무 용병 Lv.10',ok:()=>Object.values(S.units).some(o=>o.lv>=10),p:()=>`Lv.${Math.max(...Object.values(S.units).map(o=>o.lv))}/10`,r:{gold:1000,job:1}},
  {t:'신입 전직',d:'전직서로 신입 전직',ok:()=>Object.values(S.units).some(o=>BYID[o.id].star>=2),p:()=>Object.values(S.units).some(o=>BYID[o.id].star>=2)?'1/1':`0/1 · 전직서 ${S.items.job||0}장 보유`,r:{gems:100}},
+ {t:'숲 너머',d:'1-5까지 클리어',ok:()=>S.cleared>=4,p:()=>`${Math.min(S.cleared+1,5)}/5`,r:{gold:1500}},
  {t:'파티 6명',d:'파티 6명',ok:()=>S.party.length>=6,p:()=>`${S.party.length}/6`,r:{gems:100}},
  {t:'숲의 보스',d:'1-18 보스 클리어',ok:()=>S.cleared>=START[0]+LEN[0]-1,p:()=>`${Math.min(S.cleared+1,LEN[0])}/${LEN[0]}`,r:{gems:200}},
  {t:'골드 던전',d:'골드 던전 1회 클리어',ok:()=>S.dg.gold.best>=1,p:()=>`${Math.min(S.dg.gold.best,1)}/1`,r:{gold:3000}},
@@ -694,7 +698,7 @@ const QUESTS=[
 const questNow=()=>QUESTS[S.q||0];
 // 퀘스트가 시키는 행동은 무료: 해당 스테이지 고기, 신입 고용, 레벨업(Lv.10 될 때까지), 골드 던전 입장권
 const qFree=(k,i)=>{const q=questNow();if(!q||q.ok())return false;const t=q.t;
-  if(k==='stage')return (t==='첫 전투'&&i===0)||(t==='숲 더 깊이'&&i<=2&&i===S.cleared+1)||(t==='숲의 보스'&&i===START[0]+LEN[0]-1);
+  if(k==='stage')return (t==='첫 전투'&&i===0)||(t==='숲 더 깊이'&&i<=2&&i===S.cleared+1)||(t==='숲 너머'&&i<=4&&i===S.cleared+1)||(t==='숲의 보스'&&i===START[0]+LEN[0]-1);
   return (k==='hire'&&(t==='신입 고용'||t==='파티 6명'))||(k==='lv'&&t==='레벨업')||(k==='dg'&&t==='골드 던전')};
 // 퀘스트 안내: 글 대신 지금 눌러야 할 곳을 반짝인다. [화면, 선택자] 또는 [화면, 선택자, 들어 있는 글자]. 해당 화면이 아니면 [뒤로]가 반짝인다
 // 목표 스테이지에서 졌고 골드로 레벨을 올릴 수 있으면 먼저 용병단 레벨업으로 안내한다
@@ -706,25 +710,33 @@ const B=i=>S.lost===i&&!lowP()&&dgTickets()>0?[['lobby','[data-go="dun"]'],['dun
 const QG={
  '첫 전투':()=>B(0),
  '숲 더 깊이':()=>B(Math.min(S.cleared+1,2)),
+ '숲 너머':()=>B(Math.min(S.cleared+1,4)),
  '신입 고용':()=>[['lobby','[data-go="guild"]'],['guild','#askOk'],['guild','#guildGrid .card button',e=>e.closest('.card').textContent.includes('신입')],['guild','[data-gtab="hire"]',()=>gtab!=='hire']],
  '파티 편성':()=>[['lobby','[data-go="col"]'],['col','#ptBtn','파티 편성'],['col','#colGrid .card:not(.inp)']],
  '레벨업':()=>[['lobby','[data-go="col"]'],['col','#lv10'],['col','#lvBtn'],['col','#colGrid .card']],
  '신입 전직':()=>[['lobby','[data-go="temple"]'],['temple','#tmSel [data-to]'],['temple','#tmGrid .card'],['temple','[data-ttab="job"]']],
- '파티 6명':()=>Object.keys(S.units).length>S.party.length?[['lobby','[data-go="col"]'],['col','#ptBtn','파티 편성'],['col','#colGrid .card:not(.inp)']]:[['lobby','[data-go="guild"]'],['guild','#askOk'],['guild','#guildGrid .card button',e=>e.closest('.card').textContent.includes('신입')],['guild','[data-gtab="hire"]',()=>gtab!=='hire']],
  '숲의 보스':()=>B(Math.min(S.cleared+1,START[0]+LEN[0]-1)),
  '골드 던전':()=>[['lobby','[data-go="dun"]'],['dun','[data-dg]']]};
 const vis=e=>e&&e.offsetParent!==null&&!e.disabled;
+const GUIDE_UNTIL=QUESTS.findIndex(q=>q.t==='파티 6명');
 function applyGuide(){document.querySelectorAll('.guide').forEach(e=>e.classList.remove('guide'));
-  const q=questNow();if(!q||!QG[q.t]||scr==='bat')return;if(q.ok()){if(scr!=='lobby'&&vis($('back')))$('back').classList.add('guide');return}const steps=QG[q.t]();
+  const q=questNow();if(!q||(S.q||0)>=GUIDE_UNTIL)return; // '파티 6명' 퀘스트부터는 가이드 없음
+  // 전투 결과 창: 퀘스트를 채웠거나 졌으면 [나가기], 이겼고 아직이면 [다음 스테이지]
+  if(scr==='bat'){if(coach){(coach.st===3?[...document.querySelectorAll('#sbar .sk:not(.none)')].find(d=>!d.classList.contains('dead')):$(coach.st===0?'spd':coach.st===1?(coach.n>=2?'coachOk':'autoMode'):(coach.k?'coachOk':'autoSk')))?.classList.add('guide');return}if(vis($('exitBtn'))){const e=!q.ok()&&vis($('nextBtn'))?$('nextBtn'):$('exitBtn');e.classList.add('guide')}return}
+  if(q.ok()){const e=scr==='lobby'?$('qBtn'):$('back');if(e&&vis(e))e.classList.add('guide');return}if(!QG[q.t])return;const steps=QG[q.t]();
   if(!$('askDlg').classList.contains('hidden')){if(vis($('askOk')))$('askOk').classList.add('guide');return}
   const here=steps.filter(x=>x[0]===scr);
   for(const [,sel,txt] of here){const e=[...document.querySelectorAll(sel)].find(e=>vis(e)&&(!txt||(typeof txt==='function'?txt(e):e.textContent.includes(txt))));if(e){e.classList.add('guide');return}}
   if(scr!=='lobby'&&!here.length&&vis($('back')))$('back').classList.add('guide')}
-setInterval(applyGuide,300);
+setInterval(()=>{applyGuide();placeDim()},300);
+// 딤드: 반짝이는 곳만 뚫린 어두운 덮개. 클릭은 막지 않는다
+const dim=document.createElement('div');dim.id='guideDim';document.body.appendChild(dim);
+function placeDim(){const g=document.querySelector('.guide');if(g&&g.offsetParent!==null){const r=g.getBoundingClientRect(),p=6;Object.assign(dim.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});dim.classList.add('on')}else dim.classList.remove('on')}
+(function dimLoop(){placeDim();requestAnimationFrame(dimLoop)})();addEventListener('resize',placeDim);
 
 function renderQuest(){const q=questNow(),el=$('lobbyQuest');if(!q){el.innerHTML='';return}
   const rw=Object.entries(q.r).map(([k,n])=>`${k==='job'?'전직서':RES[k].n} ${n.toLocaleString()}`).join(' · ');
-  el.innerHTML=`<div class="qt"><b>📜 퀘스트 ${(S.q||0)+1}/${QUESTS.length} · ${q.t}</b><div class="qd">${q.d} <span class="qp">(${q.p()})</span></div><div class="qp">보상 ${rw}${q.ok()?'':' · 반짝이는 곳을 누르세요'}</div></div><button id="qBtn" class="${q.ok()?'primary':''}" ${q.ok()?'':'disabled'}>${q.ok()?'받기':'진행 중'}</button>`;
+  el.innerHTML=`<div class="qt"><b>📜 퀘스트 ${(S.q||0)+1}/${QUESTS.length} · ${q.t}</b><div class="qd">${q.d} <span class="qp">(${q.p()})</span></div><div class="qp">보상 ${rw}${q.ok()||(S.q||0)>=GUIDE_UNTIL?'':' · 반짝이는 곳을 누르세요'}</div></div><button id="qBtn" class="${q.ok()?'primary':''}" ${q.ok()?'':'disabled'}>${q.ok()?'받기':'진행 중'}</button>`;
   $('qBtn').onclick=()=>{if(!q.ok())return;for(const [k,n] of Object.entries(q.r))k==='job'?addItem('job',n):RES[k].add(n);S.q=(S.q||0)+1;save();refresh()}}
 function refresh(){ fixEq(); renderMeat(); $('gold').textContent=S.gold; $('gems').textContent=S.gems;
   {let st=0;for(let s=0;s<LEN[chView];s++)st+=starsOf(START[chView]+s);$('partyPow').textContent=`파티 전투력 ${partyPow()} · 이 챕터 ★ ${st}/${LEN[chView]*3}`} renderTop(); renderChapters(); renderStages(); renderInfo(); renderCol(); renderTemple(); renderGuild(); renderDex();renderDun(); save(); renderSum(); renderBadges(); }
@@ -735,7 +747,7 @@ function renderBadges(){const us=Object.values(S.units),tm=us.filter(u=>{const c
 // 화면: 로비 → 챕터 → 스테이지(+오른쪽 정보 패널) → 전투. 용병단은 로비나 정보 패널(전투 준비)에서 들어간다
 let scr='lobby',colBack='lobby',infoI=0,infoOpen=false;
 const SCREENS=['lobby','dun','chap','stage','sum','col','temple','guild','dex','bat'],BACK={dun:'lobby',chap:'lobby',stage:'chap',sum:'lobby',temple:'lobby',guild:'lobby',dex:'lobby',bat:'stage'};
-function show(s,keepInfo){scr=s;infoOpen=!!keepInfo;SCREENS.forEach(t=>$(t).classList.toggle('hidden',t!==s));if(s==='bat')fitBattle();$('bar').classList.toggle('hidden',s==='lobby');$('logo').classList.toggle('hidden',s!=='lobby');refresh()}
+function show(s,keepInfo){scr=s;if(s!=='bat'&&typeof coach!=='undefined'&&coach){coach=null;renderCoach()}infoOpen=!!keepInfo;SCREENS.forEach(t=>$(t).classList.toggle('hidden',t!==s));if(s==='bat')fitBattle();$('bar').classList.toggle('hidden',s==='lobby');$('logo').classList.toggle('hidden',s!=='lobby');refresh()}
 $('back').onclick=()=>scr==='bat'&&battle&&battle.dg?show('dun'):scr==='col'&&colBack==='info'?show('stage',true):show(scr==='col'?colBack:BACK[scr]);
 $('infoClose').onclick=()=>{infoOpen=false;refresh()};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{colBack='lobby';show(b.dataset.go)});
@@ -1100,8 +1112,8 @@ const AUTO_MODES=[null,'next','repeat'],AUTO_TXT={next:'자동: 다음',repeat:'
 const renderAuto=()=>{$('autoMode').classList.toggle('on',!!S.auto);$('autoMode').textContent=AUTO_TXT[S.auto]||'수동'};
 // AUTO(전투 화면 오른쪽 위): 켜면 쿨타임이 끝난 스킬을 다음 행동에 자동으로 쓴다. 꺼져 있으면 스킬 칸을 눌러서만. 자동 전투(반복/다음)와는 따로 켜고 끈다
 const renderAutoSk=()=>{$('autoSk').classList.toggle('on',!!S.autoSkill);$('autoSk').textContent='AUTO'}; // 켜짐은 버튼 색(노란색)으로만
-$('autoSk').onclick=()=>{S.autoSkill=!S.autoSkill;save();renderAutoSk()};renderAutoSk();
-$('autoMode').onclick=()=>{S.auto=AUTO_MODES[(AUTO_MODES.indexOf(S.auto||null)+1)%AUTO_MODES.length];save();renderAuto();if(S.auto&&battle&&battle.end)autoNext(battle)};
+$('autoSk').onclick=()=>{S.autoSkill=!S.autoSkill;save();renderAutoSk();if(coach&&coach.st===2){coach.k=1;renderCoach()}};renderAutoSk();
+$('autoMode').onclick=()=>{S.auto=AUTO_MODES[(AUTO_MODES.indexOf(S.auto||null)+1)%AUTO_MODES.length];save();renderAuto();if(coach&&coach.st===1){coach.n++;renderCoach()}if(S.auto&&battle&&battle.end)autoNext(battle)};
 function autoNext(b){
   if(!S.auto)return;
   const stop=!b.end.win||(S.auto==='next'&&b.i>=LAST);
@@ -1121,7 +1133,18 @@ function fitBattle(){const bx=$('bat'),W=bx.clientWidth,H=bx.clientHeight;if(!W|
   BR=k*(devicePixelRatio||1);const pw=Math.round(720*BR),ph=Math.round(h*BR);if(cv.width!==pw)cv.width=pw;if(cv.height!==ph)cv.height=ph; // 그림은 화면 해상도로 그린다: 글자가 깨지지 않는다
   wrap.style.width=cv.style.width=Math.floor(720*k)+'px';wrap.style.height=cv.style.height=Math.floor(h*k)+'px'}
 addEventListener('resize',fitBattle);
-$('spd').onclick=()=>{speed=speed===1?2:1;$('spd').textContent='x'+speed}; // x1 ↔ x2
+$('spd').onclick=()=>{speed=speed===1?2:1;$('spd').textContent='x'+speed;if(coach&&coach.st===0){coach.st=1;renderCoach()}}; // x1 ↔ x2
+// 두 번째 전투(퀘스트 '숲 더 깊이')에서 한 번: 속도와 전투 방식 버튼을 눌러 보게 한다. 그동안 전투는 멈춘다
+let coach=null;
+function renderCoach(){let el=$('coach');if(!coach){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='coach';$('btTR').parentNode.appendChild(el)}
+  const M=[[null,'수동','이기거나 져도 결과 창에서 멈춥니다'],['next','자동: 다음','이기면 다음 스테이지를 바로 시작합니다'],['repeat','자동: 반복','이기면 같은 스테이지를 다시 합니다 (골드·EXP 모으기)']];
+  el.innerHTML=coach.st===3?`<b>스킬</b> — ★2 용병부터 스킬이 있습니다.<br>적이 가까이 오면 아래 빛나는 <b>스킬 칸</b>을 눌러 직접 써 보세요.`:coach.st===2?`<b>AUTO</b> — 스킬 자동 사용. 켜면(노란색) 쿨타임이 끝난 스킬을 알아서 씁니다.<br>끄면 오른쪽 아래 <b>스킬 칸</b>을 눌러 직접 씁니다. 눌러 보세요.<br><span style="opacity:.8">지금: <b>${S.autoSkill?'켜짐':'꺼짐'}</b></span>${coach.k?'<button id="coachOk" class="primary">알겠어요</button>':''}`:coach.st===0?`<b>속도</b> — 누르면 x1 ↔ x2로 전투가 빨라집니다.<br>지금 <b>x${speed}</b> 버튼을 눌러 보세요.`
+   :`<b>전투 방식</b> — 누를 때마다 바뀝니다. 눌러 보세요.<br>${M.map(([k,n,d])=>`<div class="m ${(S.auto||null)===k?'cur':''}">▸ <b>${n}</b>: ${d}</div>`).join('')}<div style="opacity:.8;margin-top:4px">자동은 지거나 고기가 없으면 멈춥니다.</div>${coach.n>=2?'<button id="coachOk" class="primary">알겠어요</button>':''}`;
+  const ok=$('coachOk');if(ok)ok.onclick=()=>{if(coach.st===1){S.auto=null;renderAuto();S.tutBat=1}else S.tutSk=1;coach=null;save();renderCoach()}}
+function startCoach(){const t=questNow()?.t;
+  if(t==='숲 더 깊이'&&!S.tutBat){coach={st:0,n:0};renderCoach()}
+  else if(t==='숲 너머'&&!S.tutSk&&battle.allies.some(u=>u.skill)){S.autoSkill=false;renderAutoSk();coach={st:3,k:0};renderCoach()}}
 
 const EMOD={rogue:{hpM:.8}}; // 적 전용 보정: 도적형은 체력 0.8배 (공격속도는 아군과 같은 기본값)
 // 적 강도 p(예전 성장 배율)를 같은 세기의 누적 레벨로 바꿔 아군과 같은 곡선으로 능력치를 만든다 (p<2는 Lv.1 비율, 표 끝 넘어서는 비례)
@@ -1156,7 +1179,7 @@ function startBattle(i,dg){
   const enemies=ens.map(e=>{const c=ep.has(e)?ep.get(e):1,[x,y]=cellXY(c,1);return {...e,melee:!!MELEE[e.cls],side:1,col:Math.floor(c/3),x,y}});
   [...allies,...enemies].forEach(u=>{u.max=u.hp;u.g=Math.random()*50;u.off=0;u.flash=0;u.walk=0});
   battle={i,dg,allies,enemies,uids:S.party.slice(),fx:[],shots:[],running:true,t:0,end:null};buildSkillBar();chView=loc(i)[0];
-  $('btMsg').textContent=''; $('resBtns').classList.add('hidden'); show('bat');
+  $('btMsg').textContent=''; $('resBtns').classList.add('hidden'); show('bat'); if(!dg)startCoach();
 }
 const alive=a=>a.filter(u=>u.hp>0);
 const dmgCalc=(a,d,mul=1)=>Math.max(1,Math.round(a.atk*mul*(0.9+Math.random()*0.2)*(d.K||30)/((d.K||30)+d.def)));
@@ -1212,7 +1235,7 @@ function buildSkillBar(){const bar=$('sbar');bar.innerHTML='';
   battle.allies.forEach(u=>{const d=document.createElement('div');d.className='sk'+(u.skill?'':' none');
     d.innerHTML=`<div class="face" style="background-image:url(${u.spr.toDataURL()})${u.spr.height===H?'':';background-size:auto 90px;background-position:center 0'}"></div><div class="hp"><i></i></div><div class="nm">${u.skill?u.skill.n:'스킬 없음'}</div><div class="cd"></div>`;
     d.title=u.skill?`${u.name} · ${u.skill.n} (쿨타임 ${u.skill.cd()}초)`:`${u.name} · ★2부터 스킬`;
-    d.onclick=()=>{if(!castNow(u)){d.classList.remove('no');void d.offsetWidth;d.classList.add('no')}};u.el=d;bar.appendChild(d)})}
+    d.onclick=()=>{if(!castNow(u)){d.classList.remove('no');void d.offsetWidth;d.classList.add('no')}else if(coach&&coach.st===3){coach.st=2;renderCoach()}};u.el=d;bar.appendChild(d)})}
 function updSkillBar(){if(!battle)return;const end=!!battle.end;$('sbar').classList.toggle('hidden',end); // 결과가 뜨면 스킬 칸은 숨기고 결과 버튼을 카드 아래쪽에
   if(end&&battle.btnY)$('resBtns').style.top=`calc(${battle.btnY*100}% - 18px)`;battle.allies.forEach(u=>{const d=u.el;if(!d)return;
   d.querySelector('.hp>i').style.width=Math.max(0,u.hp/u.max*100)+'%';d.classList.toggle('dead',u.hp<=0);
@@ -1489,7 +1512,7 @@ $('nameOk').onclick=()=>{const n=$('nameIn').value.trim();if(!n){$('nameIn').foc
 $('nameIn').onkeydown=e=>{if(e.key==='Enter')$('nameOk').click()};
 if(!S.name)askName();
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000)*speed;last=now;update(dt);draw();updSkillBar();requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.05,(now-last)/1000)*speed;last=now;if(!coach||coach.st===3)update(dt);draw();updSkillBar();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 refresh();renderAuto();
 </script>
