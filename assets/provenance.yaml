@@ -78,3 +78,43 @@
   origin: licensed
   source: npm galmuri 2.40.3, the font's licence text
   licence: SIL Open Font License 1.1
+- path: index.html#BGIMG[0]   # forest chapter background, inlined as a 1440×600 JPEG (cropped from the source)
+  source: pixel_hero/Assets/Art/backgrounds/dungeon_forest.png  # the person's own PixelHero project
+  sha256: 8e9604777147e1639943ece071283db9b211df6c698e46ba3844edfee1e1c4f4   # of the source file
+  origin: you
+- path: index.html#BGIMG[beach]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: 1bc797c6599cc9622eead68cca9f21031eb1f56c6f9cec358c79db9f5858e024   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[desert]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: 5969283ac400e1b18e10bd5b73ac599773fe25e0a3e024f605db1d5a3ced01d2   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[volcano]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: 9cf3c5cbd8cb618d836f105b7a328b5f2b1ca11879b3e9634ed69d7e26479526   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[dark]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: 293547dfc2e37a5177b3dd25c3b415a3d1749ad02a14d1d08fe7398748885ce7   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[atlantis]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: c3844ceab314e1084fb8b0dd60b6098670eb69b8a583b2e64017cb747399d1ab   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[fairy]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: c578faab99c484384110b4656d53fd8cf4a099ee74e1cdb570053f911545aa3e   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[jungle]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: 705780430a9d357083dd0616437baf356997fdeadb824c3cf3e6269ff5df4bb6   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[temple]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: 63584a7cc51d07c0841f73f664524972f5d6ab246f1705702347a5c804a0a049   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[goldcave]   # chapter background, inlined as a 1440×600 JPEG
+  sha256: aa18af05d7ffabea986fcaea0ef9cb32fce7490c1df1b85ea54b7dd8d4f6dd59   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme

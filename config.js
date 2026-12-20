@@ -47,8 +47,21 @@ window.CONFIG = {
   meat_regen_sec: { value: 60, min: 10, max: 600, step: 10 },    // seconds to regain 1 meat
   melee_range: { value: 45, min: 20, max: 80, step: 1 },      // px between centers where melee units start hitting
   unit_exp_per_gold: { value: 2, min: 0.1, max: 5, step: 0.05 }, // unit EXP = gold × this (level need and win reward)
-  stage_gold_start: { value: 100, min: 1, max: 5000, step: 10 },                   // win gold at the first stage
+  stage_gold_start: { value: 125, min: 1, max: 5000, step: 10 },                   // win gold at the first stage
   stage_exp_per_gold: { value: 0.5, min: 0.1, max: 2, step: 0.05 },              // unit EXP won = stage gold × this (1-1: 100 gold → 50 EXP)
   stage_gold_end: { value: 20000, min: 1000, max: 1000000, step: 1000 },    // win gold at the last stage (geometric in between)
+  leader_exp_first: { value: 10, min: 1, max: 100, step: 1 },     // leader EXP for winning stage 1-1
+  leader_exp_step: { value: 2, min: 0, max: 20, step: 1 },        // leader EXP added per stage after 1-1 (last stage: 10 + 2×253 = 516)
+  leader_need_base: { value: 20, min: 0, max: 500, step: 5 },     // leader EXP to next level = base + lin×level + sq×level²
+  leader_need_lin: { value: 6, min: 0, max: 200, step: 1 },      //   (Lv.1→2 27, Lv.10→11 140, Lv.50→51 1,820, Lv.100→101 6,620, Lv.199→200 24,975)
+  leader_need_sq: { value: 0.6, min: 0, max: 20, step: 0.1 },
+  passive_def: { value: 50, min: 0, max: 500, step: 5 },        // ★3 warrior passive (fixed): party defense +this
+  passive_atk: { value: 120, min: 0, max: 1000, step: 5 },       // ★3 archer/rogue/mage passive: party attack +this
+  passive_hp: { value: 1200, min: 0, max: 10000, step: 50 },     // ★3 healer passive: party HP +this
+  passive_pct4: { value: 5, min: 0, max: 50, step: 1 },        // ★4 passive: party stat +this % of each member's own stat
+  passive_pct5: { value: 8, min: 0, max: 50, step: 1 },        // ★5 passive: party stat +this %
+  gold_dungeon_tickets: { value: 3, min: 1, max: 10, step: 1 },     // gold dungeon: entry tickets per day (UTC); used only on a win
+  gold_dungeon_levels: { value: 30, min: 5, max: 60, step: 1 },     // gold dungeon: number of levels, spread evenly from stage 1-1 to the last stage
+  gold_dungeon_gold_mult: { value: 8, min: 1, max: 50, step: 1 },   // gold dungeon reward = gold of the level's matching stage × this
   auto_wait: { value: 5, min: 1, max: 15, step: 1 },       // seconds before auto battle starts the next fight
 };
