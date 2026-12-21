@@ -15,8 +15,8 @@ window.CONFIG = {
   lv_cost_start: { value: 92, min: 1, max: 1000, step: 1 },                // gold for ★1 Lv.1→2 (geometric curve start)
   lv_cost_end: { value: 1000000, min: 10000, max: 10000000, step: 10000 },  // gold for ★1 Lv.199→200 (geometric curve end)
   lv_cost_star_mul: { value: 1.25, min: 1, max: 3, step: 0.05 },           // cost multiplier ★1→★2 and ★2→★3
-  lv_cost_mul_4: { value: 1.5, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★3→★4
-  lv_cost_mul_5: { value: 1.5, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★4→★5
+  lv_cost_mul_4: { value: 1, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★3→★4
+  lv_cost_mul_5: { value: 5, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★4→★5
   star1_atk: { value: 3, min: 0, max: 20, step: 0.5 },        // attack gained per level at ★1 (warrior; other classes by base-stat ratio)
   star1_def: { value: 1, min: 0, max: 10, step: 0.5 },        // defense gained per level at ★1
   star2_atk: { value: 4, min: 0, max: 20, step: 0.5 },        // ... at ★2
@@ -33,11 +33,11 @@ window.CONFIG = {
   boss_str_1: { value: 4800, min: 500, max: 200000, step: 100 }, // chapter 1 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
   boss_str_2: { value: 11600, min: 500, max: 200000, step: 100 }, // chapter 2 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
   boss_str_3: { value: 21700, min: 500, max: 200000, step: 100 }, // chapter 3 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
-  boss_str_4: { value: 35600, min: 500, max: 200000, step: 100 }, // chapter 4 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
-  boss_str_5: { value: 35000, min: 500, max: 200000, step: 100 }, // chapter 5 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
-  boss_str_6: { value: 34500, min: 500, max: 200000, step: 100 }, // chapter 6 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
-  boss_str_7: { value: 39600, min: 500, max: 200000, step: 100 }, // chapter 7 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
-  boss_str_8: { value: 41500, min: 500, max: 200000, step: 100 }, // chapter 8 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_4: { value: 32500, min: 500, max: 200000, step: 100 }, // chapter 4 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_5: { value: 36500, min: 500, max: 200000, step: 100 }, // chapter 5 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_6: { value: 36700, min: 500, max: 200000, step: 100 }, // chapter 6 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_7: { value: 43800, min: 500, max: 200000, step: 100 }, // chapter 7 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
+  boss_str_8: { value: 48500, min: 500, max: 200000, step: 100 }, // chapter 8 boss strength (sqrt of total HP x total attack per second), set from the growth-limit table in kb/balance.md
   ch9_first: { value: 46400, min: 1000, max: 300000, step: 100 }, // stage 9-1 strength: above what a no-gear star-5 Lv.200 party can beat
   promo_lv_1: { value: 40, min: 1, max: 200, step: 1 }, // a star-1 rookie can be promoted from this level
   promo_lv_2: { value: 80, min: 1, max: 200, step: 1 }, // a star-2 mercenary can be mastered from this level
@@ -58,10 +58,9 @@ window.CONFIG = {
   star5_base_atk: { value: 700, min: 10, max: 5000, step: 5 },  // ★5 Lv.1 warrior attack
   star5_base_def: { value: 300, min: 5, max: 3000, step: 5 },   // ★5 Lv.1 warrior defense
   hp_per_atk: { value: 10, min: 2, max: 30, step: 1 },        // HP gained per level = attack gained per level × this
+  awaken_lv: { value: 100, min: 1, max: 200, step: 1 },  // a star-4 mercenary can be awakened to star 5 from this level, with its 각성서 and 1 각성석
   promo_lv_per_atk: { value: 2, min: 1, max: 10, step: 1 }, // promotion (★1→★2 and ★2→★3): +1 permanent attack per this many levels at promotion
   hire2_price: { value: 10000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
-  relic_shard_per_fail: { value: 1, min: 1, max: 20, step: 1 },  // relic shards from a failed 초월 아이템 summon
-  relic_shard_price: { value: 200, min: 10, max: 1000, step: 10 }, // relic shards for one chosen 초월 아이템 at the guild
   skill_cd_warrior: { value: 6, min: 1, max: 30, step: 0.5 },  // skill cooldown (s): warrior 강타
   skill_cd_healer: { value: 6, min: 1, max: 30, step: 0.5 },   // healer 치유의 빛
   skill_cd_rogue: { value: 7, min: 1, max: 30, step: 0.5 },    // rogue 연속 베기
@@ -74,6 +73,31 @@ window.CONFIG = {
   daily_free_gold: { value: 200, min: 0, max: 100000, step: 50 }, // guild daily shop: free gold per claim
   daily_free_meat: { value: 10, min: 0, max: 100, step: 1 },      // guild daily shop: free meat per claim (may go over the meat cap)
   daily_free_max: { value: 2, min: 1, max: 10, step: 1 },         // guild daily shop: claims per free item per day
+  week_free_gems: { value: 50, min: 0, max: 2000, step: 10 },    // guild weekly shop: free gems, once a week
+  week_free_gold: { value: 1000, min: 0, max: 200000, step: 100 }, // guild weekly shop: free gold, once a week
+  month_free_gems: { value: 100, min: 0, max: 5000, step: 10 },    // guild monthly shop: free gems, once a month
+  month_free_gold: { value: 2000, min: 0, max: 500000, step: 500 },// guild monthly shop: free gold, once a month
+  gem_gold_price: { value: 50, min: 5, max: 1000, step: 5 },      // guild daily shop: gems for one gold purchase
+  gem_gold_mult: { value: 10, min: 1, max: 100, step: 1 },        // ... gold received = gold of the highest cleared stage × this
+  gem_gold_min: { value: 1000, min: 0, max: 100000, step: 100 },  // ... but never less than this
+  gem_gold_max: { value: 3, min: 1, max: 20, step: 1 },           // ... purchases per day
+  gem_meat: { value: 50, min: 5, max: 500, step: 5 },             // guild weekly shop: meat for one gem purchase (may go over the cap)
+  gem_meat_price: { value: 50, min: 5, max: 1000, step: 5 },      // ... gems for it
+  gem_meat_max: { value: 3, min: 1, max: 20, step: 1 },           // ... purchases per week
+  gemx_gold_mult: { value: 30, min: 1, max: 300, step: 5 },       // guild gem exchange tab: gold for one purchase = gold of the highest cleared stage x this
+  gemx_gold_price: { value: 200, min: 10, max: 5000, step: 10 },  // ... gems for it (dearer per gold than the daily shop's small pack)
+  gemx_gold_max: { value: 1, min: 1, max: 20, step: 1 },          // ... purchases per day
+  gemx_meat: { value: 30, min: 5, max: 500, step: 5 },            // gem exchange tab: meat for one purchase
+  gemx_meat_price: { value: 100, min: 5, max: 5000, step: 5 },    // ... gems for it. KEEP ABOVE gemx_meat x 3: a win costs 1 meat and pays 3 gems
+  gemx_meat_max: { value: 2, min: 1, max: 20, step: 1 },          // ... purchases per day
+  gemx_job_price: { value: 300, min: 10, max: 5000, step: 10 },   // gem exchange tab: gems for 1 promotion scroll
+  gemx_job_max: { value: 1, min: 1, max: 20, step: 1 },           // ... purchases per day
+  gemx_paper: { value: 10, min: 1, max: 200, step: 1 },           // gem exchange tab: torn papers for one purchase
+  gemx_paper_price: { value: 100, min: 5, max: 5000, step: 5 },   // ... gems for it
+  gemx_paper_max: { value: 3, min: 1, max: 20, step: 1 },         // ... purchases per day
+  gemx_awk_price: { value: 5000, min: 100, max: 50000, step: 100 }, // gem exchange tab: gems for 1 각성석
+  gemx_awk_max: { value: 1, min: 1, max: 20, step: 1 },           // ... purchases per day
+  gem_shop_test: { value: 0, min: 0, max: 1, step: 1 },           // gem shop: 1 = packs are granted without payment (testing), 0 = "coming soon". SET TO 0 BEFORE SHARING
   meat_regen_sec: { value: 60, min: 10, max: 600, step: 10 },    // seconds to regain 1 meat
   melee_range: { value: 45, min: 20, max: 80, step: 1 },      // px between centers where melee units start hitting
   unit_exp_per_gold: { value: 2, min: 0.1, max: 5, step: 0.05 }, // unit EXP = gold × this (level need and win reward)
@@ -93,5 +117,15 @@ window.CONFIG = {
   gold_dungeon_tickets: { value: 3, min: 1, max: 10, step: 1 },     // gold dungeon: entry tickets per day (UTC); used only on a win
   gold_dungeon_levels: { value: 30, min: 5, max: 60, step: 1 },     // gold dungeon: number of levels, spread evenly from stage 1-1 to the last stage
   gold_dungeon_gold_mult: { value: 8, min: 1, max: 50, step: 1 },   // gold dungeon reward = gold of the level's matching stage × this
+  awf_from_chapter: { value: 3, min: 1, max: 9, step: 1 },        // awakening shards: chapter whose boss first drops them; reaching it opens the awakening trial
+  awf_boss_chance: { value: 0.005, min: 0, max: 1, step: 0.005 },  // awakening shards: chance of 1 from a boss stage win (from awf_from_chapter)
+  awf_per_stone: { value: 20, min: 1, max: 100, step: 1 },         // smithy: shards for one awakening stone
+  mat_drop_chance: { value: 0.25, min: 0, max: 1, step: 0.05 },   // crafting materials: chance each defeated chapter-1 monster drops its material on a win
+  ent_essence_chance: { value: 0.05, min: 0, max: 1, step: 0.05 },  // crafting materials: chance of the corrupted ent essence on a repeat 1-18 win (first clear always gives 1)
+  aw_trial_tickets: { value: 3, min: 1, max: 10, step: 1 },        // awakening trial: entry tickets per day (UTC); used only on a win
+  aw_trial_levels: { value: 100, min: 10, max: 200, step: 1 },     // awakening trial: number of levels, spread evenly from stage 1-1 to the last stage
+  aw_trial_repeat_chance: { value: 0.35, min: 0, max: 1, step: 0.05 }, // awakening trial: shard chance on a repeat clear (first clear always gives 1)
+  aw_trial_gold_mult: { value: 1, min: 0, max: 20, step: 0.5 },   // awakening trial: win gold = gold of the level's matching stage × this
+  aw_trial_exp_mult: { value: 1, min: 0, max: 20, step: 0.5 },    // awakening trial: leader and mercenary EXP = the matching stage's EXP × this
   auto_wait: { value: 5, min: 1, max: 15, step: 1 },       // seconds before auto battle starts the next fight
 };

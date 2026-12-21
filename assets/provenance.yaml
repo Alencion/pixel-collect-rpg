@@ -118,3 +118,7 @@
   sha256: aa18af05d7ffabea986fcaea0ef9cb32fce7490c1df1b85ea54b7dd8d4f6dd59   # of the generated PNG
   origin: ai
   tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/style.txt + theme
+- path: index.html#BGIMG[101]   # awakening trial dungeon background (dark ancient temple in a cave), inlined as a 1440×600 JPEG
+  sha256: 4fb7e97c1347e0e59e667605c85c2f89c91985bcf4b06f15dcb172ffbb59c2d1   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/trial.prompt.txt
