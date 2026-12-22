@@ -687,12 +687,20 @@ const wearList=k=>{const e=EQUIP[k],sl=eqSlot(e),us=Object.keys(S.units).filter(
     note=on?'해제':cur?`교체 (${EQUIP[cur].name})`:'착용';
     return `<button data-wear="${u}" ${!on&&!(S.items['e:'+k]>0)?'disabled':''} class="${on?'on':''}"><img src="${URL_[c.id]}"><span>${c.name} <span class="small">Lv.${o.lv}${S.party.includes(u)?' · 파티':''}</span><br><b>${note}</b></span></button>`}).join('')}</div>`};
 const eqSlot=e=>e.slot||(e.cls?'w':'a'),canWear=(o,e)=>e.slot!=='x'&&(!e.cls||e.cls===BYID[o.id].cls); // 악세사리('x')는 칸이 생길 때까지 못 낀다
+// 전직 보너스는 단계마다 하나만: o.pbs[성급] = 그 성급에서 마지막으로 전직할 때 받은 값. 환생하면 되돌아간 단계 몫이 빠지고, 다시 전직하면 그때 레벨로 새로 받는다(쌓이지 않음)
+const pbGot=(o,star)=>o.pbs&&o.pbs[star]!=null?o.pbs[star]:null;
+// 전직 확인창: 전직 뒤 전직 보너스 스탯 합계, 환생 스텟
+function promoPreview(o,c,to){const add=promoBonus(c,o.lv),pb=Math.max(0,(o.pb||0)-(pbGot(o,c.star)||0))+add;
+  const row=(a,b)=>`<tr><td style="text-align:left;padding:1px 10px 1px 0">${a}</td><td style="text-align:right"><b>${b}</b></td></tr>`;
+  return `<table style="margin:8px auto 0;font-size:13px">${row('전직 보너스 스탯',`공격력 +${pb}`)}${row('환생 스텟',`공격력 +${o.rb||0}`)}</table>`}
 const prevOf=c=>c.star===2||c.star===3?CHARS.find(x=>x.star===c.star-1&&NEXT(x).includes(c)):null,rbGain=o=>Math.max(0,Math.min(tune.rb_stat_max-(o.rb||0),Math.floor(o.lv/tune.rb_stat_div)));
 function rebirth(uid){const o=S.units[uid],c=BYID[o.id],p=prevOf(c);if(!p)return;
   if(!(S.items.rb>0))return ask(`환생서가 없습니다.<br>길드 [교환] → [보석 교환]에서 살 수 있습니다.`);
   const g=rbGain(o),now=o.rb||0;
-  ask(`<b>${c.name}</b> Lv.${o.lv}을(를) 환생시킬까요?<br>${starStr(c.star)} → ${starStr(p.star)} <b>${p.name}</b> Lv.1이 됩니다.<br>환생 스텟 ${now} → <b>${now+g}</b> (최대 ${tune.rb_stat_max}, 공격력에 더함)<br>환생서 1장 사용 (보유 ${S.items.rb}장)`,()=>{
-    addItem('rb',-1);o.rb=now+g;o.id=p.id;o.lv=1;o.exp=0;for(const sl in o.eq||{}){const e=EQUIP[o.eq[sl]];if(!e||!canWear(o,e))unequip(o,sl)}save();refresh()})}
+  ask(`<b>${c.name}</b> Lv.${o.lv}을(를) 환생시킬까요?<br>${starStr(c.star)} → ${starStr(p.star)} <b>${p.name}</b> Lv.1이 됩니다.<br>환생 스텟 ${now} → <b>${now+g}</b> (최대 ${tune.rb_stat_max}, 공격력에 더함)<br>${p.star===1?'전직 보너스가 없어집니다':`${p.name}까지의 전직 보너스만 남습니다`}. 다시 전직하면 그때 레벨로 보너스를 새로 받습니다 (쌓이지 않음).<br>환생서 1장 사용 (보유 ${S.items.rb}장)`,()=>{
+    addItem('rb',-1);o.rb=now+g;const P=o.pbs=o.pbs||{};if(P[p.star]==null){let rest=o.pb||0;for(let t=1;t<c.star;t++)if(P[t]!=null)rest-=P[t];rest=Math.max(0,rest); // 예전 저장: 쌓인 보너스를 단계별로 나눠 기록
+      if(p.star===2&&P[1]==null){P[1]=Math.min(rest,PB_MAX(BYID.rookie));rest-=P[1]}P[p.star]=rest}
+    o.pb=Math.max(0,(o.pb||0)-P[p.star]);o.id=p.id;o.lv=1;o.exp=0;for(const sl in o.eq||{}){const e=EQUIP[o.eq[sl]];if(!e||!canWear(o,e))unequip(o,sl)}save();refresh()})}
 const unequip=(o,sl)=>{const k=o.eq&&o.eq[sl];if(!k)return;addItem('e:'+k);delete o.eq[sl]};
 const equip=(o,k)=>{const e=EQUIP[k];if(!e||!canWear(o,e)||!(S.items['e:'+k]>0))return;const sl=eqSlot(e);unequip(o,sl);o.eq=o.eq||{};o.eq[sl]=k;addItem('e:'+k,-1)};
 // 전직으로 직업이 바뀌어 못 끼는 무기, 없어진 용병의 장비는 보관함으로 돌린다
@@ -1078,15 +1086,15 @@ function renderTemple(){
   if(ttab==='craft'){sel.innerHTML=recipeRow(tmSel,1)}
   else{const o=S.units[tmSel],c=BYID[o.id],w=UPW[c.star],need=c.star===4,no=need&&!awOk(c); // need: 각성서가 있어야 하고 각성석 1개를 쓴다
     sel.innerHTML=`<div class="item s${c.star}"><img src="${URL_[c.id]}"><div><b>${c.name}</b> <span class="stars">${starStr(c.star)}</span><br>Lv.${o.lv}${S.party.includes(tmSel)?' · 파티':''}
-      <br><span class="small">${w} 보너스 공격력 +${promoBonus(c,o.lv)} (Lv.200이면 최대 +${PB_MAX(c)})${o.pb?` · 보유 공격력 +${o.pb}`:''}</span></div>
+      <br><span class="small">전직 보너스 스탯 공격력 +${promoBonus(c,o.lv)} (Lv.200이면 최대 +${PB_MAX(c)})${o.pb?` · 보유 공격력 +${o.pb}`:''}</span></div>
       ${(()=>{const scroll=ttab==='job'&&o.lv<promoLv(c);return (scroll?`<div class="small" style="color:var(--gold)">전직서 1장을 사용합니다 (보유 ${S.items.job||0}장)</div>`:'')
         +(need?[[S.items[awRec(c)]>0,`${c.name} 각성서 (각성해도 남습니다)`],[S.items.awk>0,`각성석 1개 (보유 ${S.items.awk||0}개)`]].map(([y,t])=>`<div class="small" style="color:${y?'#7dff8a':'#ff6060'}">${y?'✔':'✘'} ${t}</div>`).join(''):'')
         +NEXT(c).map(x=>`<button data-to="${x.id}" data-scroll="${scroll?1:''}" ${no?'disabled':''}>${w}: ${x.name} ${starStr(x.star)}</button>`).join('')})()}</div>`;
     sel.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const to=BYID[b.dataset.to],use=[b.dataset.scroll&&'전직서 1장',need&&'각성석 1개'].filter(Boolean); // 바꾸기 전에 확인을 받는다
-      ask(`<b>${josa(c.name,'을','를')}</b> <b>${josa(to.name,'으로','로')}</b> ${starStr(to.star)} ${w}하시겠습니까?<br><span class="small">레벨은 Lv.1이 되고 ${w} 보너스로 공격력 +${promoBonus(c,o.lv)}을 받습니다.${use.length?`<br>${josa(use.join(', '),'을','를')} 사용합니다.`:''}</span>`,()=>{
+      ask(`<b>${josa(c.name,'을','를')}</b> ${starStr(to.star)} <b>${josa(to.name,'으로','로')}</b> ${c.star<=2?'전직':w}하시겠습니까?<br><span class="small">레벨은 Lv.1이 됩니다.${promoPreview(o,c,to)}${use.length?`<br>${josa(use.join(', '),'을','를')} 사용합니다.`:''}</span>`,()=>{
       if(b.dataset.scroll){if(!(S.items.job>0))return;addItem('job',-1)}
       if(need){if(!awOk(c))return;addItem('awk',-1)}
-      o.pb=(o.pb||0)+promoBonus(c,o.lv);o.id=b.dataset.to;o.lv=1;o.exp=0;tmSel=null;save();refresh()})})}
+      o.pbs=o.pbs||{};o.pbs[c.star]=promoBonus(c,o.lv);o.pb=(o.pb||0)+o.pbs[c.star];o.id=b.dataset.to;o.lv=1;o.exp=0;tmSel=null;save();refresh()})})}
   sel.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const t=b.dataset.craft,m=craftMats(t);if(!m)return;
     ask(`<b>${josa(BYID[t].name,'으로','로')}</b> ${starStr(BYID[t].star)} 조합하시겠습니까?<br><span class="small">재료로 쓰이는 용병: ${m.map(k=>`${CH(k).name} Lv.${S.units[k].lv}`).join(', ')}<br>재료 용병은 사라집니다(장비는 보관함으로). 조합서는 남습니다.</span>`,()=>craft(t))});
 }
