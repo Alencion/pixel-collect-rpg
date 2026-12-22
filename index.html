@@ -1485,10 +1485,11 @@ const callBeast=(u,b,k)=>{battle.allies=battle.allies.filter(x=>x.owner!==u);con
   battle.fx.push({x:u.x+28,y:u.y-40,txt:b.n+' 소환!',c:'#9ad870',t:0})};
 const HM_R=130,HM_SEC=5,HM_CR=15,HM_CM=30; // 하이몽크 천수장: 범위(px), 버프 시간(초), 치명타율 +%p, 치명타 피해 +%p
 const INQ_SEC=6,INQ_CD=10,INQ_ATK=.15,INQ_DEF=.3; // 인퀴지터 버프: 시간(초), 쿨타임(초), 공격 피해 +, 방어력 +
-const PAL_SEC=5,PAL_CD=8,PAL_MUL=3; // 팔라딘 방어막: 시간(초), 쿨타임(초), 막는 양(팔라딘 공격력 배)
+const REVIVE_HP=.3,REVIVE_CD=12; // 각성 비숍 부활: 되살릴 때 HP 비율, 쿨타임(초)
+const PAL_SEC=5,PAL_CD=8,PAL_MUL=3,PAL_HEAL=2; // 팔라딘 방어막: 시간(초), 쿨타임(초), 막는 양(팔라딘 공격력 배)
 const DK_CHANCE=.01,NECRO_CD=10; // 데스나이트 확률, 해골 소환 쿨타임(초)
 const METEOR_STUN=2; // 메테오 기절(초)
-const WW_SEC=4,WW_R=110; // 휠윈드 시간(초), 닿는 거리(px)
+const WW_SEC=4,WW_R=110,WW_SLOW_SEC=5; // 휠윈드 시간(초), 닿는 거리(px)
 const SAMURAI_DASH=260; // 일섬으로 움직이는 최대 거리(px)
 // 해골 소환(네크로맨서): 이전 해골은 남는다. 시간 제한 없이 쓰러지거나 주인이 쓰러지면 사라진다. 데스나이트는 낮은 확률
 const SKELS=[{k:'skel',n:'스켈레톤',cls:'warrior',melee:true,hp:.6,atk:.5,def:1,spd:1},{k:'archer',n:'스켈레톤 궁수',cls:'archer',melee:false,hp:.4,atk:.6,def:.5,spd:1},{k:'dk',n:'데스나이트',cls:'warrior',melee:true,hp:1.6,atk:1.1,def:1.6,spd:1}];
@@ -1518,7 +1519,7 @@ const SKILLS={
     const on=f.map(e=>({e,s:(e.x-u.x)*ux+(e.y-u.y)*uy,p:Math.abs((e.y-u.y)*ux-(e.x-u.x)*uy)})).filter(o=>o.s>-10&&o.s<D+30&&o.p<45).sort((a,b)=>a.s-b.s).slice(0,3);
     const x0=u.x,y0=u.y;u.x=Math.max(30,Math.min(690,u.x+ux*D));u.y+=uy*D;u.off=1;
     on.forEach(o=>hit(u,o.e,3.5*k));battle.fx.push({line:[x0,y0-u.scale*12,u.x,u.y-u.scale*12],t:0});return true}},
-  berserker:{n:'휠윈드',d:m=>`${WW_SEC}초 동안 도끼를 휘두르며 돈다: 0.5초마다 가까운 적 최대 3명에게 공격력 ${Math.round(50*m)}%, 도는 동안 자기 방어력 +20%, 공격속도 -20%`,run:(u,f,m,k)=>{if(!near(f,u,WW_R).length)return false;u.ws={t:WW_SEC,tick:0,k};u.db={t:WW_SEC,m:.2};u.sd={t:WW_SEC,m:.2};return true}},
+  berserker:{n:'휠윈드',d:m=>`${WW_SEC}초 동안 도끼를 휘두르며 돈다: 0.5초마다 가까운 적 최대 3명에게 공격력 ${Math.round(50*m)}%, 도는 동안 자기 방어력 +20%, 끝난 뒤 ${WW_SLOW_SEC}초 동안 공격속도 -20%`,run:(u,f,m,k)=>{if(!near(f,u,WW_R).length)return false;u.ws={t:WW_SEC,tick:0,k};u.db={t:WW_SEC,m:.2};return true}},
   marksman:{n:'저격',d:m=>`대상 한 명에게 공격력 ${Math.round(650*m)}% 피해`,run:(u,f,m,k)=>{const t=u.tgt&&u.tgt.hp>0?u.tgt:null;if(!u.near||!t)return false;shoot(u,t,'arrow',()=>hit(u,t,6.5*k));return true}},
   beastmaster:{n:'야수 소환',d:m=>`늑대·곰·사자 중 하나를 무작위로 불러 ${BEAST_SEC}초 동안 함께 싸운다 (짐승 능력치는 자기 능력치 기준, 위력 ×${Math.round(m*100)/100}). 이미 있으면 새로 바뀐다`,run:(u,f,m,k)=>{callBeast(u,BEASTS[Math.floor(Math.random()*3)],k);return true}},
   shadowshot:{n:'그림자 화살비',d:m=>`가장 멀리 있는 적부터 3명에게 그림자 화살: 각 공격력 ${Math.round(220*m)}% 피해와 3초 출혈 ${Math.round(100*m)}%`,run:(u,f,m,k)=>{if(!u.near)return false;f.slice().sort((a,b)=>Math.hypot(b.x-u.x,b.y-u.y)-Math.hypot(a.x-u.x,a.y-u.y)).slice(0,3).forEach(t=>shoot(u,t,'arrow',()=>{hit(u,t,2.2*k);bleed(u,t,1*k)}));return true}},
@@ -1534,9 +1535,13 @@ const SKILLS={
   necromancer:{n:'스켈레톤 소환',cd:()=>NECRO_CD,d:m=>`스켈레톤이나 스켈레톤 궁수를 부른다 (${Math.round(DK_CHANCE*100)}% 확률로 데스나이트). 이전에 부른 해골은 남는다. 능력치는 자기 기준${m>1?`, ×${Math.round(m*100)/100}`:''}`,run:(u,f,m,k)=>{callSkel(u,k);u.off=1;return true}},
   battlemage:{n:'마력 강타',d:m=>`대상과 바로 옆 적에게 공격력 ${Math.round(300*m)}% 피해, 대상 1초 기절`,run:(u,f,m,k)=>{if(!u.near)return false;const t=u.tgt;near(f,t,70).forEach(e=>shoot(u,e,'orb',()=>hit(u,e,3*k)));shoot(u,t,'orb',()=>stunT(t,1));return true}},
   elementalist:{n:'원소 폭풍',d:m=>`무작위 적에게 공격력 ${Math.round(180*m)}% 피해 4번 (같은 적이 여러 번 맞을 수 있음)`,run:(u,f,m,k)=>{if(!u.near)return false;for(let j=0;j<4;j++){const t=pick(f);shoot(u,t,'orb',()=>hit(u,t,1.8*k))}return true}},
+  a_highpriest:{n:'부활',cd:()=>REVIVE_CD,d:m=>`쓰러진 아군 한 명을 HP ${Math.round(REVIVE_HP*100)}%로 되살린다. 쓰러진 아군이 없으면 다친 아군 전원을 공격력 ${Math.round(250*m)}%만큼 회복 (성역)`,run:(u,f,m,k)=>{
+    const d=battle.allies.find(w=>w.hp<=0&&!w.owner);if(!d)return healLow(u,m,2.5*k,99);
+    Object.assign(d,{hp:Math.round(d.max*REVIVE_HP),stun:0,bl:null,g:0,near:0,tgt:null,flash:.3});battle.fx.push({x:d.x,y:d.y-d.scale*H-14,txt:'부활!',c:'#fff3a0',t:0});return true}},
   highpriest:{n:'성역',d:m=>`다친 아군 전원을 공격력 ${Math.round(250*m)}%만큼 회복`,run:(u,f,m,k)=>healLow(u,m,2.5*k,99)},
   inquisitor:{n:'신념의 맹세',cd:()=>INQ_CD,d:m=>`아군 전원 ${INQ_SEC}초 동안 공격 피해 +${Math.round(INQ_ATK*100*m)}%, 방어력 +${Math.round(INQ_DEF*100*m)}% (겹쳐 쌓이지 않음: 더 센 버프가 있으면 그대로 두고 시간만 새로)`,run:(u,f,m,k)=>{m.forEach(w=>{const a=INQ_ATK*k,d=INQ_DEF*k;w.ab={t:INQ_SEC,m:Math.max(a,w.ab&&w.ab.t>0?w.ab.m:0)};w.db={t:INQ_SEC,m:Math.max(d,w.db&&w.db.t>0?w.db.m:0)};battle.fx.push({x:w.x,y:w.y-w.scale*H-14,txt:'공·방↑',c:'#ffd27a',t:0})});return true}},
-  paladin:{n:'수호의 방패',cd:()=>PAL_CD,d:m=>`아군 전원에게 ${PAL_SEC}초 동안 피해를 막는 방어막 (한 명당 공격력 ${Math.round(PAL_MUL*100*m)}%만큼)`,run:(u,f,m,k)=>{const v=Math.round(u.atk*PAL_MUL*k);m.forEach(w=>{w.sh={t:PAL_SEC,v};battle.fx.push({x:w.x,y:w.y-w.scale*H-14,txt:'방어막',c:'#8fd0ff',t:0})});return true}},
+  paladin:{n:'수호의 방패',cd:()=>PAL_CD,d:m=>`가장 가까운 아군 3명에게 ${PAL_SEC}초 방어막(공격력 ${Math.round(PAL_MUL*100*m)}%만큼 피해를 막음)과 공격력 ${Math.round(PAL_HEAL*100*m)}% 회복`,run:(u,f,m,k)=>{const v=Math.round(u.atk*PAL_MUL*k),h=Math.round(u.atk*PAL_HEAL*k);
+    m.filter(w=>w!==u).sort((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)-Math.hypot(b.x-u.x,b.y-u.y)).slice(0,3).forEach(w=>{w.sh={t:PAL_SEC,v};w.hp=Math.min(w.max,w.hp+h);battle.fx.push({x:w.x,y:w.y-w.scale*H-14,txt:'방어막 +'+h,c:'#8fd0ff',t:0})});return true}},
   highmonk:{n:'천수장',d:m=>`자기와 주변(${HM_R}px) 아군을 각각 공격력 ${Math.round(250*m)}%만큼 회복하고 ${HM_SEC}초 동안 치명타율 +${HM_CR}%, 치명타 피해 +${HM_CM}%`,run:(u,f,m,k)=>{m.filter(w=>Math.hypot(w.x-u.x,w.y-u.y)<=HM_R).forEach(w=>{const h=Math.round(u.atk*2.5*k);w.hp=Math.min(w.max,w.hp+h);w.cb={t:HM_SEC,cr:HM_CR,cm:HM_CM};battle.fx.push({x:w.x,y:w.y-w.scale*H-14,txt:'+'+h+' 치명↑',c:'#7dff8a',t:0})});return true}}};
 // 패시브(★3부터): 파티에 있으면 파티 전원 능력치를 올린다. 직업마다 오르는 능력치가 정해져 있다. ★3은 고정값, ★4·★5는 각자 능력치의 %. 같은 패시브는 겹친다
 const PASSIVE={warrior:{n:'수호의 맹세',k:'def'},archer:{n:'사냥꾼의 눈',k:'atk'},rogue:{n:'그림자 의지',k:'atk'},mage:{n:'마력 공명',k:'atk'},healer:{n:'생명의 축복',k:'hp'}};
@@ -1548,7 +1553,7 @@ const passiveOf=c=>{if(c.star<3)return null;const p=PASSIVE_C[c.base||c.id]||PAS
 const passiveTxt=p=>p.edef?`<b>${p.n}</b> <span class="small">적 전원 방어 -${p.v}%</span>`:p.forCls?`<b>${p.n}</b> <span class="small">파티의 ${CLS[p.forCls].n} 계열 공격 +${p.v}%</span>`:p.multi?`<b>${p.n}</b> <span class="small">파티 전원 ${p.multi.map(k=>PK[k]).join('·')} +${p.v}%</span>`:p.gold?`<b>${p.n}</b> <span class="small">파티 전투 골드 +${p.v}%</span>`:p.self?`<b>${p.n}</b> <span class="small">${p.txt(p.v)}</span>`:`<b>${p.n}</b> <span class="small">파티 전원 ${PK[p.k]} +${p.v.toLocaleString()}${p.pct||PKP.has(p.k)?'%':''}${p.k2?`, ${PK[p.k2]} +${p.v2}%`:''}${p.vuln?`, 적이 입는 피해 +${p.vuln}%`:''}</span>`;
 const partyPassive=ids=>{const t={vuln:0,gold:0,edef:0,cls:{}};for(const k in PK)t[k]=t['p'+k]=0;ids.forEach(id=>{const o=S.units[id],p=o&&passiveOf(BYID[o.id]);if(p&&p.edef)t.edef+=p.v;else if(p&&p.forCls)t.cls[p.forCls]=(t.cls[p.forCls]||0)+p.v;else if(p&&p.multi)p.multi.forEach(k=>t['p'+k]+=p.v);else if(p&&p.gold)t.gold+=p.v;else if(p&&!p.self){t[(p.pct?'p':'')+p.k]+=p.v;if(p.k2)t[p.k2]+=p.v2;t.vuln+=p.vuln||0}});return t};
 const applyPassive=(st,pp)=>{for(const k in PK)st[k]=Math.round((st[k]||0)*(1+pp['p'+k]/100))+pp[k];const c=pp.cls&&pp.cls[st.cls];if(c)st.atk=Math.round(st.atk*(1+c/100));return st}; // cls: 그 직업 계열만 공격 +%(아크메이지) // ls(피해 흡혈 %)는 패시브로만 생긴다
-const skillOf=c=>{if(c.star<2)return null;const s=SKILLS[c.base||c.id]||SKILL[c.cls];return {...s,n:(c.star>=5?'각성 ':'')+s.n,cd:s.cd||SKILL[c.cls].cd}}; // 캐릭터마다 자기 스킬, ★5 각성은 바탕 ★4의 스킬을 '각성 …'으로
+const skillOf=c=>{if(c.star<2)return null;const own=SKILLS[c.id]&&c.base,s=own?SKILLS[c.id]:SKILLS[c.base||c.id]||SKILL[c.cls];return {...s,n:(c.star>=5&&!own?'각성 ':'')+s.n,cd:s.cd||SKILL[c.cls].cd}}; // 캐릭터마다 자기 스킬, ★5 각성은 바탕 ★4의 스킬을 '각성 …'으로
 function act(u){
   if(u.skill&&u.cd<=0&&S.autoSkill){const foes=alive(u.side?battle.allies:battle.enemies),mates=alive(u.side?battle.enemies:battle.allies);
     if(foes.length&&u.skill.run(u,foes,mates,skillK(u.star))){u.cd=u.skill.cd();battle.fx.push({x:u.x,y:u.y-u.scale*H-16,txt:u.skill.n+'!',c:'#ffdd55',t:0});return true}}
@@ -1652,7 +1657,7 @@ function update(dt){
   stepMoves(b,dt);
   // 공격속도(spd) 100이면 1초에 게이지 100 = 1번 행동
   for(const u of [...b.allies,...b.enemies]){ if(u.hp<=0)continue; if(u.skill)u.cd-=dt; if(u.life!=null&&(u.life-=dt)<=0)u.hp=0; if(u.ab&&u.ab.t>0)u.ab.t-=dt; if(u.db&&u.db.t>0)u.db.t-=dt; if(u.sd&&u.sd.t>0)u.sd.t-=dt; if(u.sh&&u.sh.t>0)u.sh.t-=dt; if(u.cb&&u.cb.t>0)u.cb.t-=dt;
-    if(u.ws&&u.ws.t>0){u.ws.t-=dt;if((u.ws.tick-=dt)<=0){u.ws.tick+=.5;near(alive(battle.enemies),u,WW_R).sort((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)-Math.hypot(b.x-u.x,b.y-u.y)).slice(0,3).forEach(e=>hit(u,e,.5*u.ws.k))}} // 휠윈드
+    if(u.ws&&u.ws.t>0){u.ws.t-=dt;if(u.ws.t<=0)u.sd={t:WW_SLOW_SEC,m:.2}; /* 휠윈드가 끝나면 공격속도 감소 */if((u.ws.tick-=dt)<=0){u.ws.tick+=.5;near(alive(battle.enemies),u,WW_R).sort((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)-Math.hypot(b.x-u.x,b.y-u.y)).slice(0,3).forEach(e=>hit(u,e,.5*u.ws.k))}} // 휠윈드
     if(u.bl&&(u.bl.tick-=dt)<=0){u.bl.tick+=1;u.bl.left--;u.hp=Math.max(0,u.hp-u.bl.dmg);u.flash=.15;battle.fx.push({x:u.x,y:u.y-u.scale*H,txt:u.bl.dmg,c:'#c03040',t:0});if(u.bl.left<=0)u.bl=null;if(u.hp<=0)continue} // 출혈: 1초마다
     if(u.stun>0){u.stun-=dt;continue} // 기절: 행동 게이지가 차지 않는다
     u.g=Math.min(100,u.g+u.spd*(u.sd&&u.sd.t>0?1-u.sd.m:1)*dt); if(u.g>=100&&act(u))u.g-=100}
