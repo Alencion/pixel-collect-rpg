@@ -75,7 +75,7 @@ window.CONFIG = {
   skill_cd_archer: { value: 7, min: 1, max: 30, step: 0.5 },   // archer 화살비
   skill_cd_mage: { value: 8, min: 1, max: 30, step: 0.5 },     // mage 화염 폭발
   skill_stun_sec: { value: 1, min: 0, max: 5, step: 0.25 }, // squire 방패 돌진: stun on the target (no action, no movement)
-  skill_star_bonus: { value: 0.25, min: 0, max: 1, step: 0.05 }, // skill power added per star above ★2
+  skill_awaken_mul: { value: 1.25, min: 1, max: 3, step: 0.05 }, // ★5 awakened units use their ★4 skill at this power
   survive_exp_bonus: { value: 0.1, min: 0, max: 1, step: 0.05 }, // extra EXP (leader and units) when every ally survives a win
   daily_free_gems: { value: 20, min: 0, max: 500, step: 5 },     // guild daily shop: free gems per claim
   daily_free_gold: { value: 200, min: 0, max: 100000, step: 50 }, // guild daily shop: free gold per claim
@@ -126,6 +126,34 @@ window.CONFIG = {
   passive_hp: { value: 1200, min: 0, max: 10000, step: 50 },     // ★3 healer passive: party HP +this
   passive_pct4: { value: 5, min: 0, max: 50, step: 1 },        // ★4 passive: party stat +this % of each member's own stat
   passive_pct5: { value: 8, min: 0, max: 50, step: 1 },        // ★5 passive: party stat +this %
+  warlord_vuln4: { value: 10, min: 0, max: 50, step: 1 },      // ★4 warlord passive: enemies take +this % damage
+  warlord_vuln5: { value: 13, min: 0, max: 50, step: 1 },      // ★5 awakened warlord passive: enemies take +this % damage
+  samurai_cm4: { value: 20, min: 0, max: 200, step: 5 },      // ★4 samurai passive: party crit damage +this %p
+  samurai_cm5: { value: 25, min: 0, max: 200, step: 5 },      // ★5 awakened samurai passive: party crit damage +this %p
+  berserker_ls4: { value: 5, min: 0, max: 30, step: 1 },      // ★4 berserker passive: heals himself this % of damage he deals
+  berserker_ls5: { value: 7, min: 0, max: 30, step: 1 },      // ★5 awakened berserker passive
+  reaper_ls4: { value: 2, min: 0, max: 30, step: 1 },         // ★4 reaper passive: party heals this % of damage dealt
+  reaper_ls5: { value: 3, min: 0, max: 30, step: 1 },         // ★5 awakened reaper passive
+  marksman_spd4: { value: 10, min: 0, max: 100, step: 1 },    // ★4 sniper passive: party attack speed +this (100 = 1 action/s)
+  marksman_spd5: { value: 13, min: 0, max: 100, step: 1 },    // ★5 awakened sniper passive
+  beastmaster_hp4: { value: 5, min: 0, max: 50, step: 1 },   // ★4 beast master passive: party HP +this % (summons too, via the owner's HP)
+  beastmaster_hp5: { value: 8, min: 0, max: 50, step: 1 },   // ★5 awakened beast master passive
+  shadowshot_cr4: { value: 1, min: 0, max: 50, step: 1 },     // ★4 shadow archer passive: party crit chance +this %p
+  shadowshot_cr5: { value: 2, min: 0, max: 50, step: 1 },     // ★5 awakened shadow archer
+  shadowshot_cm4: { value: 10, min: 0, max: 200, step: 5 },   // ★4 shadow archer passive: party crit damage +this %p
+  shadowshot_cm5: { value: 13, min: 0, max: 200, step: 5 },   // ★5 awakened shadow archer
+  kunoichi_dodge4: { value: 10, min: 0, max: 60, step: 1 },  // ★4 kunoichi passive: her own chance (%) to dodge an attack
+  kunoichi_dodge5: { value: 13, min: 0, max: 60, step: 1 },  // ★5 awakened kunoichi
+  phantom_gold4: { value: 5, min: 0, max: 100, step: 1 },    // ★4 phantom passive: battle gold +this % (stages, gold dungeon, awakening trial)
+  phantom_gold5: { value: 8, min: 0, max: 100, step: 1 },    // ★5 awakened phantom
+  spirit_pct4: { value: 3, min: 0, max: 50, step: 1 },      // ★4 spirit archer passive: party attack, defense and HP each +this %
+  spirit_pct5: { value: 5, min: 0, max: 50, step: 1 },      // ★5 awakened spirit archer
+  inq_pct4: { value: 4, min: 0, max: 50, step: 1 },         // ★4 inquisitor passive: party attack and defense each +this %
+  inq_pct5: { value: 6, min: 0, max: 50, step: 1 },         // ★5 awakened inquisitor
+  archmage_mage_atk4: { value: 10, min: 0, max: 100, step: 1 }, // ★4 archmage passive: mage-class party members' attack +this %
+  archmage_mage_atk5: { value: 13, min: 0, max: 100, step: 1 }, // ★5 awakened archmage
+  necro_def4: { value: 10, min: 0, max: 90, step: 1 },       // ★4 necromancer passive: every enemy's defense -this %
+  necro_def5: { value: 13, min: 0, max: 90, step: 1 },       // ★5 awakened necromancer
   gold_dungeon_tickets: { value: 3, min: 1, max: 10, step: 1 },     // gold dungeon: entry tickets per day (UTC); used only on a win
   gold_dungeon_levels: { value: 30, min: 5, max: 60, step: 1 },     // gold dungeon: number of levels, spread evenly from stage 1-1 to the last stage
   gold_dungeon_gold_mult: { value: 8, min: 1, max: 50, step: 1 },   // gold dungeon reward = gold of the level's matching stage × this
