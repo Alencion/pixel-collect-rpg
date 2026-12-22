@@ -6,7 +6,8 @@
 // it is a list of nine, not one slider.
 window.CONFIG = {
   time_limit: { value: 120, min: 30, max: 300, step: 10 }, // seconds before a battle is lost
-  star_time: { value: 30, min: 5, max: 120, step: 1 },     // seconds for the third star
+  star_time: { value: 20, min: 5, max: 120, step: 1 },     // seconds for the third star
+  walk_speed: { value: 110, min: 40, max: 300, step: 5 },   // battle walking speed of every unit (px per second; was 150)
   boss_hp: { value: 2.2, min: 1, max: 5, step: 0.1 },      // boss HP multiplier
   boss_atk: { value: 1.5, min: 1, max: 3, step: 0.1 },     // boss attack multiplier
   pity: { value: 70, min: 10, max: 200, step: 1 },         // summons until the banner's goal is certain
@@ -62,7 +63,8 @@ window.CONFIG = {
   promo_lv_per_atk: { value: 2, min: 1, max: 10, step: 1 }, // promotion (★1→★2 and ★2→★3): +1 permanent attack per this many levels at promotion
   hire2_price: { value: 10000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
   hire3_price: { value: 100000, min: 10000, max: 1000000, step: 10000 }, // guild gold price of a ★3 mercenary (no promotion/master bonus)
-  hire3_alv: { value: 80, min: 1, max: 200, step: 1 }, // leader (용병단장) level that unlocks ★3 hiring
+  hire3_alv: { value: 80, min: 1, max: 200, step: 1 }, // leader (용병단장) level that unlocks ★3 hiring (with hire3_ch)
+  hire3_ch: { value: 3, min: 1, max: 9, step: 1 },    // chapter the player must reach (previous chapter's boss cleared) to unlock ★3 hiring (with hire3_alv)
   skill_cd_warrior: { value: 6, min: 1, max: 30, step: 0.5 },  // skill cooldown (s): warrior 강타
   skill_cd_healer: { value: 6, min: 1, max: 30, step: 0.5 },   // healer 치유의 빛
   skill_cd_rogue: { value: 7, min: 1, max: 30, step: 0.5 },    // rogue 연속 베기
@@ -99,6 +101,10 @@ window.CONFIG = {
   gemx_paper_max: { value: 3, min: 1, max: 20, step: 1 },         // ... purchases per day
   gemx_awk_price: { value: 5000, min: 100, max: 50000, step: 100 }, // gem exchange tab: gems for 1 각성석
   gemx_awk_max: { value: 1, min: 1, max: 20, step: 1 },           // ... purchases per day
+  gemx_rb_price: { value: 500, min: 10, max: 50000, step: 10 },   // gem exchange tab: gems for 1 환생서 (rebirth scroll)
+  gemx_rb_max: { value: 1, min: 1, max: 20, step: 1 },            // ... purchases per day
+  rb_stat_div: { value: 2, min: 1, max: 10, step: 1 },            // rebirth: rebirth stat gained = level / this (Lv.200 -> 100)
+  rb_stat_max: { value: 200, min: 10, max: 1000, step: 10 },      // rebirth: most rebirth stat a unit can hold (added to attack)
   gem_shop_test: { value: 0, min: 0, max: 1, step: 1 },           // gem shop: 1 = packs are granted without payment (testing), 0 = "coming soon". SET TO 0 BEFORE SHARING
   meat_regen_sec: { value: 60, min: 10, max: 600, step: 10 },    // seconds to regain 1 meat
   melee_range: { value: 45, min: 20, max: 80, step: 1 },      // px between centers where melee units start hitting

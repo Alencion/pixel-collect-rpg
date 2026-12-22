@@ -674,7 +674,8 @@ const BASE2={merc:[1000,80,40],elfarcher:[680,110,20],apprentice:[600,95,15],thi
 const modOf=c=>BASE2[c.id]?[1,1,1]:STATMOD[c.base||c.id]||[1,1,1];
 function statsOf(c,lv,pb=0){const b=CLS[c.cls],m=modOf(c),v=BASE2[c.id],I={hp:0,atk:1,def:2},f=k=>Math.round(v?v[I[k]]+(starStat(k,c.star,lv)-starStat(k,c.star,1))*b[k]/CLS.warrior[k]:starStat(k,c.star,lv)*b[k]/CLS.warrior[k]*m[I[k]]); // pb: 전직·마스터 보너스(고정 공격력)
   return {hp:f('hp'),atk:f('atk')+pb,def:f('def'),K:30*starStat('def',c.star,lv)/12,spd:b.spd,cr:b.cr,cm:b.cm,cls:c.cls}}
-const stats=uid=>{const o=S.units[uid],st=statsOf(BYID[o.id],o.lv,o.pb||0);for(const k of Object.values(o.eq||{})){const e=EQUIP[k];if(e){st.atk+=e.atk||0;st.def+=e.def||0;st.hp+=e.hp||0}}return st};
+const stats=uid=>{const o=S.units[uid],st=statsOf(BYID[o.id],o.lv,o.pb||0);st.atk+=o.rb||0; // 환생 스텟: 공격력에 더한다
+for(const k of Object.values(o.eq||{})){const e=EQUIP[k];if(e){st.atk+=e.atk||0;st.def+=e.def||0;st.hp+=e.hp||0}}return st};
 // 장비 착용: 칸은 무기(w)·갑옷(a). 무기는 장비에 적힌 직업만, 갑옷(cls:null)은 누구나. 끼면 보관함에서 1개 빠지고, 빼면 돌아온다
 let eqFor=null; // 용병 상세 창의 장비 칸에서 넘어왔으면 그 용병을 장비 탭 목록 맨 위에
 const wornBy=k=>Object.keys(S.units).filter(u=>Object.values(S.units[u].eq||{}).includes(k));
@@ -686,6 +687,12 @@ const wearList=k=>{const e=EQUIP[k],sl=eqSlot(e),us=Object.keys(S.units).filter(
     note=on?'해제':cur?`교체 (${EQUIP[cur].name})`:'착용';
     return `<button data-wear="${u}" ${!on&&!(S.items['e:'+k]>0)?'disabled':''} class="${on?'on':''}"><img src="${URL_[c.id]}"><span>${c.name} <span class="small">Lv.${o.lv}${S.party.includes(u)?' · 파티':''}</span><br><b>${note}</b></span></button>`}).join('')}</div>`};
 const eqSlot=e=>e.slot||(e.cls?'w':'a'),canWear=(o,e)=>e.slot!=='x'&&(!e.cls||e.cls===BYID[o.id].cls); // 악세사리('x')는 칸이 생길 때까지 못 낀다
+const prevOf=c=>c.star===2||c.star===3?CHARS.find(x=>x.star===c.star-1&&NEXT(x).includes(c)):null,rbGain=o=>Math.max(0,Math.min(tune.rb_stat_max-(o.rb||0),Math.floor(o.lv/tune.rb_stat_div)));
+function rebirth(uid){const o=S.units[uid],c=BYID[o.id],p=prevOf(c);if(!p)return;
+  if(!(S.items.rb>0))return ask(`환생서가 없습니다.<br>길드 [교환] → [보석 교환]에서 살 수 있습니다.`);
+  const g=rbGain(o),now=o.rb||0;
+  ask(`<b>${c.name}</b> Lv.${o.lv}을(를) 환생시킬까요?<br>${starStr(c.star)} → ${starStr(p.star)} <b>${p.name}</b> Lv.1이 됩니다.<br>환생 스텟 ${now} → <b>${now+g}</b> (최대 ${tune.rb_stat_max}, 공격력에 더함)<br>환생서 1장 사용 (보유 ${S.items.rb}장)`,()=>{
+    addItem('rb',-1);o.rb=now+g;o.id=p.id;o.lv=1;o.exp=0;for(const sl in o.eq||{}){const e=EQUIP[o.eq[sl]];if(!e||!canWear(o,e))unequip(o,sl)}save();refresh()})}
 const unequip=(o,sl)=>{const k=o.eq&&o.eq[sl];if(!k)return;addItem('e:'+k);delete o.eq[sl]};
 const equip=(o,k)=>{const e=EQUIP[k];if(!e||!canWear(o,e)||!(S.items['e:'+k]>0))return;const sl=eqSlot(e);unequip(o,sl);o.eq=o.eq||{};o.eq[sl]=k;addItem('e:'+k,-1)};
 // 전직으로 직업이 바뀌어 못 끼는 무기, 없어진 용병의 장비는 보관함으로 돌린다
@@ -896,8 +903,12 @@ function formHTML(){ // 화면 왼쪽이 후열, 오른쪽이 전열 (전투 화
     h+=`<div class="fc on" data-cell="${cell}">${id?`<img src="${UURL(id)}" title="${CH(id).name}"><span class="flv">Lv.${S.units[id].lv}</span>`:''}</div>`}
   return `<div class="form">${h}</div>`;
 }
+// ★4 이상은 같은 용병을 한 파티에 한 명만. without: 빠질 용병(교체할 때)
+const dupHi=(id,without)=>{const c=CH(id);return c.star>=4&&S.party.some(x=>x!==id&&x!==without&&S.units[x].id===c.id)};
+const dupMsg=id=>`<b>${CH(id).name}</b>는 이미 파티에 있습니다.<br>${starStr(4)} 이상 용병은 한 파티에 같은 용병을 한 명만 넣을 수 있습니다.`;
 function placeAt(id,cell){ // 고른 칸에 용병을 넣는다. 칸에 있던 용병은 id의 원래 자리로, 새로 들어오면 빠진다
   const who=S.party.find(x=>S.pos[x]===cell);if(who===id)return;
+  if(!S.party.includes(id)&&dupHi(id,who)){ask(dupMsg(id));return}
   if(S.party.includes(id)){if(who)S.pos[who]=S.pos[id];S.pos[id]=cell}
   else if(who){S.party[S.party.indexOf(who)]=id;delete S.pos[who];S.pos[id]=cell}
   else if(S.party.length<6){S.party.push(id);S.pos[id]=cell}
@@ -952,7 +963,7 @@ const MATURL={};{const P=(f)=>{const c=document.createElement('canvas');c.width=
   MATURL.spore=P((x,y)=>{if(y>=13&&y<21&&x>9&&x<15)return x<11||x>13||y>19?'#3a2a2a':'#e8dcc0';const d=Math.hypot((x-12)/10,(y-13)/8);if(y>14||d>1)return null;if(d>.85||y>13.5)return '#2a1438';return D(x,y,8,9,1.6)<1||D(x,y,15,8,1.4)<1||D(x,y,12,5,1.2)<1?'#f0d8ff':'#9b4fd6'});
   MATURL.ent=P((x,y)=>{const d=D(x,y,12,12,9);return d>1?(d<1.25&&(Math.round(x+y)%3===0)?'#7dff8a66':null):d>.85?'#0d3a1a':d<.3?'#eaffd0':d<.6?'#8cf06a':'#2fae45'})}
 Object.entries(EQUIP).forEach(([k,e])=>{if(e.img){const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d'),im=new Image();im.onload=()=>{x.filter='hue-rotate(-75deg) saturate(1.8) brightness(1.2)';x.drawImage(im,0,0);EQURL[k]=c.toDataURL()};im.src=MATURL[e.img];EQURL[k]=MATURL[e.img]}}); // 엔트의 정수(악세사리) = 정수 그림을 금빛으로
-const PAPER_URL=icon24('paper').toDataURL(),JOB_URL=icon24('scroll').toDataURL(),AWK_URL=icon24('shard').toDataURL(),AWF_URL=(()=>{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.beginPath();x.moveTo(4,22);x.lineTo(13,1);x.lineTo(21,9);x.lineTo(15,23);x.closePath();x.clip();x.drawImage(icon24('shard'),0,0);return c.toDataURL()})(); // 각성석의 조각: 각성석 그림의 한 조각
+const PAPER_URL=icon24('paper').toDataURL(),JOB_URL=icon24('scroll').toDataURL(),RB_URL=(()=>{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.filter='hue-rotate(150deg) saturate(1.6)';x.drawImage(icon24('scroll'),0,0);return c.toDataURL()})(),AWK_URL=icon24('shard').toDataURL(),AWF_URL=(()=>{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.beginPath();x.moveTo(4,22);x.lineTo(13,1);x.lineTo(21,9);x.lineTo(15,23);x.closePath();x.clip();x.drawImage(icon24('shard'),0,0);return c.toDataURL()})(); // 각성석의 조각: 각성석 그림의 한 조각
 const eqDesc=e=>e.slot==='x'?'악세사리 · 착용은 추후 추가':[e.atk&&`공격 +${e.atk}`,e.def&&`방어 +${e.def}`,e.hp&&`HP +${e.hp}`].filter(Boolean).join(' · ')+(e.cls?` · ${CLS[e.cls].n}`:' · 공용');
 // 길드: 탭 [용병 고용] [교환]. 교환 아래 서브 탭 [장비] [기간], 기간은 왼쪽 세로 목록 [일일] [주간] [월간]
 let gtab='hire',gsub='equip',gper='day';
@@ -981,7 +992,8 @@ const gemGoods=()=>[
   {k:'meat',n:tune.gemx_meat,price:tune.gemx_meat_price,max:tune.gemx_meat_max},
   {k:'job',n:1,price:tune.gemx_job_price,max:tune.gemx_job_max},
   {k:'paper',n:tune.gemx_paper,price:tune.gemx_paper_price,max:tune.gemx_paper_max},
-  {k:'awk',n:1,price:tune.gemx_awk_price,max:tune.gemx_awk_max}].map(o=>({...o,cur:'gems',key:o.k}));
+  {k:'awk',n:1,price:tune.gemx_awk_price,max:tune.gemx_awk_max},
+  {k:'rb',n:1,price:tune.gemx_rb_price,max:tune.gemx_rb_max}].map(o=>({...o,cur:'gems',key:o.k}));
 // 보석 상점: [보석, 원]. 시제품이라 실제 결제가 없다. gem_shop_test가 1이면 돈 없이 지급, 0이면 준비 중 안내만
 const GEM_PACKS=[[100,1200],[550,5900],[1200,12000],[2600,25000],[6500,59000],[14000,119000]];
 // 게임 안 확인창 (브라우저 confirm/alert는 샌드박스에서 막힐 수 있다). onOk가 없으면 알림만
@@ -1023,15 +1035,18 @@ function renderGuild(){const on=(sel,v)=>document.querySelectorAll(`[data-${sel}
       else priceBtn(d,{name,price:o.price,cur:o.cur,verb:o.cur==='paper'?'교환':'구매'},()=>{if(o.cur==='paper')addItem('paper',-o.price);else S[o.cur]-=o.price;
         if(o.once)gainItem(o.k);else{R?R.add(o.n):addItem(o.k,o.n);lim[key]={p:id,c:cnt+1}}});
       g.appendChild(d)});return}
+  const hire3Conds=()=>{const c=tune.hire3_ch-1;return [[S.cleared>=START[c]-1,`${c+1}챕터 · ${CHAPTERS[c].name} 입장 (${c}챕터 보스 클리어)`],[S.alv>=tune.hire3_alv,`용병단장 Lv.${tune.hire3_alv} 이상 (지금 Lv.${S.alv})`]]},hire3Ok=()=>hire3Conds().every(x=>x[0]); // ★3 고용 조건
   const cnt=id=>Object.values(S.units).filter(u=>u.id===id).length; // 2성 고용: 전직 보너스 없이 Lv.1부터 키운다
   const goods=mode==='hire'?[{name:'신입',img:URL_.rookie,st:1,desc:`${cnt('rookie')}명 보유`,price:qFree('hire')?0:1000,give:()=>newUnit('rookie')},
       ...NEXT(BYID.rookie).map(c=>({name:c.name,img:URL_[c.id],st:2,desc:`${CLS[c.cls].n} · ${cnt(c.id)}명 보유`,price:tune.hire2_price,give:()=>newUnit(c.id)})),
-      ...(S.alv>=tune.hire3_alv?CHARS.filter(c=>c.star===3&&!c.base).map(c=>({name:c.name,img:URL_[c.id],st:3,desc:`${CLS[c.cls].n} · ${cnt(c.id)}명 보유`,price:tune.hire3_price,give:()=>newUnit(c.id)})):[])] // ★3 고용: 용병단장 Lv.hire3_alv부터, 마스터 보너스 없음
+      ...CHARS.filter(c=>c.star===3&&!c.base).map(c=>({name:c.name,img:URL_[c.id],st:3,desc:`${CLS[c.cls].n} · ${cnt(c.id)}명 보유`,price:tune.hire3_price,lock:!hire3Ok(),give:()=>newUnit(c.id)}))] // ★3 고용: 용병단장 Lv.hire3_alv부터, 마스터 보너스 없음
     :Object.entries(EQUIP).filter(([k,e])=>e.price).map(([k,e])=>({name:e.name,img:EQURL[k],st:1,desc:eqDesc(e)+` · ${S.items['e:'+k]||0}개 보유`,price:e.price,give:()=>addItem('e:'+k)}));
   if(mode==='equip')g.innerHTML='<div class="small" style="grid-column:1/-1;color:var(--gold)">산 장비는 용병단 [장비] 탭에서 장비를 누르고 용병을 골라 낍니다. 무기는 맞는 직업만, 갑옷은 누구나.</div>';
-  if(mode==='hire')g.innerHTML=`<div class="gHead flow"><span class="chip">${starStr(2)} 용병 고용</span><span class="chip bad">전직 보너스 없음</span><span class="arr">vs</span><span class="chip">신입 키워 전직</span><span class="chip good">공격력 +${PB_MIN(BYID.rookie)} ~ +${PB_MAX(BYID.rookie)}</span></div>`+(S.alv<tune.hire3_alv?`<div class="small" style="grid-column:1/-1">🔒 용병단장 Lv.${tune.hire3_alv}부터 ${starStr(3)} 용병도 고용할 수 있습니다. (지금 Lv.${S.alv})</div>`:'');
+  if(mode==='hire')g.innerHTML=`<div class="gHead flow"><span class="chip">${starStr(2)} 용병 고용</span><span class="chip bad">전직 보너스 없음</span><span class="arr">vs</span><span class="chip">신입 키워 전직</span><span class="chip good">공격력 +${PB_MIN(BYID.rookie)} ~ +${PB_MAX(BYID.rookie)}</span></div>`;
   goods.forEach(o=>{const d=document.createElement('div');d.className=`card s${o.st}`;
     d.innerHTML=`<img src="${o.img}"><div>${o.name}</div><div class="small">${o.desc}</div>`;
+    if(o.lock){d.classList.add('owned');d.insertAdjacentHTML('beforeend','<span class="ownTag">🔒 잠김</span>');const x=document.createElement('button');x.className='ownBtn';x.textContent='🔒 잠김';d.appendChild(x);
+      d.onclick=()=>ask(`<b>${josa(o.name,'은','는')}</b> 아직 고용할 수 없습니다.<br>${starStr(3)} 용병은 아래 두 조건을 모두 채우면 고용할 수 있습니다.<br>`+hire3Conds().map(([y,t])=>`<div class="small" style="color:${y?'#7dff8a':'#ff6060'}">${y?'✔':'✘'} ${t}</div>`).join(''));g.appendChild(d);return}
     priceBtn(d,{name:o.name,price:o.price,cur:'gold',verb:mode==='hire'?'고용':'구매'},()=>{S.gold-=o.price;o.give()});g.appendChild(d)})}
 // 신전: 오른쪽은 탭(전직·마스터·조합·각성)별 카드 목록, 왼쪽은 고른 카드의 선택지. 조건이 안 되는 카드는 흐리게, 누르면 이유를 알려 준다
 let ttab='job',tmSel=null;
@@ -1140,10 +1155,10 @@ function renderCol(){
   // 진형 위에 뜨는 팝업: 그림, 능력치, 레벨업 버튼. ×로 닫는다
   det.innerHTML=`<button class="x" id="detX">×</button><img src="${URL_[c.id]}"><div><b>${c.name}</b> <span class="stars">${starStr(c.star)}</span> <span class="small">${CLS[c.cls].n}</span></div>
     <div>Lv.${o.lv}/${maxLv(c)}${o.lv<maxLv(c)?` <span class="small">(EXP ${(o.exp||0).toLocaleString()}/${uExpNeed(c,o.lv).toLocaleString()})</span>`:''}</div>
-    <div class="stat"><span>전투력 <b>${power(st)}</b></span><span>HP <b>${st.hp}</b></span><span>공격 <b>${st.atk}</b>${o.pb?` <span class="bonus" title="전직 보너스">(+${o.pb})</span>`:''}</span><span>방어 <b>${st.def}</b></span><span>공격속도 <b>${st.spd}</b></span><span>치명타율 <b>${st.cr}%</b></span><span>치명타 피해 <b>${st.cm}%</b></span><span style="grid-column:1/-1">${c.star>=2?`스킬 <b>${skillOf(c).n}</b> <span class="small">쿨타임 ${skillOf(c).cd()}초 · ${skillOf(c).d(skillK(c.star))}</span>`:'<span class="small">스킬: ★2부터</span>'}</span><span style="grid-column:1/-1">${passiveOf(c)?'패시브 '+passiveTxt(passiveOf(c)):'<span class="small">패시브: ★3부터</span>'}</span><span>${!isMelee(c)&&(c.rng||RNG[c.cls])?'사거리 <b>'+(c.rng||RNG[c.cls])+'</b>':'<b>근접</b> (사거리 '+tune.melee_range+')'}</span></div>
+    <div class="stat"><span>전투력 <b>${power(st)}</b></span><span>HP <b>${st.hp}</b></span><span>공격 <b>${st.atk}</b>${o.pb?` <span class="bonus" title="전직 보너스">(+${o.pb})</span>`:''}</span><span>환생 스텟 <b>${o.rb||0}</b>/${tune.rb_stat_max}</span><span>방어 <b>${st.def}</b></span><span>공격속도 <b>${st.spd}</b></span><span>치명타율 <b>${st.cr}%</b></span><span>치명타 피해 <b>${st.cm}%</b></span><span style="grid-column:1/-1">${c.star>=2?`스킬 <b>${skillOf(c).n}</b> <span class="small">쿨타임 ${skillOf(c).cd()}초 · ${skillOf(c).d(skillK(c.star))}</span>`:'<span class="small">스킬: ★2부터</span>'}</span><span style="grid-column:1/-1">${passiveOf(c)?'패시브 '+passiveTxt(passiveOf(c)):'<span class="small">패시브: ★3부터</span>'}</span><span>${!isMelee(c)&&(c.rng||RNG[c.cls])?'사거리 <b>'+(c.rng||RNG[c.cls])+'</b>':'<b>근접</b> (사거리 '+tune.melee_range+')'}</span></div>
     <div class="eqrow"><b>장비</b>${['w','a'].map(sl=>{const k=o.eq&&o.eq[sl],e=k&&EQUIP[k];return `<button class="eqslot" data-sl="${sl}" title="${e?e.name+' · '+eqDesc(e):''}">${e?`<img src="${EQURL[k]}">`:`<span class="small">${sl==='w'?'무기':'갑옷'}</span>`}</button>`}).join('')}</div>
     <div class="lvrow"><b>레벨업</b><button id="lvBtn" ${o.lv>=maxLv(c)||(!qFree('lv')&&S.gold<cost)?'disabled':''}>+1 <span>${qFree('lv')?'무료':'●'+cost.toLocaleString()}</span></button><button id="lv10" ${o.lv>=maxLv(c)||(!qFree('lv')&&S.gold<cost)?'disabled':''}>+${t10-o.lv} <span>${qFree('lv')?'무료':'●'+costTo(t10).toLocaleString()}</span></button></div>
-    <div class="ptrow"><button id="ptBtn" ${!inP&&S.party.length>=6?'disabled':''}>${inP?'파티 해제':'파티 편성'}</button>${canPromo(selId)?`<button id="goPromo" class="toTemple" title="신전에서 ${UPW[c.star]}"><img src="${ICURL.temple}">${UPW[c.star]}<span class="ttDot"></span></button>`:''}</div>
+    <div class="ptrow"><button id="ptBtn" ${!inP&&S.party.length>=6?'disabled':''}>${inP?'파티 해제':'파티 편성'}</button>${prevOf(c)?`<button id="rbBtn" title="환생서 1장: ${starStr(c.star-1)}로, 환생 스텟 +${rbGain(o)}">환생 <span class="small">(환생서 ${S.items.rb||0})</span></button>`:''}${canPromo(selId)?`<button id="goPromo" class="toTemple" title="신전에서 ${UPW[c.star]}"><img src="${ICURL.temple}">${UPW[c.star]}<span class="ttDot"></span></button>`:''}</div>
     ${canPromo(selId)?'':NEXT(c).length?`<div class="promoProg"><span class="small">${o.lv<promoLv(c)?`${UPW[c.star]}까지 Lv.${o.lv}/${promoLv(c)}`:'각성에 필요: '+[S.items[awRec(c)]>0?'':'각성서',S.items.awk>0?'':'각성석 1개'].filter(Boolean).join(', ')}</span><i style="width:${Math.min(100,Math.round(o.lv/promoLv(c)*100))}%"></i></div>`:''}</div>`;
   const lvUp=n=>{while(n-->0&&o.lv<maxLv(c)&&(qFree('lv')||S.gold>=lvCost(c,o.lv))){if(!qFree('lv'))S.gold-=lvCost(c,o.lv);o.lv++;qTick('lv')}refresh()}; // 골드가 되는 만큼 올린다
   $('detX').onclick=()=>{selId=null;renderCol()};
@@ -1151,8 +1166,9 @@ function renderCol(){
   // 장비 칸을 누르면 장비 탭으로: 낀 장비가 있으면 그 장비, 없으면 이 용병이 낄 수 있는 그 칸의 첫 장비를 고른 채로
   det.querySelectorAll('.eqslot').forEach(b=>b.onclick=()=>{const sl=b.dataset.sl,k=(o.eq&&o.eq[sl])||Object.keys(EQUIP).find(k=>eqSlot(EQUIP[k])===sl&&canWear(o,EQUIP[k])&&(S.items['e:'+k]||wornBy(k).length));
     ctab='equip';selItem=k?'e:'+k:null;eqFor=selId;renderCol()});
+  {const b=$('rbBtn');if(b)b.onclick=()=>rebirth(selId)}
   $('lvBtn').onclick=()=>lvUp(1);$('lv10').onclick=()=>lvUp(Math.floor(o.lv/10)*10+10-o.lv);
-  $('ptBtn').onclick=()=>{ if(inP){ if(S.party.length>1) S.party=S.party.filter(x=>x!==selId) } else S.party.push(selId); fixPos(); refresh() };
+  $('ptBtn').onclick=()=>{ if(inP){ if(S.party.length>1) S.party=S.party.filter(x=>x!==selId) } else if(dupHi(selId)) return ask(dupMsg(selId)); else S.party.push(selId); fixPos(); refresh() };
 }
 
 // 도감: 모든 용병을 성급별로. 직업 탭으로 거르고, 누르면 오른쪽에 Lv.1·Lv.MAX 능력치, 스킬, 얻는 법
@@ -1186,7 +1202,7 @@ const PITYOF={recipe:{key:'pity',goal:'각성서가',hit:k=>k.startsWith('r:a_')
 const BANNERS={recipe:{name:'일반 조합서',desc:'확률: 찢어진 종이 80% · 전직서 10% · <span style="color:var(--s4)">★4 조합서 8%</span> · <span style="color:var(--s5)">★5 각성서 2%</span><br><div class="flow" style="margin:6px 0"><span class="chip">찢어진 종이</span><span class="arr">▶</span><span class="chip">길드: ★4 조합서·전직서</span></div><div class="flow" style="margin:6px 0"><span class="chip">각성서 + 각성석</span><span class="arr">▶</span><span class="chip">신전: ★4 Lv.100부터 ★5로</span></div><div class="flow" style="margin:6px 0"><span class="chip">전직서</span><span class="arr">▶</span><span class="chip">신전: 신입 바로 ★★ (레벨 무관)</span></div>',
     roll:()=>{const r=Math.random(),pick=st=>{const p=CHARS.filter(c=>c.star===st);return p[Math.floor(Math.random()*p.length)].id};
       return r<.02?{k:'r:'+pick(5)}:r<.10?{k:'r:'+pick(4)}:r<.20?{k:'job'}:{k:'paper'}}}};
-const itemView=k=>k==='paper'?{img:PAPER_URL,name:'찢어진 종이',st:1}:k==='awk'?{img:AWK_URL,name:'각성석',st:5,tag:'각성'}:k==='awf'?{img:AWF_URL,name:'각성석의 조각',st:4}:k.startsWith('m:')?{img:MATURL[k.slice(2)],name:MATS[k.slice(2)].name,st:k==='m:ent'?4:2,tag:'재료'}:k==='job'?{img:JOB_URL,name:'전직서',st:2}
+const itemView=k=>k==='rb'?{img:RB_URL,name:'환생서',st:3,tag:'환생'}:k==='paper'?{img:PAPER_URL,name:'찢어진 종이',st:1}:k==='awk'?{img:AWK_URL,name:'각성석',st:5,tag:'각성'}:k==='awf'?{img:AWF_URL,name:'각성석의 조각',st:4}:k.startsWith('m:')?{img:MATURL[k.slice(2)],name:MATS[k.slice(2)].name,st:k==='m:ent'?4:2,tag:'재료'}:k==='job'?{img:JOB_URL,name:'전직서',st:2}
   :{img:RIMG(k.slice(2),k.startsWith('r:a_')),name:BYID[BYID[k.slice(2)].base||k.slice(2)].name+' '+RN(k.slice(2)),st:BYID[k.slice(2)].star,tag:RN(k.slice(2))};
 function renderSum(){const m=$('sumMenu');m.innerHTML=Object.entries(BANNERS).map(([k,b])=>`<button data-ban="${k}" class="${k===sban?'on':''}">${b.name}</button>`).join('');
   m.querySelectorAll('[data-ban]').forEach(x=>x.onclick=()=>{sban=x.dataset.ban;$('pull').innerHTML='';renderSum()});
@@ -1423,7 +1439,7 @@ function hit(a,t,mul){const C=CLS[a.cls]||{},crit=Math.random()*100<(a.cr??C.cr?
   battle.fx.push({x:t.x,y:t.y-t.scale*H,txt:(crit?'치명! ':'')+d,c:crit?'#ffdd55':t.side?'#fff':'#ff8080',t:0})}
 // 근거리(전사·도적)는 대상 앞까지 걸어가 붙은 채로 계속 때리고, 대상이 쓰러지면 다음 대상에게 걸어간다.
 // 원거리(궁수·마법사·힐러)는 제자리에서 투사체를 날리고, 도착하는 순간 피해가 들어간다
-const MELEE={warrior:1,rogue:1},isMelee=c=>!!(MELEE[c.cls]||c.melee),WALK=150,SHOT=.3;
+const MELEE={warrior:1,rogue:1},isMelee=c=>!!(MELEE[c.cls]||c.melee),SHOT=.3; // 걷는 속도: config walk_speed (px/초)
 const pickTarget=(u,foes)=>foes.reduce((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)<=Math.hypot(b.x-u.x,b.y-u.y)?a:b); // 가장 가까운 적
 const shoot=(u,t,kind,fn)=>{u.off=1;battle.shots.push({kind,x:u.x,y:u.y-30,tx:t.x,ty:t.y-30,t:0,fn:()=>{if(t.hp>0)fn()}})};
 // 스킬: ★2 이상 아군만. 직업마다 쿨타임(초, config.js skill_cd_*). 전투 시작부터 쿨타임이 돌고, 끝나면 다음 행동이 스킬이 된다 (쓸 수 없는 때면 기본 행동을 하고 다음 행동에 다시).
@@ -1485,7 +1501,7 @@ function basicAct(u){ // 행동했으면 true. 기본 행동은 모든 직업이
   else{const t=u.tgt;shoot(u,t,u.cls==='archer'?'arrow':'bolt',()=>hit(u,t,1))}
   return true;
 }
-const walkTo=(u,ux,uy,dist,dt)=>{const st=Math.min(dist,WALK*dt);u.x+=ux*st;u.y+=uy*st;u.mv=1;u.walk+=dt};
+const walkTo=(u,ux,uy,dist,dt)=>{const st=Math.min(dist,tune.walk_speed*dt);u.x+=ux*st;u.y+=uy*st;u.mv=1;u.walk+=dt};
 // 붙어 싸우는 같은 편이 앞을 막으면 위나 아래로 비켜 돌아간다. 고른 쪽(u.av: 1=아래, -1=위)은 대상이 바뀔 때까지 유지해 떨지 않게 한다
 function steer(u,mates,ux,uy){
   for(const v of mates){if(v===u||!v.near)continue;const ox=v.x-u.x,oy=v.y-u.y,R=W*Math.max(u.scale,v.scale)*.8*tune.unit_body;
