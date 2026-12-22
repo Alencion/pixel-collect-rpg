@@ -122,3 +122,19 @@
   sha256: 4fb7e97c1347e0e59e667605c85c2f89c91985bcf4b06f15dcb172ffbb59c2d1   # of the generated PNG
   origin: ai
   tool: ChatGPT (sprite-gen gen --provider codex), style reference = pixel_hero dungeon_forest.png; prompt in evidence/sprite-gen/backgrounds/trial.prompt.txt
+- path: index.html#PNGS[elfarcher]   # ★2 엘프 궁수, 47×53 cells shown at exactly 2× (like the other PixelHero-style sprites)
+  sha256: b9f57ec01f2f882f6b39d87c2eece90fb757177d76a16a9c090d64a73398a71d   # of evidence/sprite-gen/elfarcher/elfarcher_47x53.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample); hair recolored from skin tone to silver by hand; prompt in evidence/sprite-gen/elfarcher/prompt.txt
+- path: index.html#PNGS[apprentice]   # ★2 견습 마법사, 50×57 cells shown at exactly 2×
+  sha256: a04d392bb86f980723d84c0192e4a294c3d49d4eba16575779b73704308d60ed   # of evidence/sprite-gen/apprentice/apprentice_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample); prompt in evidence/sprite-gen/apprentice/prompt.txt
+- path: index.html#PNGS[thief]   # ★2 좀도둑, 47×56 cells shown at exactly 2×
+  sha256: 30d5b845ca0a29f4fb1c9396a812d2fe1f4637cd93030caa4b657b18c102fd83   # of evidence/sprite-gen/thief/thief_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample); prompt in evidence/sprite-gen/thief/prompt.txt
+- path: index.html#PNGS[sister]   # ★2 수녀, 46×53 cells shown at exactly 2×
+  sha256: 168248ca19f309a44d7351360b13b821af82f4ef222796a57018f28b37be5a78   # of evidence/sprite-gen/sister/sister_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample); prompt in evidence/sprite-gen/sister/prompt.txt

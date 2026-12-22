@@ -61,6 +61,8 @@ window.CONFIG = {
   awaken_lv: { value: 100, min: 1, max: 200, step: 1 },  // a star-4 mercenary can be awakened to star 5 from this level, with its 각성서 and 1 각성석
   promo_lv_per_atk: { value: 2, min: 1, max: 10, step: 1 }, // promotion (★1→★2 and ★2→★3): +1 permanent attack per this many levels at promotion
   hire2_price: { value: 10000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
+  hire3_price: { value: 100000, min: 10000, max: 1000000, step: 10000 }, // guild gold price of a ★3 mercenary (no promotion/master bonus)
+  hire3_alv: { value: 80, min: 1, max: 200, step: 1 }, // leader (용병단장) level that unlocks ★3 hiring
   skill_cd_warrior: { value: 6, min: 1, max: 30, step: 0.5 },  // skill cooldown (s): warrior 강타
   skill_cd_healer: { value: 6, min: 1, max: 30, step: 0.5 },   // healer 치유의 빛
   skill_cd_rogue: { value: 7, min: 1, max: 30, step: 0.5 },    // rogue 연속 베기
