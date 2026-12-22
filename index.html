@@ -359,12 +359,12 @@ function fillIconText(str,x,y){const parts=String(str).split(ICRE),px=+(/(\d+)px
   ctx.textAlign='left';parts.forEach((p,i)=>{if(i%2)ctx.drawImage(ICCV[ICMAP[p]],Math.round(cx+1),Math.round(y-px*.85),px,px);else if(p)ctx.fillText(p,cx,y);cx+=wOf(p,i)});ctx.textAlign=al}
 // ---------- 데이터 ----------
 const CLS={
-  // spd: 공격속도. 100 = 1초에 1번 행동, 110 = 1초에 1.1번
-  warrior:{n:'전사',hp:120,atk:12,def:6,spd:90},
-  archer:{n:'궁수',hp:80,atk:16,def:3,spd:110},
-  mage:{n:'마법사',hp:70,atk:14,def:2,spd:80},
-  rogue:{n:'도적',hp:85,atk:13,def:3,spd:125},
-  healer:{n:'힐러',hp:90,atk:9,def:4,spd:100},
+  // spd: 공격속도. 100 = 1초에 1번 행동, 110 = 1초에 1.1번. cr: 치명타율(%), cm: 치명타 피해(%, 200 = 2배)
+  warrior:{n:'전사',hp:120,atk:12,def:6,spd:100,cr:1,cm:200},
+  archer:{n:'궁수',hp:80,atk:16,def:3,spd:110,cr:1,cm:200},
+  mage:{n:'마법사',hp:70,atk:14,def:2,spd:90,cr:1,cm:200},
+  rogue:{n:'도적',hp:85,atk:13,def:3,spd:115,cr:2,cm:200},
+  healer:{n:'힐러',hp:90,atk:9,def:4,spd:100,cr:1,cm:200},
 };
 const ORDER=['warrior','rogue','archer','mage','healer'];
 const SK='#f2c9a0';
@@ -385,7 +385,7 @@ const CHARS=[
  {id:'cleric',name:'클레릭',cls:'healer',star:3,fem:1,p:{h:'#e6d29a',c:'#f2f2f2',b:'#c9a24a',d:'#e2e2e2',p:'#e2e2e2',f:'#9a8a6a'},w:'cross',x:['robe'],rng:280},
  {id:'monk',name:'몽크',cls:'healer',star:3,p:{h:SK,c:'#e08a2c',b:'#8a4a1a',d:'#e08a2c',p:'#c8741c',f:'#6b4428'},w:'pray',rng:160},
  {id:'magician',name:'매지션',cls:'mage',star:3,fem:1,p:{h:'#d8d0f0',c:'#7a42b8',b:'#e0b84a',d:'#7a42b8',p:'#7a42b8',f:'#3a2550'},w:'staff',x:['robe'],rng:300},
- {id:'shaman',name:'주물사',cls:'mage',star:3,p:{h:'#6b4428',s:'#d9a47a',c:'#9a7a50',b:'#c0392b',d:'#7a5a38',p:'#7a5a38',f:'#4a3020'},w:'totem',x:['woodmask'],rng:240},
+ {id:'shaman',name:'주술사',cls:'mage',star:3,p:{h:'#6b4428',s:'#d9a47a',c:'#9a7a50',b:'#c0392b',d:'#7a5a38',p:'#7a5a38',f:'#4a3020'},w:'totem',x:['woodmask'],rng:240},
  // ★4: PixelHero 조합 20종(concept/charactor/charactor.md). mix = 조합 재료 [3성, 3성, 2성]. 스킬은 첫 재료(3성)의 전용 스킬
  {id:'knight',name:'기사',cls:'warrior',star:4,mix:['squire','squire','merc'],p:{h:'#b8c0cc',c:'#9aa6b4',b:'#2a4a8a',d:'#7d8896',p:'#7d8896',f:'#4a505a'},w:'sword',x:['helmet','buckler','pauldron']},
  {id:'warlord',name:'워로드',cls:'warrior',star:4,mix:['barbarian','shaman','merc'],p:{h:'#3a2a1a',c:'#7a1a1a',b:'#e0b040',d:'#4a2a1a',p:'#4a2a1a',f:'#2a1a10'},w:'axe',x:['pauldron']},
@@ -669,8 +669,11 @@ const warStat=(k,T)=>{const key=tune.enemy_power_mult+k+[2,3,4,5].map(t=>tune['s
 const defK=T=>30*warStat('def',T)/12;
 // 같은 성급·직업 안에서도 캐릭터마다 다르게: [HP, 공격, 방어] 배율, 세 배율의 곱은 약 1(전체 세기는 같고 비중만 다르다)
 const STATMOD={squire:[1.12,0.85,1.05],barbarian:[1.05,1.15,0.83],ranger:[0.95,1.08,0.975],hunter:[1.1,0.95,0.96],assassin:[0.9,1.15,0.97],ninja:[0.95,1.05,1.0],cleric:[1.0,1.05,0.95],monk:[1.12,0.92,0.97],magician:[0.95,1.1,0.96],shaman:[1.08,0.93,1.0],knight:[1.15,0.85,1.03],warlord:[1.05,1.0,0.95],samurai:[0.95,1.12,0.94],berserker:[1.0,1.2,0.83],marksman:[0.92,1.15,0.945],beastmaster:[1.1,0.95,0.96],shadowshot:[0.95,1.08,0.975],spiritarcher:[1.05,1.02,0.935],stalker:[0.95,1.1,0.96],kunoichi:[0.92,1.15,0.945],phantom:[1.05,0.98,0.97],reaper:[1.0,1.08,0.925],archmage:[0.92,1.15,0.945],necromancer:[1.1,0.95,0.96],battlemage:[1.12,0.9,0.99],elementalist:[0.97,1.07,0.965],highpriest:[1.0,1.05,0.95],inquisitor:[0.95,1.12,0.94],paladin:[1.15,0.85,1.025],highmonk:[1.08,0.95,0.975]};
-function statsOf(c,lv,pb=0){const b=CLS[c.cls],m=STATMOD[c.base||c.id]||[1,1,1],f=k=>Math.round(starStat(k,c.star,lv)*b[k]/CLS.warrior[k]*m[{hp:0,atk:1,def:2}[k]]); // pb: 전직·마스터 보너스(고정 공격력)
-  return {hp:f('hp'),atk:f('atk')+pb,def:f('def'),K:30*starStat('def',c.star,lv)/12,spd:b.spd,cls:c.cls}}
+// ★2 캐릭터별 Lv.1 능력치 [HP, 공격, 방어]. 레벨당 상승은 따로 고정(직업 기본 상승 그대로) — 이 값은 Lv.1 출발점만 바꾼다
+const BASE2={merc:[1000,80,40],elfarcher:[680,110,20],apprentice:[600,95,15],thief:[710,90,25],sister:[750,60,27]};
+const modOf=c=>BASE2[c.id]?[1,1,1]:STATMOD[c.base||c.id]||[1,1,1];
+function statsOf(c,lv,pb=0){const b=CLS[c.cls],m=modOf(c),v=BASE2[c.id],I={hp:0,atk:1,def:2},f=k=>Math.round(v?v[I[k]]+(starStat(k,c.star,lv)-starStat(k,c.star,1))*b[k]/CLS.warrior[k]:starStat(k,c.star,lv)*b[k]/CLS.warrior[k]*m[I[k]]); // pb: 전직·마스터 보너스(고정 공격력)
+  return {hp:f('hp'),atk:f('atk')+pb,def:f('def'),K:30*starStat('def',c.star,lv)/12,spd:b.spd,cr:b.cr,cm:b.cm,cls:c.cls}}
 const stats=uid=>{const o=S.units[uid],st=statsOf(BYID[o.id],o.lv,o.pb||0);for(const k of Object.values(o.eq||{})){const e=EQUIP[k];if(e){st.atk+=e.atk||0;st.def+=e.def||0;st.hp+=e.hp||0}}return st};
 // 장비 착용: 칸은 무기(w)·갑옷(a). 무기는 장비에 적힌 직업만, 갑옷(cls:null)은 누구나. 끼면 보관함에서 1개 빠지고, 빼면 돌아온다
 let eqFor=null; // 용병 상세 창의 장비 칸에서 넘어왔으면 그 용병을 장비 탭 목록 맨 위에
@@ -1137,7 +1140,7 @@ function renderCol(){
   // 진형 위에 뜨는 팝업: 그림, 능력치, 레벨업 버튼. ×로 닫는다
   det.innerHTML=`<button class="x" id="detX">×</button><img src="${URL_[c.id]}"><div><b>${c.name}</b> <span class="stars">${starStr(c.star)}</span> <span class="small">${CLS[c.cls].n}</span></div>
     <div>Lv.${o.lv}/${maxLv(c)}${o.lv<maxLv(c)?` <span class="small">(EXP ${(o.exp||0).toLocaleString()}/${uExpNeed(c,o.lv).toLocaleString()})</span>`:''}</div>
-    <div class="stat"><span>전투력 <b>${power(st)}</b></span><span>HP <b>${st.hp}</b></span><span>공격 <b>${st.atk}</b>${o.pb?` <span class="bonus" title="전직 보너스">(+${o.pb})</span>`:''}</span><span>방어 <b>${st.def}</b></span><span>공격속도 <b>${st.spd}</b></span><span style="grid-column:1/-1">${c.star>=2?`스킬 <b>${skillOf(c).n}</b> <span class="small">쿨타임 ${skillOf(c).cd()}초 · ${skillOf(c).d(skillK(c.star))}</span>`:'<span class="small">스킬: ★2부터</span>'}</span><span style="grid-column:1/-1">${passiveOf(c)?'패시브 '+passiveTxt(passiveOf(c)):'<span class="small">패시브: ★3부터</span>'}</span><span>${!isMelee(c)&&(c.rng||RNG[c.cls])?'사거리 <b>'+(c.rng||RNG[c.cls])+'</b>':'<b>근접</b> (사거리 '+tune.melee_range+')'}</span></div>
+    <div class="stat"><span>전투력 <b>${power(st)}</b></span><span>HP <b>${st.hp}</b></span><span>공격 <b>${st.atk}</b>${o.pb?` <span class="bonus" title="전직 보너스">(+${o.pb})</span>`:''}</span><span>방어 <b>${st.def}</b></span><span>공격속도 <b>${st.spd}</b></span><span>치명타율 <b>${st.cr}%</b></span><span>치명타 피해 <b>${st.cm}%</b></span><span style="grid-column:1/-1">${c.star>=2?`스킬 <b>${skillOf(c).n}</b> <span class="small">쿨타임 ${skillOf(c).cd()}초 · ${skillOf(c).d(skillK(c.star))}</span>`:'<span class="small">스킬: ★2부터</span>'}</span><span style="grid-column:1/-1">${passiveOf(c)?'패시브 '+passiveTxt(passiveOf(c)):'<span class="small">패시브: ★3부터</span>'}</span><span>${!isMelee(c)&&(c.rng||RNG[c.cls])?'사거리 <b>'+(c.rng||RNG[c.cls])+'</b>':'<b>근접</b> (사거리 '+tune.melee_range+')'}</span></div>
     <div class="eqrow"><b>장비</b>${['w','a'].map(sl=>{const k=o.eq&&o.eq[sl],e=k&&EQUIP[k];return `<button class="eqslot" data-sl="${sl}" title="${e?e.name+' · '+eqDesc(e):''}">${e?`<img src="${EQURL[k]}">`:`<span class="small">${sl==='w'?'무기':'갑옷'}</span>`}</button>`}).join('')}</div>
     <div class="lvrow"><b>레벨업</b><button id="lvBtn" ${o.lv>=maxLv(c)||(!qFree('lv')&&S.gold<cost)?'disabled':''}>+1 <span>${qFree('lv')?'무료':'●'+cost.toLocaleString()}</span></button><button id="lv10" ${o.lv>=maxLv(c)||(!qFree('lv')&&S.gold<cost)?'disabled':''}>+${t10-o.lv} <span>${qFree('lv')?'무료':'●'+costTo(t10).toLocaleString()}</span></button></div>
     <div class="ptrow"><button id="ptBtn" ${!inP&&S.party.length>=6?'disabled':''}>${inP?'파티 해제':'파티 편성'}</button>${canPromo(selId)?`<button id="goPromo" class="toTemple" title="신전에서 ${UPW[c.star]}"><img src="${ICURL.temple}">${UPW[c.star]}<span class="ttDot"></span></button>`:''}</div>
@@ -1170,7 +1173,7 @@ function renderDex(){if(scr!=='dex')return;
   const c=BYID[dexSel],a=statsOf(c,1),z=statsOf(c,maxLv(c)),sk=skillOf(c),row=(n,k)=>`<span>${n} <b>${a[k].toLocaleString()}</b> → <b>${z[k].toLocaleString()}</b></span>`;
   $('dexDet').innerHTML=`<img src="${URL_[c.id]}"><div><b>${c.name}</b> <span class="stars">${starStr(c.star)}</span> <span class="small">${CLS[c.cls].n}${own.has(c.id)?' · 보유':''}</span></div>
     <div class="small">Lv.1 → Lv.${maxLv(c)} (전직 보너스 제외)</div>
-    <div class="stat">${row('HP','hp')}${row('공격','atk')}${row('방어','def')}<span>공격속도 <b>${a.spd}</b></span><span>사거리 <b>${isMelee(c)?'근거리':(c.rng||RNG[c.cls])}</b></span><span>전투력 <b>${power(a)}</b> → <b>${power(z)}</b></span>
+    <div class="stat">${row('HP','hp')}${row('공격','atk')}${row('방어','def')}<span>공격속도 <b>${a.spd}</b></span><span>치명타율 <b>${a.cr}%</b></span><span>치명타 피해 <b>${a.cm}%</b></span><span>사거리 <b>${isMelee(c)?'근거리':(c.rng||RNG[c.cls])}</b></span><span>전투력 <b>${power(a)}</b> → <b>${power(z)}</b></span>
     <span style="grid-column:1/-1">${sk?`스킬 <b>${sk.n}</b> <span class="small">쿨타임 ${sk.cd()}초 · ${sk.d(skillK(c.star))}</span>`:'<span class="small">스킬 없음 (★2부터)</span>'}</span><span style="grid-column:1/-1">${passiveOf(c)?'패시브 '+passiveTxt(passiveOf(c)):'<span class="small">패시브 없음 (★3부터)</span>'}</span></div>
     ${c.star===4?`<div class="small" style="margin-top:6px"><b>조합서</b> <span style="color:${S.items['r:'+c.id]?'#7dff8a':'#ff6060'}">${S.items['r:'+c.id]?'보유':'없음'}</span></div>`:c.star===5?`<div class="small" style="margin-top:6px"><b>각성서</b> <span style="color:${S.items['r:'+c.id]?'#7dff8a':'#ff6060'}">${S.items['r:'+c.id]?'보유':'없음'}</span> · <b>각성석</b> <span style="color:${S.items.awk?'#7dff8a':'#ff6060'}">${S.items.awk||0}개</span></div>`:''}
     <div class="small" style="margin-top:6px"><b>얻는 법</b> ${howGet(c)}</div>`}
@@ -1415,7 +1418,8 @@ function startBattle(i,dg){
 }
 const alive=a=>a.filter(u=>u.hp>0);
 const dmgCalc=(a,d,mul=1)=>Math.max(1,Math.round(a.atk*mul*(0.9+Math.random()*0.2)*(a.K||30)/((a.K||30)+d.def))); // K는 때리는 쪽 기준 → 맞는 쪽 방어가 오를수록 피해가 준다
-function hit(a,t,mul,crit){let d=dmgCalc(a,t,mul);if(crit)d*=2;t.hp=Math.max(0,t.hp-d);t.flash=.15;
+// 치명타: 피해를 주는 모든 공격(기본·스킬)에 직업의 치명타율로 굴린다
+function hit(a,t,mul){const C=CLS[a.cls]||{},crit=Math.random()*100<(a.cr??C.cr??0);let d=dmgCalc(a,t,mul);if(crit)d=Math.round(d*(a.cm??C.cm??200)/100);t.hp=Math.max(0,t.hp-d);t.flash=.15;
   battle.fx.push({x:t.x,y:t.y-t.scale*H,txt:(crit?'치명! ':'')+d,c:crit?'#ffdd55':t.side?'#fff':'#ff8080',t:0})}
 // 근거리(전사·도적)는 대상 앞까지 걸어가 붙은 채로 계속 때리고, 대상이 쓰러지면 다음 대상에게 걸어간다.
 // 원거리(궁수·마법사·힐러)는 제자리에서 투사체를 날리고, 도착하는 순간 피해가 들어간다
@@ -1476,9 +1480,9 @@ function updSkillBar(){if(!battle)return;const end=!!battle.end;$('sbar').classL
 function basicAct(u){ // 행동했으면 true. 기본 행동은 모든 직업이 대상 한 명 공격, 대상이 사거리(근거리는 붙은 상태) 안일 때만. 회복은 사제 스킬로만
   const foes=alive(u.side?battle.allies:battle.enemies);
   if(!foes.length||!u.near)return false;
-  if(u.cls==='mage'){const t=u.tgt;shoot(u,t,'orb',()=>hit(u,t,1,false))}
-  else if(u.melee){u.off=1;hit(u,u.tgt,1,u.cls==='rogue'&&Math.random()<.1)}
-  else{const t=u.tgt;shoot(u,t,u.cls==='archer'?'arrow':'bolt',()=>hit(u,t,1,false))}
+  if(u.cls==='mage'){const t=u.tgt;shoot(u,t,'orb',()=>hit(u,t,1))}
+  else if(u.melee){u.off=1;hit(u,u.tgt,1)}
+  else{const t=u.tgt;shoot(u,t,u.cls==='archer'?'arrow':'bolt',()=>hit(u,t,1))}
   return true;
 }
 const walkTo=(u,ux,uy,dist,dt)=>{const st=Math.min(dist,WALK*dt);u.x+=ux*st;u.y+=uy*st;u.mv=1;u.walk+=dt};
