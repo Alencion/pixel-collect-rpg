@@ -138,3 +138,39 @@
   sha256: 168248ca19f309a44d7351360b13b821af82f4ef222796a57018f28b37be5a78   # of evidence/sprite-gen/sister/sister_px.png
   origin: ai
   tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample); prompt in evidence/sprite-gen/sister/prompt.txt
+- path: index.html#PNGS[squire]   # ★3 스콰이어, 49×55 cells shown at exactly 2×
+  sha256: de674c8ac7978dfcf575e0c7b14151d4cdc1785decbd19327f0f683030be5a61   # of evidence/sprite-gen/squire/squire_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/squire/prompt.txt
+- path: index.html#PNGS[barbarian]   # ★3 야만인, 50×57 cells shown at exactly 2×
+  sha256: 1527579df18b838ab42d1989c2d647ff2257989b420ec3b83d1d3aeaf14ba5fb   # of evidence/sprite-gen/barbarian/barbarian_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/barbarian/prompt.txt
+- path: index.html#PNGS[ranger]   # ★3 레인저, 50×55 cells shown at exactly 2×
+  sha256: d87e665ddb8f13403507623c681c7e27595b6875fde0a8eafde5da97289608c5   # of evidence/sprite-gen/ranger/ranger_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/ranger/prompt.txt
+- path: index.html#PNGS[hunter]   # ★3 헌터, 47×53 cells shown at exactly 2×
+  sha256: 760cb0a8ace0508b99cf01555ff90610e1d696c9ed0b682c063c10babc6c22b7   # of evidence/sprite-gen/hunter/hunter_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/hunter/prompt.txt
+- path: index.html#PNGS[assassin]   # ★3 암살자, 56×55 cells shown at exactly 2×
+  sha256: 4047f23396156181077d8659523323461039d6b44e79fc26f03371aab46598af   # of evidence/sprite-gen/assassin/assassin_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/assassin/prompt.txt
+- path: index.html#PNGS[cleric]   # ★3 클레릭, 52×54 cells shown at exactly 2×
+  sha256: d6a8225d7060a804478f99cfc494cc2af221d27896aa81e5be2c98397a4865d3   # of evidence/sprite-gen/cleric/cleric_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/cleric/prompt.txt
+- path: index.html#PNGS[monk]   # ★3 몽크, 44×55 cells shown at exactly 2×
+  sha256: 12ac9e489295108b5d75615295a565ec6d06e607b1e2f513183dc5855f108fc1   # of evidence/sprite-gen/monk/monk_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/monk/prompt.txt
+- path: index.html#PNGS[magician]   # ★3 매지션, 50×55 cells shown at exactly 2×
+  sha256: 5e5407bd0c4cc9b345203d649f0514bfebc2313953c49989c3c5bb3757824a16   # of evidence/sprite-gen/magician/magician_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/magician/prompt.txt
+- path: index.html#PNGS[shaman]   # ★3 주술사, 47×56 cells shown at exactly 2×
+  sha256: 9ed4b5327e2105f6f8dc33f6d794cf68c0fb45cd4f7ee35b1c316c78dc21f35b   # of evidence/sprite-gen/shaman/shaman_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/shaman/prompt.txt
