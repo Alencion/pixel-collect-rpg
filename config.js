@@ -62,6 +62,7 @@ window.CONFIG = {
   awaken_lv: { value: 100, min: 1, max: 200, step: 1 },  // a star-4 mercenary can be awakened to star 5 from this level, with its 각성서 and 1 각성석
   promo_lv_per_atk: { value: 2, min: 1, max: 10, step: 1 }, // promotion (★1→★2 and ★2→★3): +1 permanent attack per this many levels at promotion
   hire2_price: { value: 10000, min: 1000, max: 500000, step: 1000 }, // guild gold price of a ★2 mercenary (no promotion bonus)
+  enemy_count_str: { value: 1.05, min: 1, max: 1.5, step: 0.01 }, // normal stage strength x this^(enemies - 5): fewer enemies = a bit weaker, so the stage after an enemy-count step is not easier than the one before
   hire3_price: { value: 100000, min: 10000, max: 1000000, step: 10000 }, // guild gold price of a ★3 mercenary (no promotion/master bonus)
   hire3_alv: { value: 80, min: 1, max: 200, step: 1 }, // leader (용병단장) level that unlocks ★3 hiring (with hire3_ch)
   hire3_ch: { value: 3, min: 1, max: 9, step: 1 },    // chapter the player must reach (previous chapter's boss cleared) to unlock ★3 hiring (with hire3_alv)
