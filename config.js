@@ -136,8 +136,8 @@ window.CONFIG = {
   reaper_ls5: { value: 3, min: 0, max: 30, step: 1 },         // ★5 awakened reaper passive
   marksman_spd4: { value: 10, min: 0, max: 100, step: 1 },    // ★4 sniper passive: party attack speed +this (100 = 1 action/s)
   marksman_spd5: { value: 13, min: 0, max: 100, step: 1 },    // ★5 awakened sniper passive
-  beastmaster_hp4: { value: 5, min: 0, max: 50, step: 1 },   // ★4 beast master passive: party HP +this % (summons too, via the owner's HP)
-  beastmaster_hp5: { value: 8, min: 0, max: 50, step: 1 },   // ★5 awakened beast master passive
+  beastmaster_exp4: { value: 5, min: 0, max: 50, step: 1 },   // ★4 beast master passive: unit EXP from battles +this % (party members)
+  beastmaster_exp5: { value: 8, min: 0, max: 50, step: 1 },   // ★5 awakened beast master passive
   shadowshot_cr4: { value: 1, min: 0, max: 50, step: 1 },     // ★4 shadow archer passive: party crit chance +this %p
   shadowshot_cr5: { value: 2, min: 0, max: 50, step: 1 },     // ★5 awakened shadow archer
   shadowshot_cm4: { value: 10, min: 0, max: 200, step: 5 },   // ★4 shadow archer passive: party crit damage +this %p
@@ -146,9 +146,9 @@ window.CONFIG = {
   kunoichi_dodge5: { value: 13, min: 0, max: 60, step: 1 },  // ★5 awakened kunoichi
   phantom_gold4: { value: 5, min: 0, max: 100, step: 1 },    // ★4 phantom passive: battle gold +this % (stages, gold dungeon, awakening trial)
   phantom_gold5: { value: 8, min: 0, max: 100, step: 1 },    // ★5 awakened phantom
-  spirit_pct4: { value: 3, min: 0, max: 50, step: 1 },      // ★4 spirit archer passive: party attack, defense and HP each +this %
+  spirit_pct4: { value: 2, min: 0, max: 50, step: 1 },      // ★4 spirit archer passive: party attack, defense and HP each +this %
   spirit_pct5: { value: 5, min: 0, max: 50, step: 1 },      // ★5 awakened spirit archer
-  inq_pct4: { value: 4, min: 0, max: 50, step: 1 },         // ★4 inquisitor passive: party attack and defense each +this %
+  inq_pct4: { value: 3, min: 0, max: 50, step: 1 },         // ★4 inquisitor passive: party attack and defense each +this %
   inq_pct5: { value: 6, min: 0, max: 50, step: 1 },         // ★5 awakened inquisitor
   archmage_mage_atk4: { value: 10, min: 0, max: 100, step: 1 }, // ★4 archmage passive: mage-class party members' attack +this %
   archmage_mage_atk5: { value: 13, min: 0, max: 100, step: 1 }, // ★5 awakened archmage
