@@ -1928,7 +1928,8 @@ refresh();renderAuto();
 </script>
 <script>
 // 화면 맞춤: 높이 720 기준으로 배율을 정하고, 남는 가로는 너비를 1560까지 늘려 채운다 (그보다 넓으면 좌우 여백)
-function fitScreen(){const vw=innerWidth,vh=innerHeight,s=Math.min(vh/720,vw/1280),w=Math.min(1560,Math.max(1280,vw/s)),r=document.documentElement.style;
+// 웹(마우스) 화면에서는 너무 커지거나 넓어지지 않게 1280×720보다 크게 키우지 않는다
+function fitScreen(){const vw=innerWidth,vh=innerHeight,web=matchMedia('(pointer:fine)').matches,s=Math.min(vh/720,vw/1280,web?1:9),w=web?1280:Math.min(1560,Math.max(1280,vw/s)),r=document.documentElement.style;
   r.setProperty('--ui',s);r.setProperty('--dw',w+'px')}
 fitScreen();addEventListener('resize',fitScreen);addEventListener('orientationchange',()=>setTimeout(fitScreen,200));
 </script>
