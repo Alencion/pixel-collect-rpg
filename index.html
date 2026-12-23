@@ -555,7 +555,7 @@ CHARS.forEach(c=>{SPR[c.id]=PNGS[c.id]?pngSprite(c.id):PIX[c.id]?pixSprite(PIX[c
 const SKSPR={skel:makeSprite(ENEMY.skeleton),archer:makeSprite({...ENEMY.skeleton,w:'bow'}),dk:makeSprite({p:{h:'#3a3448',s:'#d8d4c8',c:'#2e2838',b:'#141018',d:'#4a3c5c',p:'#6a2030',f:'#2e2838'},w:'sword',x:['helmet','pauldron']})}; // 네크로맨서가 부르는 해골(적 스켈레톤 그림 재사용)
 const BSPR={};['wolf','bear','lion'].forEach(k=>BSPR[k]=pngSprite('b_'+k)); // 비스트 마스터가 부르는 짐승(코드로 그린 그림)
 const flipAny=cv=>{const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.translate(cv.width,0);c.scale(-1,1);c.drawImage(cv,0,0);return o};
-const NOFLIP={}; // 원본이 이미 왼쪽(아군 쪽)을 보는 적 그림은 뒤집지 않는다 (지금은 없음: 적 그림은 모두 오른쪽을 보게 그렸다)
+const NOFLIP={seaslime:1,sandslime:1,mushroom:1,pixie:1,crab:1,fishman:1,bandit:1,darkpriest:1}; // 원본이 이미 왼쪽(아군 쪽)을 보는 적 그림은 뒤집지 않는다
 const ESPR={};Object.entries(ENEMY).forEach(([k,e])=>ESPR[k]=PNGS[k]?pngSprite(k,!NOFLIP[k]):PIXE[k]?flipAny(pixSprite(PIXE[k])):flipCanvas(makeSprite(e)));
 
 // ---------- 저장 ----------
