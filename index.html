@@ -21,7 +21,7 @@ header .res{background:var(--panel);border:2px solid var(--line);border-radius:6
 header .res span{margin:0 0 0 10px}header .res span:first-child{margin:0}
 h1{font-size:22px;margin:0}
 .res span{margin-left:12px}
-.gold{color:var(--gold)}.gem{color:var(--gem)}
+.gold{color:var(--gold)}.gem{color:var(--gem)}.rgem{color:#ff5a6e}
 nav{display:flex;gap:6px;margin-bottom:10px}
 nav button{flex:1}
 button{background:var(--panel);color:var(--txt);border:2px solid var(--line);padding:8px 10px;font:inherit;cursor:pointer;border-radius:4px}
@@ -246,7 +246,7 @@ canvas#bt{border:3px solid var(--trim);box-shadow:0 0 0 3px var(--ink)}
   <input id="nameIn" maxlength="10" placeholder="이름" autocomplete="off"><button id="nameOk" class="primary">시작하기</button></div></div>
 <div id="app">
   <header><div id="logo" class="prof"><img id="profImg"><div><b id="profName"></b> <span class="small" id="profLv"></span><div class="xpbar"><div id="profXp"></div></div><span class="small" id="profExp"></span></div></div><div id="bar" class="row hidden"><button id="back">◀ 뒤로</button><b id="scrTitle"></b></div>
-    <div class="res"><span title="고기: 전투에 쓰고 3분마다 1씩 찹니다">🍖 <b id="meat"></b> <span class="small" id="meatT"></span></span> <span class="gold">● <b id="gold"></b></span><span class="gem">◆ <b id="gems"></b></span></div></header>
+    <div class="res"><span title="고기: 전투에 쓰고 3분마다 1씩 찹니다">🍖 <b id="meat"></b> <span class="small" id="meatT"></span></span> <span class="gold">● <b id="gold"></b></span><span class="gem" title="블루 잼: 게임에서 얻는 무료 재화">◆ <b id="gems"></b></span><span class="rgem" title="레드 잼: 잼 상점에서 사는 유료 재화">♦ <b id="rgems"></b></span></div></header>
 
   <section id="lobby" class="panel">
     <button id="reset" class="small" style="opacity:.6;font-size:11px">데이터 초기화</button>
@@ -298,8 +298,8 @@ canvas#bt{border:3px solid var(--trim);box-shadow:0 0 0 3px var(--ink)}
   </section>
 
   <section id="guild" class="panel hidden">
-    <div class="tabs"><button data-gtab="hire">용병 고용</button><button data-gtab="trade">교환<span id="bdTrade"></span></button><button data-gtab="gem">보석 상점</button></div>
-    <div class="tabs" id="gSub"><button data-gsub="equip">장비</button><button data-gsub="period">기간<span id="bdPer"></span></button><button data-gsub="gems">보석</button></div>
+    <div class="tabs"><button data-gtab="hire">용병 고용</button><button data-gtab="trade">교환<span id="bdTrade"></span></button><button data-gtab="gem">잼 상점</button></div>
+    <div class="tabs" id="gSub"><button data-gsub="equip">장비</button><button data-gsub="period">기간<span id="bdPer"></span></button><button data-gsub="gems">블루 잼</button></div>
     <div id="gWrap"><div class="sumMenu" id="gPer"></div><div class="grid" id="guildGrid"></div></div>
   </section>
 
@@ -347,8 +347,9 @@ const ICCV={},ICURL={};
 Object.entries(ICONS).forEach(([k,g])=>{const cv=document.createElement('canvas');cv.width=cv.height=12;const c=cv.getContext('2d');
   g.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ICPAL[ch]){c.fillStyle=ICPAL[ch];c.fillRect(x,y,1,1)}}));ICCV[k]=cv;ICURL[k]=cv.toDataURL()});
 ['coin','gem','meat','roster','summon','guild','temple','book','gate','map','quest','anvil'].forEach(k=>{ICCV[k]=icon24(k);ICURL[k]=ICCV[k].toDataURL()}); // 재화·로비 버튼 아이콘은 24×24
-const ICMAP={'●':'coin','◆':'gem','★':'star','☆':'starOff','🍖':'meat','👑':'crown','🔒':'lock','🏆':'trophy','⏱':'timer','⚔':'swords','✦':'summon','☗':'roster','✟':'temple','◈':'guild','📖':'book','🏰':'gate','🗺':'map','📜':'quest','🔨':'anvil'};
-const ICRE=/(●|◆|★|☆|🍖|👑|🔒|🏆|⏱|⚔|✦|☗|✟|◈|📖|🏰|🗺|📜|🔨)/u;
+{const c=document.createElement('canvas');c.width=ICCV.gem.width;c.height=ICCV.gem.height;const x=c.getContext('2d');x.drawImage(ICCV.gem,0,0);const d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const L=(d.data[i]+d.data[i+1]+d.data[i+2])/3;d.data[i]=Math.min(255,L*1.25+50);d.data[i+1]=L*.32;d.data[i+2]=L*.42}x.putImageData(d,0,0);ICCV.rgem=c;ICURL.rgem=c.toDataURL()} // 레드 잼 아이콘
+const ICMAP={'●':'coin','◆':'gem','♦':'rgem','★':'star','☆':'starOff','🍖':'meat','👑':'crown','🔒':'lock','🏆':'trophy','⏱':'timer','⚔':'swords','✦':'summon','☗':'roster','✟':'temple','◈':'guild','📖':'book','🏰':'gate','🗺':'map','📜':'quest','🔨':'anvil'};
+const ICRE=/(●|◆|♦|★|☆|🍖|👑|🔒|🏆|⏱|⚔|✦|☗|✟|◈|📖|🏰|🗺|📜|🔨)/u;
 document.documentElement.style.setProperty('--ic-gem',`url(${ICURL.gem})`);
 function iconize(root){if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>ICRE.test(n.data)&&!n.parentNode.closest('script,style,textarea')?1:3});
   const list=[];while(w.nextNode())list.push(w.currentNode);
@@ -577,6 +578,7 @@ let S=(()=>{let o=null;try{o=JSON.parse(store.getItem(KEY)||'null')}catch(e){}
   if(o&&o.ver!==SAVE_VERSION){console.info(`저장 데이터 버전 ${o.ver||'없음'} → ${SAVE_VERSION}: 초기화합니다`);store.removeItem(KEY);o=null}
   return o||{ver:SAVE_VERSION,gold:500,gems:300,units:{u1:{id:'rookie',lv:1}},nextUid:2,party:['u1'],cleared:-1}})();
 S.stars=S.stars||{}; // 스테이지별 최고 별 개수
+S.rgems=S.rgems||0; // 레드 잼(유료 재화): 잼 상점에서만 얻는다. S.gems는 블루 잼(무료 재화)
 // 용병은 개체 단위로 보유한다 (같은 용병 여러 명 가능). units: {uid:{id,lv,pb}}, 파티·진형은 uid로 가리킨다
 const newUnit=id=>{const u='u'+S.nextUid++;S.units[u]={id,lv:1};return u};
 if(!S.units){ // 이전 세이브: 캐릭터 종류당 1명(owned) → 개체로 옮긴다
@@ -705,7 +707,7 @@ function promoPreview(o,c,to){const add=promoBonus(c,o.lv),pb=Math.max(0,(o.pb||
   return `<table style="margin:8px auto 0;font-size:13px">${row('전직 보너스 스탯',`공격력 +${pb}`)}${row('환생 스텟',`공격력 +${o.rb||0}`)}</table>`}
 const prevOf=c=>c.star===2||c.star===3?CHARS.find(x=>x.star===c.star-1&&NEXT(x).includes(c)):null,rbGain=o=>Math.max(0,Math.min(tune.rb_stat_max-(o.rb||0),Math.floor(o.lv/tune.rb_stat_div)));
 function rebirth(uid){const o=S.units[uid],c=BYID[o.id],p=prevOf(c);if(!p)return;
-  if(!(S.items.rb>0))return ask(`환생서가 없습니다.<br>길드 [교환] → [보석 교환]에서 살 수 있습니다.`);
+  if(!(S.items.rb>0))return ask(`환생서가 없습니다.<br>길드 [교환] → [블루 잼]에서 살 수 있습니다.`);
   const g=rbGain(o),now=o.rb||0;
   ask(`<b>${c.name}</b> Lv.${o.lv}을(를) 환생시킬까요?<br>${starStr(c.star)} → ${starStr(p.star)} <b>${p.name}</b> Lv.1이 됩니다.<br>환생 스텟 ${now} → <b>${now+g}</b> (최대 ${tune.rb_stat_max}, 공격력에 더함)<br>${p.star===1?'전직 보너스가 없어집니다':`${p.name}까지의 전직 보너스만 남습니다`}. 다시 전직하면 그때 레벨로 보너스를 새로 받습니다 (쌓이지 않음).<br>환생서 1장 사용 (보유 ${S.items.rb}장)`,()=>{
     addItem('rb',-1);o.rb=now+g;const P=o.pbs=o.pbs||{};if(P[p.star]==null){let rest=o.pb||0;for(let t=1;t<c.star;t++)if(P[t]!=null)rest-=P[t];rest=Math.max(0,rest); // 예전 저장: 쌓인 보너스를 단계별로 나눠 기록
@@ -768,7 +770,7 @@ function lobbyTip(){const us=Object.values(S.units),party=S.party.map(k=>S.units
   if(stuck&&party.length&&party.every(o=>o.lv>=maxLv(BYID[o.id])))return S.gems>=100?'💡 파티가 모두 최대 레벨입니다. 소환에서 조합서를 얻어 신전에서 더 높은 성급을 만드세요':'💡 파티가 모두 최대 레벨입니다. 조합(신전)으로 더 높은 성급을 만드세요';
   if(stuck&&ch1Done()&&dgTickets()>0)return `💡 ${stageName(S.lost)}에서 막혔다면 던전 → 골드 던전(입장권 ${S.dg.t}장)에서 골드를 모아 레벨을 올리세요`;
   if(stuck)return '💡 막혔다면 레벨업, 장비(길드), 진형 배치를 바꿔 보세요';
-  if(S.gems>=900&&ch1Done())return `💡 보석 ${S.gems.toLocaleString()}개 — 소환에서 조합서·전직서를 얻을 수 있습니다`;
+  if(S.gems>=900&&ch1Done())return `💡 블루 잼 ${S.gems.toLocaleString()}개 — 소환에서 조합서·전직서를 얻을 수 있습니다`;
   return ''}
 // 안내 퀘스트: 순서대로 하나씩. 조건을 채우면 [받기]로 보상을 받고 다음 퀘스트로
 const QUESTS=[
@@ -887,7 +889,7 @@ function renderQuest(){const q=questNow(),el=$('lobbyQuest');if(!q){el.innerHTML
   const rw=rwText(q.r);
   el.innerHTML=`<div class="qt"><b>📜 메인 퀘스트 ${(S.q||0)+1}/${QUESTS.length} · ${q.t}</b><div class="qd">${q.d} <span class="qp">(${q.p()})</span></div><div class="qp">보상 ${rw}${q.ok()||NOGUIDE.has(q.t)?'':' · 반짝이는 곳을 누르세요'}</div></div><button id="qBtn" class="${q.ok()?'primary':''}" ${q.ok()?'':'disabled'}>${q.ok()?'받기':'진행 중'}</button>`;
   $('qBtn').onclick=()=>{if(!q.ok())return;claimMain();save();refresh()}}
-function refresh(){ ['sum','dun'].forEach(k=>{const b=document.querySelector(`[data-go="${k}"]`);if(b){b.disabled=!ch1Done();b.classList.toggle('locked',!ch1Done());b.title=ch1Done()?'':'1-18(숲의 보스)을 깨면 열립니다'}}); fixEq(); renderMeat(); $('gold').textContent=S.gold; $('gems').textContent=S.gems;
+function refresh(){ ['sum','dun'].forEach(k=>{const b=document.querySelector(`[data-go="${k}"]`);if(b){b.disabled=!ch1Done();b.classList.toggle('locked',!ch1Done());b.title=ch1Done()?'':'1-18(숲의 보스)을 깨면 열립니다'}}); fixEq(); renderMeat(); $('gold').textContent=S.gold; $('gems').textContent=S.gems;$('rgems').textContent=S.rgems;
   {let st=0;for(let s=0;s<LEN[chView];s++)st+=starsOf(START[chView]+s);$('partyPow').textContent=`파티 전투력 ${partyPow()} · 이 챕터 ★ ${st}/${LEN[chView]*3}`} renderTop(); renderChapters(); renderStages(); renderInfo(); renderCol(); renderTemple(); renderGuild(); renderDex();renderDun();renderSmith();renderQuests(); save(); renderSum(); renderBadges(); }
 // 로비 뱃지: 신전에서 할 수 있는 일(전직·마스터·조합·각성), 파티 빈 자리
 // 일일 상점 무료 상품을 오늘 더 받을 수 있는 횟수
@@ -1032,16 +1034,22 @@ const gemGoods=()=>[
   {k:'paper',n:tune.gemx_paper,price:tune.gemx_paper_price,max:tune.gemx_paper_max},
   {k:'awk',n:1,price:tune.gemx_awk_price,max:tune.gemx_awk_max},
   {k:'rb',n:1,price:tune.gemx_rb_price,max:tune.gemx_rb_max}].map(o=>({...o,cur:'gems',key:o.k}));
-// 보석 상점: [보석, 원]. 시제품이라 실제 결제가 없다. gem_shop_test가 1이면 돈 없이 지급, 0이면 준비 중 안내만
+// 잼 상점 [레드 잼] 상품: 레드 잼 → 블루 잼 교환(제한 없음), 레드 잼으로만 사는 상품(주간 횟수 제한). ★4 조합서는 종류마다 1장
+const redGoods=()=>[
+  {k:'gems',n:tune.red_to_blue,price:tune.red_to_blue,nolim:1,key:'r2b'},
+  {k:'awk',n:1,price:tune.red_awk_price,max:tune.red_awk_max,key:'awk'},
+  {k:'meat',n:tune.red_meat,price:tune.red_meat_price,max:tune.red_meat_max,key:'meat'},
+  ...CHARS.filter(c=>c.star===4).map(c=>({k:'r:'+c.id,n:1,price:tune.red_recipe_price,once:1}))].map(o=>({...o,cur:'rgems'}));
+// 잼 상점: [레드 잼, 원]. 시제품이라 실제 결제가 없다. gem_shop_test가 1이면 돈 없이 지급, 0이면 준비 중 안내만
 const GEM_PACKS=[[100,1200],[550,5900],[1200,12000],[2600,25000],[6500,59000],[14000,119000]];
 // 게임 안 확인창 (브라우저 confirm/alert는 샌드박스에서 막힐 수 있다). onOk가 없으면 알림만
 // 조사: 받침 있으면 a, 없으면 b. 로/으로는 ㄹ 받침도 '로'
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;if(c<0||c>11171)return w+a+'('+b+')';const f=c%28;return w+(f&&!(a==='으로'&&f===8)?a:b)};
 function ask(msg,onOk){$('askMsg').innerHTML=msg;$('askNo').classList.toggle('hidden',!onOk);$('askDlg').classList.remove('hidden');
   $('askOk').onclick=()=>{$('askDlg').classList.add('hidden');onOk&&onOk()};$('askNo').onclick=()=>$('askDlg').classList.add('hidden')}
-const RES={gems:{n:'보석',ic:'gem',st:3,add:n=>S.gems+=n},gold:{n:'골드',ic:'coin',st:4,add:n=>S.gold+=n},meat:{n:'고기',ic:'meat',st:2,add:n=>S.meat+=n}}; // 상점에서 파는 재화 (고기는 최대치를 넘어 받을 수 있다)
+const RES={gems:{n:'블루 잼',ic:'gem',st:3,add:n=>S.gems+=n},rgems:{n:'레드 잼',ic:'rgem',st:5,add:n=>S.rgems+=n},gold:{n:'골드',ic:'coin',st:4,add:n=>S.gold+=n},meat:{n:'고기',ic:'meat',st:2,add:n=>S.meat+=n}}; // 상점에서 파는 재화 (고기는 최대치를 넘어 받을 수 있다)
 const coinIco='<span style="color:var(--gold)">●</span>',paperIco=()=>`<img class="ic" src="${PAPER_URL}" alt="종이">`;
-const CUR={gems:{ico:()=>'<span style="color:var(--gem,#5ad1ff)">◆</span>',have:()=>S.gems,unit:'보석이',u:'개'},gold:{ico:()=>coinIco,have:()=>S.gold,unit:'골드가',u:''},paper:{ico:paperIco,have:()=>S.items.paper||0,unit:'찢어진 종이가',u:'장'}};
+const CUR={gems:{ico:()=>'<span style="color:var(--gem,#5ad1ff)">◆</span>',have:()=>S.gems,unit:'블루 잼이',u:'개'},rgems:{ico:()=>'<span class="rgem">♦</span>',have:()=>S.rgems,unit:'레드 잼이',u:'개'},gold:{ico:()=>coinIco,have:()=>S.gold,unit:'골드가',u:''},paper:{ico:paperIco,have:()=>S.items.paper||0,unit:'찢어진 종이가',u:'장'}};
 // 정가 카드: 카드 어디를 눌러도, 부족하면 얼마가 부족한지, 아니면 구매 확인을 받는다
 const eul=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?'을':'를')};
 function priceBtn(d,{name,price,cur,verb='구매'},give){const C=CUR[cur],ico=C.ico(),have=C.have();
@@ -1052,26 +1060,27 @@ function renderGuild(){const on=(sel,v)=>document.querySelectorAll(`[data-${sel}
   on('gtab',gtab);on('gsub',gsub);
   const mode=gtab==='trade'?gsub:gtab,g=$('guildGrid'),m=$('gPer');g.innerHTML='';
   $('gSub').classList.toggle('hidden',gtab!=='trade');m.classList.toggle('hidden',mode!=='period');$('gWrap').className=mode==='period'?'sumwrap':'';
-  if(mode==='gem'){g.innerHTML=`<div class="gHead"><b>보석 상점</b> · ${tune.gem_shop_test?'테스트 구매: 실제 결제 없이 보석을 받습니다':'결제 준비 중입니다'}</div>`;
-    GEM_PACKS.forEach(([n,won],i)=>{const d=document.createElement('div'),name=`보석 ${n.toLocaleString()}개`,pr=`₩${won.toLocaleString()}`;d.className=`card s${Math.min(5,i+1)}`;
-      d.innerHTML=`<img src="${ICCV.gem.toDataURL()}"><div>${name}</div><button>${pr}</button>`;
-      d.onclick=()=>tune.gem_shop_test?ask(`<b>${name}</b>를 ${pr}에 구매할까요?<br>테스트라 실제로 결제되지 않습니다.`,()=>{S.gems+=n;save();refresh()}):ask('결제 준비 중입니다.');g.appendChild(d)});return}
-  if(mode==='period'||mode==='gems'){const gx=mode==='gems'; // [보석] 탭도 일일 상품과 같은 카드·횟수 제한을 쓴다
+  if(mode==='gem'){g.innerHTML=`<div class="gHead"><b>레드 잼 충전</b> · ${tune.gem_shop_test?'테스트 구매: 실제 결제 없이 레드 잼을 받습니다':'결제 준비 중입니다'}</div>`;
+    GEM_PACKS.forEach(([n,won],i)=>{const d=document.createElement('div'),name=`레드 잼 ${n.toLocaleString()}개`,pr=`₩${won.toLocaleString()}`;d.className=`card s${Math.min(5,i+1)}`;
+      d.innerHTML=`<img src="${ICURL.rgem}"><div>${name}</div><button>${pr}</button>`;
+      d.onclick=()=>tune.gem_shop_test?ask(`<b>${name}</b>를 ${pr}에 구매할까요?<br>테스트라 실제로 결제되지 않습니다.`,()=>{S.rgems+=n;save();refresh()}):ask('결제 준비 중입니다.');g.appendChild(d)})}
+  if(mode==='period'||mode==='gems'||mode==='gem'){const gx=mode==='gems',rx=mode==='gem'; // [블루 잼] 탭·잼 상점의 레드 잼 상품도 일일 상품과 같은 카드·횟수 제한을 쓴다
     if(!gx)m.innerHTML=Object.entries(PER).map(([k,v])=>`<button data-gper="${k}" class="${k===gper?'on':''}" style="position:relative">${v.n}${perFree(k)?'<span class="badge dot"></span>':''}</button>`).join('');
     if(!gx)m.querySelectorAll('[data-gper]').forEach(x=>x.onclick=()=>{gper=x.dataset.gper;renderGuild()});
-    const lim=S.shop=S.shop||{},per=gx?'day':gper,{id,left}=perClock(per),P=PER[per];
-    g.innerHTML=`<div class="gHead"><b>${gx?'보석 교환':P.n+' 상품'}</b> · ${left} · ${gx?`${CUR.gems.ico()} 보석 ${S.gems.toLocaleString()}개`:`${paperIco()} 찢어진 종이 ${(S.items.paper||0).toLocaleString()}장`} 보유</div>`;
-    (gx?gemGoods():perGoods(gper)).forEach((o,j)=>{const R=RES[o.k],v=R?{img:ICCV[R.ic].toDataURL(),name:R.n,st:R.st}:itemView(o.k),key=(gx?'gems':gper)+':'+(o.key||j),name=v.name+(o.n>1?' ×'+o.n.toLocaleString():''),
+    const lim=S.shop=S.shop||{},per=gx?'day':rx?'week':gper,{id,left}=perClock(per),P=PER[per];
+    const head=`<div class="gHead"><b>${gx?'블루 잼 교환':rx?'레드 잼 상품':P.n+' 상품'}</b> · ${rx?'레드 잼 → 블루 잼은 제한 없음, 나머지는 레드 잼으로만 살 수 있습니다 · '+left:left} · ${gx?`${CUR.gems.ico()} 블루 잼 ${S.gems.toLocaleString()}개`:rx?`${CUR.rgems.ico()} 레드 잼 ${S.rgems.toLocaleString()}개`:`${paperIco()} 찢어진 종이 ${(S.items.paper||0).toLocaleString()}장`} 보유</div>`;
+    if(rx)g.insertAdjacentHTML('beforeend',head);else g.innerHTML=head;
+    (gx?gemGoods():rx?redGoods():perGoods(gper)).forEach((o,j)=>{const R=RES[o.k],v=R?{img:ICCV[R.ic].toDataURL(),name:R.n,st:R.st}:itemView(o.k),key=(gx?'gems':rx?'red':gper)+':'+(o.key||j),name=v.name+(o.n>1?' ×'+o.n.toLocaleString():''),
         max=o.max||1,cnt=lim[key]&&lim[key].p===id?lim[key].c||1:0, // 이번 기간에 산 횟수
-        owned=o.once&&S.items[o.k]>0,used=!o.once&&cnt>=max,d=document.createElement('div');d.className=`card s${v.st}`;
-      d.innerHTML=`<img src="${v.img}"><div>${name}</div><div class="small">${o.once?'종류마다 1장':`${P.lim} ${max-cnt}/${max}`}</div>`;
+        owned=o.once&&S.items[o.k]>0,used=!o.once&&!o.nolim&&cnt>=max,d=document.createElement('div');d.className=`card s${v.st}`;
+      d.innerHTML=`<img src="${v.img}"><div>${name}</div><div class="small">${o.once?'종류마다 1장':o.nolim?'제한 없음':`${P.lim} ${max-cnt}/${max}`}</div>`;
       if(owned||used){const t=owned?'보유 중':o.cur==='free'?'받기 완료':'구매 완료';d.classList.add('owned');d.insertAdjacentHTML('beforeend',`<span class="ownTag">${t}</span>`);
         const x=document.createElement('button');x.className='ownBtn';x.textContent='✔ '+t;d.appendChild(x);
         d.onclick=()=>ask(owned?`<b>${name}</b>는 이미 가지고 있어 구매할 수 없습니다.<br>${v.tag}는 종류마다 1장만 가질 수 있습니다.`:`<b>${name}</b>는 ${P.lim} 이미 ${o.cur==='free'?`${max}번 받았습니다`:'구매했습니다'}.<br>${left}`)}
       else if(o.cur==='free'){const b=document.createElement('button');b.className='free';b.textContent='무료 받기';d.appendChild(b); // 무료는 확인 없이 바로 받는다
         d.onclick=()=>{R.add(o.n);lim[key]={p:id,c:cnt+1};qTick('free');save();refresh()}}
       else priceBtn(d,{name,price:o.price,cur:o.cur,verb:o.cur==='paper'?'교환':'구매'},()=>{if(o.cur==='paper')addItem('paper',-o.price);else S[o.cur]-=o.price;
-        if(o.once)gainItem(o.k);else{R?R.add(o.n):addItem(o.k,o.n);lim[key]={p:id,c:cnt+1}}});
+        if(o.once)gainItem(o.k);else{R?R.add(o.n):addItem(o.k,o.n);if(!o.nolim)lim[key]={p:id,c:cnt+1}}});
       g.appendChild(d)});return}
   const hire3Conds=()=>{const c=tune.hire3_ch-1;return [[S.cleared>=START[c]-1,`${c+1}챕터 · ${CHAPTERS[c].name} 입장 (${c}챕터 보스 클리어)`],[S.alv>=tune.hire3_alv,`용병단장 Lv.${tune.hire3_alv} 이상 (지금 Lv.${S.alv})`]]},hire3Ok=()=>hire3Conds().every(x=>x[0]); // ★3 고용 조건
   const cnt=id=>Object.values(S.units).filter(u=>u.id===id).length; // 2성 고용: 전직 보너스 없이 Lv.1부터 키운다
@@ -1157,7 +1166,7 @@ function sideHTML(k){
   const v=itemView(k),have=S.items[k]||0;
   return `<img class="big" src="${v.img}"><b>${v.name}</b><span class="small">${have}개 보유</span>`+(k==='paper'
     ?`<div class="small">길드 [교환]에서 ★4 조합서(50장)와 전직서로 바꿉니다.</div>`
-    :k==='awk'?`<div class="small">신전 [각성]에서 ★4 용병을 각성시킬 때마다 1개를 씁니다. 그 용병의 각성서도 있어야 합니다. 길드 [교환]의 보석 상품으로 사거나, 대장간에서 각성석의 조각 ${tune.awf_per_stone}개로 만듭니다.</div>`
+    :k==='awk'?`<div class="small">신전 [각성]에서 ★4 용병을 각성시킬 때마다 1개를 씁니다. 그 용병의 각성서도 있어야 합니다. 길드 [교환]의 블루 잼 상품이나 잼 상점의 레드 잼 상품으로 사거나, 대장간에서 각성석의 조각 ${tune.awf_per_stone}개로 만듭니다.</div>`
     :k==='awf'?`<div class="small">대장간에서 ${tune.awf_per_stone}개를 각성석 1개로 만듭니다. ${AWF_FROM()}챕터부터 보스 스테이지와 던전 [각성의 시련]에서 얻습니다.</div><button id="goSmith">대장간으로</button>`
     :k.startsWith('m:')?`<div class="small">대장간 [조합]의 재료입니다. ${MATS[k.slice(2)].d}${k==='m:ent'?'에게서 얻습니다 (첫 클리어 확정, 다시 깨면 확률).':'이(가) 떨어뜨립니다 (1챕터 스테이지).'}</div><button id="goSmith">대장간으로</button>`
     :`<div class="small">신전 [전직]에서 레벨과 상관없이 신입을 바로 ★★로 전직시킵니다.</div>`)}

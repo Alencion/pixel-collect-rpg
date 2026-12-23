@@ -107,6 +107,13 @@ window.CONFIG = {
   gemx_awk_max: { value: 1, min: 1, max: 20, step: 1 },           // ... purchases per day
   gemx_rb_price: { value: 5000, min: 10, max: 50000, step: 10 },   // gem exchange tab: gems for 1 환생서 (rebirth scroll)
   gemx_rb_max: { value: 1, min: 1, max: 20, step: 1 },            // ... purchases per day
+  red_to_blue: { value: 100, min: 1, max: 10000, step: 1 },        // gem shop: red gems traded 1:1 for this many blue gems per click (no limit)
+  red_recipe_price: { value: 500, min: 10, max: 10000, step: 10 }, // gem shop (red only): one ★4 recipe of your choice, once per kind
+  red_awk_price: { value: 300, min: 10, max: 10000, step: 10 },    // gem shop (red only): 1 각성석
+  red_awk_max: { value: 2, min: 1, max: 20, step: 1 },             // ... purchases per week
+  red_meat: { value: 60, min: 1, max: 500, step: 1 },              // gem shop (red only): meat per purchase
+  red_meat_price: { value: 50, min: 1, max: 1000, step: 1 },       // ... red gems for it
+  red_meat_max: { value: 5, min: 1, max: 50, step: 1 },            // ... purchases per week
   rb_stat_div: { value: 2, min: 1, max: 10, step: 1 },            // rebirth: rebirth stat gained = level / this (Lv.200 -> 100)
   rb_stat_max: { value: 200, min: 10, max: 1000, step: 10 },      // rebirth: most rebirth stat a unit can hold (added to attack)
   gem_shop_test: { value: 0, min: 0, max: 1, step: 1 },           // gem shop: 1 = packs are granted without payment (testing), 0 = "coming soon". SET TO 0 BEFORE SHARING
