@@ -130,7 +130,7 @@
   sha256: a04d392bb86f980723d84c0192e4a294c3d49d4eba16575779b73704308d60ed   # of evidence/sprite-gen/apprentice/apprentice_px.png
   origin: ai
   tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample); prompt in evidence/sprite-gen/apprentice/prompt.txt
-- path: index.html#PNGS[thief]   # ★2 좀도둑, 47×56 cells shown at exactly 2×
+- path: index.html#PNGS[thief]   # ★2 도둑 (옛 이름 좀도둑), 47×56 cells shown at exactly 2×
   sha256: 30d5b845ca0a29f4fb1c9396a812d2fe1f4637cd93030caa4b657b18c102fd83   # of evidence/sprite-gen/thief/thief_px.png
   origin: ai
   tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample); prompt in evidence/sprite-gen/thief/prompt.txt
@@ -174,3 +174,291 @@
   sha256: 9ed4b5327e2105f6f8dc33f6d794cf68c0fb45cd4f7ee35b1c316c78dc21f35b   # of evidence/sprite-gen/shaman/shaman_px.png
   origin: ai
   tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/shaman/prompt.txt
+- path: index.html#PNGS[ninja]   # ★3 닌자, 45×56 cells shown at exactly 2×, mirrored to face right
+  sha256: 35de1a7091c9e268b4e727814c24d62decff2b42b2309f5a68ae5256cf81f029   # of evidence/sprite-gen/ninja/ninja_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, '3-star fancier' prompt); prompt in evidence/sprite-gen/ninja/prompt.txt
+- path: index.html#PNGS[knight]   # ★4 기사, 57×58 cells shown at exactly 2×
+  sha256: 73fab7f23a6985da4c71df1827fac08bdd83baa3b17151f5c73f9a27938d3da1   # of evidence/sprite-gen/knight/knight_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star, helmet/cape/weapon may extend' prompt); prompt in evidence/sprite-gen/knight/prompt.txt
+- path: index.html#PNGS[warlord]   # ★4 워로드, 57×55 cells shown at exactly 2×
+  sha256: 57fc862ac74edaae7e04dc85802548d6c273d95624252125f82bc1d1f9748859   # of evidence/sprite-gen/warlord/warlord_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star, helmet/cape/weapon may extend' prompt); prompt in evidence/sprite-gen/warlord/prompt.txt
+- path: index.html#PNGS[samurai]   # ★4 사무라이 (낭인), 55×58 cells shown at exactly 2×
+  sha256: b6336f5dca45f0e4a7d1fcfd481497d74cf82552b16722077491164823709262   # of evidence/sprite-gen/samurai/samurai_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/samurai/prompt.txt
+- path: index.html#PNGS[berserker]   # ★4 버서커, 57×60 cells shown at exactly 2×
+  sha256: 9d891d48615546162743cf50aed858f62947b9eb7932ce2a3975895af711ca3e   # of evidence/sprite-gen/berserker/berserker_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star, helmet/cape/weapon may extend' prompt); prompt in evidence/sprite-gen/berserker/prompt.txt
+- path: index.html#PNGS[marksman]   # 스나이퍼, 56×60 cells shown at exactly 2×
+  sha256: 9d8d7b6c23783d018b4c204f4b49ae21ab65c536e8609406d043a4a4efc6c6e3   # of evidence/sprite-gen/marksman/marksman_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/marksman/prompt.txt
+- path: index.html#PNGS[beastmaster]   # ★4 비스트 마스터, 55×60 cells shown at exactly 2×
+  sha256: bb50615c25dcd48319a07f819b304eeede642008cd39751caa39940775ddff19   # of evidence/sprite-gen/beastmaster/beastmaster_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/beastmaster/prompt.txt
+- path: index.html#PNGS[shadowshot]   # ★4 그림자 사수, 53×56 cells shown at exactly 2×
+  sha256: c3ed04c85b4dc1972e83c378e0ddc589169b6cefbfba8b279033310e249610e3   # of evidence/sprite-gen/shadowshot/shadowshot_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/shadowshot/prompt.txt
+- path: index.html#PNGS[spiritarcher]   # ★4 정령궁사, 53×54 cells shown at exactly 2×
+  sha256: 4b40c066111a2b4430ba7df455b3caa2c046173caf655af36a571327f053e2df   # of evidence/sprite-gen/spiritarcher/spiritarcher_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/spiritarcher/prompt.txt
+- path: index.html#PNGS[stalker]   # ★4 섀도우 로드, 57×55 cells shown at exactly 2×
+  sha256: c5e52c67ec45933f9c6a3d5b76ad47c027549701cd138787f9097fbcc62d848d   # of evidence/sprite-gen/stalker/stalker_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/stalker/prompt.txt
+- path: index.html#PNGS[kunoichi]   # ★4 쿠노이치, 59×57 cells shown at exactly 2×
+  sha256: f98ab3df710294110b0407276744a1a4a2f8337349c8b1af937891bfd3ec0429   # of evidence/sprite-gen/kunoichi/kunoichi_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/kunoichi/prompt.txt
+- path: index.html#PNGS[phantom]   # ★4 팬텀, 52×58 cells shown at exactly 2×
+  sha256: 66cba7df3ebb33714b799b1b62a8e28a8fda9d91ff50a966d60e71a29f31703e   # of evidence/sprite-gen/phantom/phantom_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/phantom/prompt.txt
+- path: index.html#PNGS[reaper]   # 리퍼, 58×58 cells shown at exactly 2×
+  sha256: 0a1649d7546814e02856edd2dcc0447d111fbf21abe10f70fa6eb062cf096137   # of evidence/sprite-gen/reaper/reaper_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/reaper/prompt.txt
+- path: index.html#PNGS[archmage]   # ★4 아크메이지, 56×60 cells shown at exactly 2×
+  sha256: 867283aa3abb4a8a8cec2f04db76d3a5ada47d15a912c820addb9225b41170c9   # of evidence/sprite-gen/archmage/archmage_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/archmage/prompt.txt
+- path: index.html#PNGS[necromancer]   # 네크로맨서, 58×60 cells shown at exactly 2×
+  sha256: 30d78844eaf1e90ae9c3270c236c97e1acb45b7fecb54e8d7ff934e1f1cbf1a9   # of evidence/sprite-gen/necromancer/necromancer_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/necromancer/prompt.txt
+- path: index.html#PNGS[battlemage]   # 배틀메이지, 59×59 cells shown at exactly 2×
+  sha256: 5f2ce264ac0849035aa45f502eb434fcb8a18e4b1f7ce95fe441781934a815df   # of evidence/sprite-gen/battlemage/battlemage_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/battlemage/prompt.txt
+- path: index.html#PNGS[elementalist]   # ★4 엘리멘탈리스트, 56×55 cells shown at exactly 2×
+  sha256: afbe3e22297155501e6cdabf875e56ca7fd310d8ab49ae37c4cc1ff931acd28c   # of evidence/sprite-gen/elementalist/elementalist_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/elementalist/prompt.txt
+- path: index.html#PNGS[highpriest]   # 비숍, 54×60 cells shown at exactly 2×
+  sha256: 6fe945882ff508bdea0e746432a3070c46141a5a33c999e03cd27769abe880c6   # of evidence/sprite-gen/highpriest/highpriest_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/highpriest/prompt.txt
+- path: index.html#PNGS[paladin]   # ★4 팔라딘, 52×57 cells shown at exactly 2×
+  sha256: 6734dd77041e901d4d8fe49fc0d4bb40ebb456dfea57922ea00e529e79e6ed4d   # of evidence/sprite-gen/paladin/paladin_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/paladin/prompt.txt
+- path: index.html#PNGS[inquisitor]   # ★4 인퀴지터, 56×60 cells shown at exactly 2×
+  sha256: a24a89b2ec9dc11ddccfc4d38a5aa129467abfd725dd88e02695848c91b44a63   # of evidence/sprite-gen/inquisitor/inquisitor_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/inquisitor/prompt.txt
+- path: index.html#PNGS[highmonk]   # ★4 하이 몽크, 46×58 cells shown at exactly 2×
+  sha256: 388d874b94c01f03e26b6dc1a376f2d959577266e631bf17dff584c87f660f07   # of evidence/sprite-gen/highmonk/highmonk_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, 초급 용병 sprite at 1× as the style sample, 'epic 4-star' prompt); prompt in evidence/sprite-gen/highmonk/prompt.txt
+- path: index.html#PNGS[rookie]   # ★1 신입, 46×54 cells shown at exactly 2×
+  sha256: 9b154aff5a21777ae805182dc2a7754729ac465b5166c62fac425fb39e20bce3   # of evidence/sprite-gen/rookie/rookie_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/rookie/prompt.txt
+- path: index.html#PNGS[a_knight]   # 각성홀리나이트, 58×60 cells shown at exactly 2×
+  sha256: 8ec656716b05579c0e60b1aec3e21e825ddfd50efd6bdd9d8e6ee3014a379b3a   # of evidence/sprite-gen/a_knight/a_knight_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_knight/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_warlord]   # 각성워로드, 59×56 cells shown at exactly 2×
+  sha256: bc6bfd30f63657aba52fa5f857fe454656fbbeaaf687d908958113b2c90821e2   # of evidence/sprite-gen/a_warlord/a_warlord_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_warlord/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_samurai]   # ★5각성사무라이, 60×58 cells shown at exactly 2×
+  sha256: 3b2b629ba3943cf3d525693d5dcbff13b04cc8b733f31a822fdf4e976b1adad5   # of evidence/sprite-gen/a_samurai/a_samurai_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_samurai/prompt.txt; green #00FF00 result background, read with a strict key so purple parts stay
+- path: index.html#PNGS[a_berserker]   # 각성버서커, 59×60 cells shown at exactly 2×
+  sha256: e882df942b7a492769cc512b0052af1f413d4fe3a7589e3688267a03da6f2d93   # of evidence/sprite-gen/a_berserker/a_berserker_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_berserker/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[b_wolf]   # summoned wolf (beast master skill), 42×27 cells shown at 3×
+  sha256: 775a4ad54c17c6a12419fe80e4a63b1165bbacb63bd710f66a1231174fb540c5   # of evidence/sprite-gen/beasts/wolf_px.png
+  origin: code
+  tool: drawn from shapes in code (body/head/leg ellipses and capsules, top-left light, 1-cell outline); script evidence/sprite-gen/beasts/draw.py
+- path: index.html#PNGS[b_bear]   # summoned bear (beast master skill), 35×27 cells shown at 3×
+  sha256: 1249387eb79bbb6488e845844c8c1a17115894f3a636c7e5c520300aed1918e0   # of evidence/sprite-gen/beasts/bear_px.png
+  origin: code
+  tool: drawn from shapes in code (body/head/leg ellipses and capsules, top-left light, 1-cell outline); script evidence/sprite-gen/beasts/draw.py
+- path: index.html#PNGS[b_lion]   # summoned lion (beast master skill), 41×27 cells shown at 3×
+  sha256: c8297664bb16ad05f6edc916b6954eb781b278c38a1eac438301d023763c926f   # of evidence/sprite-gen/beasts/lion_px.png
+  origin: code
+  tool: drawn from shapes in code (body/head/leg ellipses and capsules, top-left light, 1-cell outline); script evidence/sprite-gen/beasts/draw.py
+- path: index.html#PNGS[a_marksman]   # 각성스나이퍼, 58×60 cells shown at exactly 2×
+  sha256: 8c75d11e506d11d6587b31019994404cbba4b822e6e2f5140a8a9fd718a78533   # of evidence/sprite-gen/a_marksman/a_marksman_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_marksman/prompt.txt; magenta result background (green outfit), read with a strict key
+- path: index.html#PNGS[a_beastmaster]   # 각성비스트마스터, 57×60 cells shown at exactly 2×
+  sha256: 0314cf7d6798878a13a15d5f6e19fc9df26b06bffc524943a5cefe063b541588   # of evidence/sprite-gen/a_beastmaster/a_beastmaster_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_beastmaster/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_shadowshot]   # 각성그림자사수, 57×56 cells shown at exactly 2×
+  sha256: 344f455b16389c22db3432dad6c199f55e8885229cca89ed3e710cd0d2accfb9   # of evidence/sprite-gen/a_shadowshot/a_shadowshot_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_shadowshot/prompt.txt; green #00FF00 result background, read with a strict key so purple parts stay
+- path: index.html#PNGS[a_spiritarcher]   # 각성정령궁사, 53×54 cells shown at exactly 2×
+  sha256: cf2d66a8134fb309654a46b8355cb88c5cb4973f212ea5620ed5658f5645b05f   # of evidence/sprite-gen/a_spiritarcher/a_spiritarcher_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_spiritarcher/prompt.txt; magenta result background (green outfit), read with a strict key; second try, the first had mint-green skin
+- path: index.html#PNGS[a_stalker]   # 각성섀도우로드, 59×55 cells shown at exactly 2×
+  sha256: 14407cb880edcbf9114a961de97b3c183b740e87eb7325d5a5ecb40c10daee25   # of evidence/sprite-gen/a_stalker/a_stalker_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_stalker/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_kunoichi]   # 각성쿠노이치, 60×57 cells shown at exactly 2×
+  sha256: 6a39f35b231c2dd67a07942976f37baf82d93aba33951223ac02a002911f4bd5   # of evidence/sprite-gen/a_kunoichi/a_kunoichi_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_kunoichi/prompt.txt; green #00FF00 result background, read with a strict key so purple parts stay
+- path: index.html#PNGS[a_phantom]   # 각성팬텀, 55×58 cells shown at exactly 2×
+  sha256: 7c5fefbdf2b5aee822d879a7c3f66e18f6b391a5a7e40e5cc748c63d4dac3107   # of evidence/sprite-gen/a_phantom/a_phantom_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_phantom/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_reaper]   # 각성리퍼, 59×58 cells shown at exactly 2×
+  sha256: 94054a126698c01bbae092d9433ebc38a2773f82a41dd8c25f8557abca7bb247   # of evidence/sprite-gen/a_reaper/a_reaper_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_reaper/prompt.txt; green #00FF00 result background, read with a strict key so purple parts stay
+- path: index.html#PNGS[a_highpriest]   # 각성하이프리스트, 55×60 cells shown at exactly 2×
+  sha256: 6eb609488492dee81c5da989224c92c0ad1e87a51e73d6b2327a74304044a0ee   # of evidence/sprite-gen/a_highpriest/a_highpriest_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_highpriest/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_inquisitor]   # 각성인퀴지터, 56×60 cells shown at exactly 2×
+  sha256: 3eafc64debecb5f42955840cfdc496749b56a6f41d1f0a0eb8241ddd2174fae2   # of evidence/sprite-gen/a_inquisitor/a_inquisitor_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_inquisitor/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_paladin]   # 각성팔라딘, 53×57 cells shown at exactly 2×
+  sha256: b88e08609278801002a5a59037ad0935768babdcaa2ab5aae7a6c3568ef481e8   # of evidence/sprite-gen/a_paladin/a_paladin_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_paladin/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_highmonk]   # 각성하이몽크, 50×58 cells shown at exactly 2×
+  sha256: 05bb2efb8b37d076b4dc82abf0c81e17f7d031edeafe3a192f92c460d0526098   # of evidence/sprite-gen/a_highmonk/a_highmonk_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_highmonk/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[a_archmage]   # 각성아크메이지, 55×60 cells shown at exactly 2×
+  sha256: 1cec32b7aa10c1f07614b7f1430168f2956664c308ebb614071e600937530db2   # of evidence/sprite-gen/a_archmage/a_archmage_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_archmage/prompt.txt
+- path: index.html#PNGS[a_necromancer]   # 각성네크로맨서, 59×60 cells shown at exactly 2×
+  sha256: c2c90c4a2ddb9b5263fbb854d523bf917e1e89dcf1b00ec844a09ac22698d2ab   # of evidence/sprite-gen/a_necromancer/a_necromancer_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_necromancer/prompt.txt
+- path: index.html#PNGS[a_battlemage]   # 각성배틀메이지, 59×59 cells shown at exactly 2×
+  sha256: 4ae526baa6bc9a63b73c182c58a436cab6c9db4ae58f47b0635f41f6110c9dff   # of evidence/sprite-gen/a_battlemage/a_battlemage_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_battlemage/prompt.txt
+- path: index.html#PNGS[a_elementalist]   # 각성엘리멘탈리스트, 56×55 cells shown at exactly 2×
+  sha256: cfa925061427e36dafafe1718936f301a15e1cc62a959e1cc3a5f2c59f10be9c   # of evidence/sprite-gen/a_elementalist/a_elementalist_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/a_elementalist/prompt.txt
+- path: index.html#PNGS[slime]   # 슬라임, 28×21 cells shown at exactly 2×
+  sha256: 5961ccad302a723af5ab2cd87cd6dbd8bbc3c32d4610b005c230e15b01ba72c2   # of evidence/sprite-gen/slime/slime_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/slime/prompt.txt; mouth pixels recoloured to the body green afterwards so the slime has no expression; magenta #FF00FF result background, read with a strict key
+- path: index.html#PNGS[seaslime]   # 물방울 슬라임, 28×19 cells shown at exactly 2×
+  sha256: 113f35e794646f61177134125527255b2675f5070b36f968f56fed27d5e112bd   # of evidence/sprite-gen/seaslime/seaslime_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/seaslime/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[sandslime]   # 모래 정령, 47×34 cells shown at exactly 2×
+  sha256: 8ad871e9a644b31ceb3b89886485769f4a4f048f2e1b4d57b3b80ff3aca1c13d   # of evidence/sprite-gen/sandslime/sandslime_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/sandslime/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[lavaslime]   # 불 정령, 29×46 cells shown at exactly 2×
+  sha256: 1494822e0b3e5f8deb0b52b3fb8290548ebc74730bbc0f003322247ade607e54   # of evidence/sprite-gen/lavaslime/lavaslime_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/lavaslime/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[mushroom]   # 버섯 슬라임, 44×38 cells shown at exactly 2×
+  sha256: 26796a6ecc600eb6e1e4d04415408113729e25a1011fed767b57d36ae99829b8   # of evidence/sprite-gen/mushroom/mushroom_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/mushroom/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[shroom]   # 독버섯, 48×50 cells shown at exactly 2×
+  sha256: 39400f8c2c448fab3fec27ecf8ac5fa6f50d37d1cf5a0acdb511bf34421d8bb2   # of evidence/sprite-gen/shroom/shroom_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/shroom/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[goblin]   # 고블린, 47×48 cells shown at exactly 2×
+  sha256: eb3c5e725cb100affa0318956f601e2ec0073f5c99b205b431d5df96dbced531   # of evidence/sprite-gen/goblin/goblin_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/goblin/prompt.txt; magenta #FF00FF result background, read with a strict key
+- path: index.html#PNGS[gobarcher]   # 고블린 궁수, 47×53 cells shown at exactly 2×
+  sha256: 690735efe7e7966e27917274016f3e28064324f3635a1a54c08e0a52a6b5ce4b   # of evidence/sprite-gen/gobarcher/gobarcher_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/gobarcher/prompt.txt; magenta #FF00FF result background, read with a strict key
+- path: index.html#PNGS[orc]   # 오크, 49×59 cells shown at exactly 2×
+  sha256: 2e2f0e1c986a875f6d60f7e63d2e3421cafc5442c12e625f767e43c3409029ad   # of evidence/sprite-gen/orc/orc_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/orc/prompt.txt; magenta #FF00FF result background, read with a strict key
+- path: index.html#PNGS[skeleton]   # 스켈레톤, 48×55 cells shown at exactly 2×
+  sha256: 15602b8bb7b1c9a0f56df15d25f6419ad7272edf8ec1b1aa491d21c532b54e7a   # of evidence/sprite-gen/skeleton/skeleton_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/skeleton/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[imp]   # 임프, 50×48 cells shown at exactly 2×
+  sha256: 424ae2979bf3fc5f21de6e81e2bc12a0c15199369972600fbc428a158828bf98   # of evidence/sprite-gen/imp/imp_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/imp/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[crab]   # 집게 해적, 50×42 cells shown at exactly 2×
+  sha256: 80afee3322f035f2e39f5eb15b908043923e4882b0055c27790f59a7dd00c35e   # of evidence/sprite-gen/crab/crab_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/crab/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[mummy]   # 미라 전사, 45×55 cells shown at exactly 2×
+  sha256: 4cec0e3ff19137b0391f6df56056c5e77796e1c446780f24902c3afb57819f68   # of evidence/sprite-gen/mummy/mummy_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/mummy/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[fireimp]   # 화염 마법사, 53×54 cells shown at exactly 2×
+  sha256: bdf9a58f3435789a7049b31105f255488ce9f06d9b63cc0a169330787f64bcb7   # of evidence/sprite-gen/fireimp/fireimp_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/fireimp/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[wraith]   # 망령, 47×58 cells shown at exactly 2×
+  sha256: 8ef647cca0528a0aac557ae7fd517b78b83e024e67c04b5d1e0485d855ad08ac   # of evidence/sprite-gen/wraith/wraith_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/wraith/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[fishman]   # 어인, 58×56 cells shown at exactly 2×
+  sha256: e4fb4a24040fe11c520d40d11dda4fd793ee2a689816108def8da59dc18c3efc   # of evidence/sprite-gen/fishman/fishman_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/fishman/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[pixie]   # 장난꾸러기 요정, 53×56 cells shown at exactly 2×
+  sha256: b74a4bc6a4e87f791ba4891792307592d847a8991714f55fcb2657b94ca191c2   # of evidence/sprite-gen/pixie/pixie_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/pixie/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[lizard]   # 리저드맨, 56×60 cells shown at exactly 2×
+  sha256: c108f92239ba16c30c871552a6204360513360328b2da9a042bf0088a766ced6   # of evidence/sprite-gen/lizard/lizard_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/lizard/prompt.txt; magenta #FF00FF result background, read with a strict key
+- path: index.html#PNGS[guardian]   # 신전 수호병, 51×60 cells shown at exactly 2×
+  sha256: 027240302e9793b3ee3f85065a6c7ecdc81d444f461a200ddaa6e4b4049afee6   # of evidence/sprite-gen/guardian/guardian_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/guardian/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[bandit]   # 사막 도적, 44×54 cells shown at exactly 2×
+  sha256: a2f4c24b5a750818341fb49f9fc38e3f398dfd886d878ca588136175ba4ea244   # of evidence/sprite-gen/bandit/bandit_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/bandit/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[darkpriest]   # 타락한 사제, 53×54 cells shown at exactly 2×
+  sha256: bbd0977d4b03c12fb36c6c573180a4530547c253bc434ca8ec6d83f7a76070ae   # of evidence/sprite-gen/darkpriest/darkpriest_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/darkpriest/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[ent]   # 타락한 엔트, 60×60 cells shown at exactly 2×
+  sha256: 124a3bf699b0201cb5322fd10c10c0f13d9cbef6eef4de4817759b2a708772e3   # of evidence/sprite-gen/ent/ent_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/ent/prompt.txt; magenta #FF00FF result background, read with a strict key
+- path: index.html#PNGS[sandgiant]   # 모래 거신, 59×60 cells shown at exactly 2×
+  sha256: d4d7d757fd86e69861386b7f51e55b4e921ec693426548450e9e0c66e94610dc   # of evidence/sprite-gen/sandgiant/sandgiant_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/sandgiant/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[firelizard]   # 화산 도마뱀, 56×48 cells shown at exactly 2×
+  sha256: 6499950349217278bc8ed304a00b4bb07b90ac20820bc9f5001cbdb65a3c82e5   # of evidence/sprite-gen/firelizard/firelizard_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/firelizard/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[lavagolem]   # 용암 골렘, 60×60 cells shown at exactly 2×
+  sha256: 1dfaa4d96b7e14dc90e847b115707aa225c20e5989e8066fe7d635c275feabcc   # of evidence/sprite-gen/lavagolem/lavagolem_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/lavagolem/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[trialguard]   # 시련의 수호자 (각성의 시련 보스), 55×60 cells shown at exactly 2×
+  sha256: e6cbb592f5c82a09a32df13177b249d3bda80e629506e512f8a596daa2ae2b83   # of evidence/sprite-gen/trialguard/trialguard_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/trialguard/prompt.txt; green #00FF00 result background, read with a strict key
+- path: index.html#PNGS[goldgiant]   # 황금 거신 (골드 던전 보스), 73×88 cells shown at exactly 2×
+  sha256: 88d4e5231602731c55f43f7e7dbe6af3574f6a4557d45bf1776ffdfaec20acdb   # of evidence/sprite-gen/goldgiant/goldgiant_px.png
+  origin: ai
+  tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/goldgiant/prompt.txt; green #00FF00 result background keyed out over the whole canvas (the drawing went past the right frame), median-read per cell and reduced to 12 colours
