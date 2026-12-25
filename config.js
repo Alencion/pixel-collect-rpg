@@ -191,5 +191,10 @@ window.CONFIG = {
   tix_day_max: { value: 1, min: 1, max: 10, step: 1 },        // ... purchases of each per day
   tix_week: { value: 3, min: 0, max: 20, step: 1 },           // guild 주간 shop: free extra tickets of each dungeon, once a week
   tix_month: { value: 5, min: 0, max: 50, step: 1 },          // guild 월간 shop: free extra tickets of each dungeon, once a month
+  hire1_price: { value: 1000, min: 0, max: 100000, step: 100 },     // guild hire tab: gold price of a ★1 신입 (free while the hire quest is open)
+  equip1_price: { value: 800, min: 0, max: 100000, step: 100 },     // guild equipment tab: gold price of each tier-1 shop item (old sword/bow/staff/dagger/book, leather armor)
+  paper_pack_n: { value: 10, min: 1, max: 1000, step: 1 },          // guild 일간 shop: 찢어진 종이 per gold purchase (once a day)
+  paper_pack_price: { value: 1000, min: 0, max: 100000, step: 100 }, // ... gold for it
+  gem_packs: { value: [[100,1200],[550,5900],[1200,12000],[2600,25000],[6500,59000],[14000,119000]] }, // gem shop: [red gems, price in won] per pack. A list, not a slider (no min/max/step)
   tix_daily_all: { value: 1, min: 0, max: 10, step: 1 },      // daily quest all-clear reward: extra tickets of each dungeon (extra tickets are spent after the day's free ones)
 };

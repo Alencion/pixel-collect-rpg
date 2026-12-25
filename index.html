@@ -441,7 +441,7 @@ body{display:block}
   </section>
 </div>
 
-<script src="config.js?v=1225x"></script>
+<script src="config.js?v=1225y"></script>
 <script src="tune.js"></script>
 <script>
 const tune=new Proxy({},{get:(_,k)=>CONFIG[k].value}); // live: tune.boss_hp is CONFIG.boss_hp.value (config.js)
@@ -1109,12 +1109,12 @@ const recipeRow=(t,btn)=>{const c=BYID[t],fill=craftFill(t),need=RECIPE[t].map((
   return `<div class="item s${c.star}"><img src="${RIMG(t)}"><div><b>${c.name} 조합서</b> ×${S.items['r:'+t]} <span class="stars">${starStr(c.star)}</span><br><span class="small">재료: ${need.join(' + ')}</span>${btn&&craftMats(t)?`<br><span class="small" style="color:var(--gold)">보너스 공격력 +${craftPb(craftMats(t).map(k=>S.units[k]))} (재료 보너스 평균 + 재료 레벨 평균)</span>`:''}</div>${btn?`<button data-craft="${t}" ${canCraft(t)?'':'disabled'}>조합</button>`:''}</div>`};
 // 장비 (1티어). 그림은 24×24 아이콘(ICON24). 용병 상세 창의 무기·갑옷 칸에 낀다 (eqSlot, equip)
 const EQUIP={
-  oldsword:{name:'허름한 검',cls:'warrior',atk:15,price:800,ic:'sword'},
-  oldbow:{name:'낡은 활',cls:'archer',atk:15,price:800,ic:'bow'},
-  oldstaff:{name:'낡은 스태프',cls:'mage',atk:15,price:800,ic:'staff'},
-  olddagger:{name:'녹슨 단검',cls:'rogue',atk:15,price:800,ic:'dagger'},
-  oldbook:{name:'해진 성서',cls:'healer',atk:15,price:800,ic:'book'},
-  oldarmor:{name:'헌 가죽 갑옷',cls:null,def:8,hp:150,price:800,ic:'armor'},
+  oldsword:{name:'허름한 검',cls:'warrior',atk:15,get price(){return tune.equip1_price},ic:'sword'},
+  oldbow:{name:'낡은 활',cls:'archer',atk:15,get price(){return tune.equip1_price},ic:'bow'},
+  oldstaff:{name:'낡은 스태프',cls:'mage',atk:15,get price(){return tune.equip1_price},ic:'staff'},
+  olddagger:{name:'녹슨 단검',cls:'rogue',atk:15,get price(){return tune.equip1_price},ic:'dagger'},
+  oldbook:{name:'해진 성서',cls:'healer',atk:15,get price(){return tune.equip1_price},ic:'book'},
+  oldarmor:{name:'헌 가죽 갑옷',cls:null,def:8,hp:150,get price(){return tune.equip1_price},ic:'armor'},
   // 2티어: 대장간 [조합]에서만 만든다 (가게에 없다, price 없음). tint = 1티어 그림의 색을 바꾼 것
   forestsword:{name:'숲지기의 검',cls:'warrior',atk:40,ic:'sword',tier:2,tint:'hue-rotate(80deg) saturate(1.5)'},
   entbow:{name:'엔트나무 활',cls:'archer',atk:40,ic:'bow',tier:2,tint:'hue-rotate(80deg) saturate(1.5)'},
@@ -1155,7 +1155,7 @@ function perClock(p){const t=Date.now()/864e5; // 기간 번호(id)와 남은 �
 const perGoods=p=>{const {id}=perClock(p);
   if(p==='day')return [ // 무료 상품: 하루 daily_free_max번까지
     ...[['gems',tune.daily_free_gems],['gold',tune.daily_free_gold],['meat',tune.daily_free_meat]].map(([k,n])=>({k,n,cur:'free',price:0,max:tune.daily_free_max,key:'free_'+k})),
-    {k:'paper',n:10,cur:'gold',price:1000},
+    {k:'paper',n:tune.paper_pack_n,cur:'gold',price:tune.paper_pack_price},
     {k:'gold',n:Math.max(tune.gem_gold_min,goldOf(Math.max(0,S.cleared))*tune.gem_gold_mult),cur:'gems',price:tune.gem_gold_price,max:tune.gem_gold_max,key:'gem_gold'},...tixGoods(p)]; // 골드 양은 깬 스테이지를 따라 커진다
   const free=[['gems',tune[p+'_free_gems']],['gold',tune[p+'_free_gold']]].map(([k,n])=>({k,n,cur:'free',price:0,max:1,key:'free_'+k})); // 주간·월간 무료: 기간마다 1번
   if(p==='month')return [...free,...tixGoods(p)];
@@ -1178,7 +1178,7 @@ const redGoods=()=>[
   {k:'meat',n:tune.red_meat,price:tune.red_meat_price,max:tune.red_meat_max,key:'meat'},
   ...CHARS.filter(c=>c.star===4).map(c=>({k:'r:'+c.id,n:1,price:tune.red_recipe_price,once:1}))].map(o=>({...o,cur:'rgems'}));
 // 잼 상점: [레드 잼, 원]. 시제품이라 실제 결제가 없다. gem_shop_test가 1이면 돈 없이 지급, 0이면 준비 중 안내만
-const GEM_PACKS=[[100,1200],[550,5900],[1200,12000],[2600,25000],[6500,59000],[14000,119000]];
+const GEM_PACKS=tune.gem_packs; // config.js gem_packs: [레드 잼, 원] 목록
 // 게임 안 확인창 (브라우저 confirm/alert는 샌드박스에서 막힐 수 있다). onOk가 없으면 알림만
 // 조사: 받침 있으면 a, 없으면 b. 로/으로는 ㄹ 받침도 '로'
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;if(c<0||c>11171)return w+a+'('+b+')';const f=c%28;return w+(f&&!(a==='으로'&&f===8)?a:b)};
@@ -1224,7 +1224,7 @@ function renderGuild(){const on=(sel,v)=>document.querySelectorAll(`[data-${sel}
   const hire3Conds=()=>{const c=tune.hire3_ch-1;return [[S.cleared>=START[c]-1,`${c+1}챕터 · ${CHAPTERS[c].name} 입장 (${c}챕터 보스 클리어)`],[S.alv>=tune.hire3_alv,`용병단장 Lv.${tune.hire3_alv} 이상 (지금 Lv.${S.alv})`]]},hire3Ok=()=>hire3Conds().every(x=>x[0]); // ★3 고용 조건
   const hire2Conds=()=>[[S.alv>=tune.hire2_alv,`용병단장 Lv.${tune.hire2_alv} 이상 (지금 Lv.${S.alv})`]]; // ★2 고용 조건
   const cnt=id=>Object.values(S.units).filter(u=>u.id===id).length; // 2성 고용: 전직 보너스 없이 Lv.1부터 키운다
-  const goods=mode==='hire'?[{name:'신입',img:URL_.rookie,st:1,desc:`${cnt('rookie')}명 보유`,price:qFree('hire')?0:1000,give:()=>newUnit('rookie')},
+  const goods=mode==='hire'?[{name:'신입',img:URL_.rookie,st:1,desc:`${cnt('rookie')}명 보유`,price:qFree('hire')?0:tune.hire1_price,give:()=>newUnit('rookie')},
       ...NEXT(BYID.rookie).map(c=>({name:c.name,img:URL_[c.id],st:2,desc:`${CLS[c.cls].n} · ${cnt(c.id)}명 보유`,price:tune.hire2_price,lock:!hire2Conds().every(x=>x[0]),conds:hire2Conds,give:()=>newUnit(c.id)})),
       ...CHARS.filter(c=>c.star===3&&!c.base).map(c=>({name:c.name,img:URL_[c.id],st:3,desc:`${CLS[c.cls].n} · ${cnt(c.id)}명 보유`,price:tune.hire3_price,lock:!hire3Ok(),conds:hire3Conds,give:()=>newUnit(c.id)}))] // ★3 고용: 용병단장 Lv.hire3_alv부터, 마스터 보너스 없음
     :Object.entries(EQUIP).filter(([k,e])=>e.price).map(([k,e])=>({name:e.name,img:EQURL[k],st:1,desc:eqDesc(e)+` · ${S.items['e:'+k]||0}개 보유`,price:e.price,give:()=>addItem('e:'+k)}));
@@ -1813,9 +1813,10 @@ function finish(win,reason){
   if(win){const k=b.enemies.filter(u=>u.hp<=0).length;S.kills=(S.kills||0)+k;qTick('kill',k)} // 진 전투는 고기를 쓰지 않으므로 처치 수도 이긴 전투만 센다
   if(b.dg&&b.dgk==='aw'){const n=b.dg,A=S.dg.aw;
     if(win){const first=n>A.best,got=first||Math.random()<awDrop(n);if(!awFree())useTix('aw');A.best=Math.max(A.best,n);if(got)addItem('awf');
-      const st=awStage(n),gold=Math.round(goldOf(st)*tune.aw_trial_gold_mult*(1+b.gold/100)),ex=Math.round(expOf(st)*tune.aw_trial_exp_mult),uex=Math.round(uExpOf(st)*tune.aw_trial_exp_mult*(1+(b.uexp||0)/100)); // 골드·단장 EXP·용병 EXP = 그 단계에 맞는 스테이지 보상 × 배율
+      const allLive=b.allies.every(u=>u.owner||u.hp>0),surv=allLive?1+tune.survive_exp_bonus:1; // 전원 생존: 스테이지와 같은 단장·용병 EXP 추가
+      const st=awStage(n),gold=Math.round(goldOf(st)*tune.aw_trial_gold_mult*(1+b.gold/100)),ex=Math.round(expOf(st)*tune.aw_trial_exp_mult*surv),uex=Math.round(uExpOf(st)*tune.aw_trial_exp_mult*surv*(1+(b.uexp||0)/100)); // 골드·단장 EXP·용병 EXP = 그 단계에 맞는 스테이지 보상 × 배율
       S.gold+=gold;const up=gainExp(ex);b.uids.forEach(k=>S.units[k]&&gainUnitExp(S.units[k],uex));
-      b.end={win,txt:`각성의 시련 ${n}단계 클리어!\n${got?'각성석의 조각 +1'+(first?' (첫 클리어)':''):'조각은 나오지 않았습니다'} · ●${gold.toLocaleString()} · EXP+${ex} · 용병 EXP+${uex.toLocaleString()}${up?' · 단장 레벨 업!':''}\n입장권 ${tixTxt('aw')}`}}
+      b.end={win,txt:`각성의 시련 ${n}단계 클리어!\n${got?'각성석의 조각 +1'+(first?' (첫 클리어)':''):'조각은 나오지 않았습니다'} · ●${gold.toLocaleString()} · EXP+${ex} · 용병 EXP+${uex.toLocaleString()}${allLive?` (전원 생존 +${Math.round(tune.survive_exp_bonus*100)}%)`:''}${up?' · 단장 레벨 업!':''}\n입장권 ${tixTxt('aw')}`}}
     else b.end={win,txt:(reason||'패배...')+' · 입장권은 쓰지 않았습니다'};
     save();$('btMsg').textContent='';refresh();$('resBtns').classList.remove('hidden');$('nextBtn').classList.add('hidden');$('retryBtn').disabled=tixLeft('aw')<=0;return}
   if(b.dg){const n=b.dg;
@@ -2084,6 +2085,6 @@ fitScreen();addEventListener('resize',fitScreen);addEventListener('orientationch
 </script>
 <script>/* 공통 토스트: toast(글, bad) — 1.8초 뒤 사라짐, 최대 3개 */
 function toast(msg,bad){let w=document.getElementById('toast');if(!w){w=document.createElement('div');w.id='toast';document.body.appendChild(w)}const d=document.createElement('div');if(bad)d.className='bad';d.innerHTML=msg;w.appendChild(d);while(w.children.length>3)w.firstChild.remove();setTimeout(()=>d.remove(),1800)}</script>
-<script src="ui/quest.js?v=1225x"></script><script src="ui/smith.js?v=1225x"></script><script src="ui/sum.js?v=1225x"></script><script src="ui/col.js?v=1225x"></script><script src="ui/temple.js?v=1225x"></script><script src="ui/guild.js?v=1225x"></script><script src="ui/dex.js?v=1225x"></script>
+<script src="ui/quest.js?v=1225x"></script><script src="ui/smith.js?v=1225x"></script><script src="ui/sum.js?v=1225x"></script><script src="ui/col.js?v=1225x"></script><script src="ui/temple.js?v=1225x"></script><script src="ui/guild.js?v=1225y"></script><script src="ui/dex.js?v=1225x"></script>
 </body>
 </html>

@@ -9,8 +9,6 @@ const OK_URL=CK(['........','.......#','......##','#....##.','##..##..','.####..
   NO_URL=CK(['##....##','###..###','.######.','..####..','..####..','.######.','###..###','##....##'],'#b03030');
 const ck=y=>`<img class="ic" src="${y?OK_URL:NO_URL}" alt="${y?'충족':'미충족'}">`;
 const CURN={gold:'골드',gems:'블루 잼',rgems:'레드 잼',paper:'찢어진 종이'};
-// 확인 규칙 (스펙 §4a): 블루 잼 100 미만만 바로 산다. 레드 잼·골드·종이·₩는 항상 확인
-const needAsk=(cur,price)=>!(cur==='gems'&&price<100);
 // 가격 버튼 하나와 그 동작. 부족하면 빨간 숫자 + '부족', 누르면 토스트 (확인창 아님)
 function buyBtn(box,{name,price,cur,verb='구매'},give,big){const C=CUR[cur],ico=C.ico(),have=C.have(),short=have<price;
   const b=document.createElement('button');
@@ -18,7 +16,7 @@ function buyBtn(box,{name,price,cur,verb='구매'},give,big){const C=CUR[cur],ic
   if(short)b.className='short';else if(!price||big)b.className='primary';
   const done=()=>{give();refresh();toast(`${name} ${verb}`)};
   b.act=()=>short?toast(`${CURN[cur]} ${(price-have).toLocaleString()} 부족`,true)
-    :needAsk(cur,price)?ask(`<b>${eul(name)}</b> ${verb}할까요?<br>${price?`${ico} ${price.toLocaleString()} 사용 (보유 ${have.toLocaleString()})`:'퀘스트 진행 중이라 무료입니다'}`,done,verb):done();
+    :ask(`<b>${eul(name)}</b> ${verb}할까요?<br>${price?`${ico} ${price.toLocaleString()} 사용 (보유 ${have.toLocaleString()})`:'퀘스트 진행 중이라 무료입니다'}`,done,verb); // 값을 내는 구매는 가격과 관계없이 항상 확인 (2026-12-25). 무료 받기 카드는 buyBtn을 쓰지 않아 바로 받는다
   box.appendChild(b);return b}
 const head=(html,cls='')=>`<div class="gSec ${cls}">${html}</div>`;
 
@@ -61,7 +59,7 @@ window.renderGuild=function(){const on=(sel,v)=>document.querySelectorAll(`[data
   const conds={2:[[a2,`단장 Lv.${tune.hire2_alv}`,`용병단장 Lv.${tune.hire2_alv} 이상 (지금 Lv.${S.alv})`,`Lv.${tune.hire2_alv}`]],
     3:[[c3ok,`${c3+1}챕터 입장`,`${c3+1}챕터 · ${CHAPTERS[c3].name} 입장 (${c3}챕터 보스 클리어)`,`${c3+1}챕터`],[a3,`단장 Lv.${tune.hire3_alv}`,`용병단장 Lv.${tune.hire3_alv} 이상 (지금 Lv.${S.alv})`,`Lv.${tune.hire3_alv}`]]};
   const cnt=id=>Object.values(S.units).filter(u=>u.id===id).length;
-  const goods=[{key:'rookie',name:'신입',img:URL_.rookie,st:1,desc:`${cnt('rookie')}명 보유`,price:qFree('hire')?0:1000,give:()=>newUnit('rookie')},
+  const goods=[{key:'rookie',name:'신입',img:URL_.rookie,st:1,desc:`${cnt('rookie')}명 보유`,price:qFree('hire')?0:tune.hire1_price,give:()=>newUnit('rookie')},
     ...NEXT(BYID.rookie).map(c=>({key:c.id,name:c.name,img:URL_[c.id],st:2,desc:`${CLS[c.cls].n} · ${cnt(c.id)}명 보유`,price:tune.hire2_price,lock:!a2,give:()=>newUnit(c.id)})),
     ...CHARS.filter(c=>c.star===3&&!c.base).map(c=>({key:c.id,name:c.name,img:URL_[c.id],st:3,desc:`${CLS[c.cls].n} · ${cnt(c.id)}명 보유`,price:tune.hire3_price,lock:!(c3ok&&a3),give:()=>newUnit(c.id)}))];
   if(!goods.some(o=>o.key===gsel))gsel='rookie';
