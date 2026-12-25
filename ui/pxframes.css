@@ -1,0 +1,34 @@
+/* 메뉴 픽셀 틀 (2026-12-25): 사용자 컨셉 그림(용병단·길드)에서 잘라 붙여 pixelbanana(64칸, ON GRID)로 그린 부품 8종을 9-slice로.
+   부품 assets/ui/parch/*.png, 1칸 = 2px. 판·빈 칸·채운 칸·카드·탭·버튼만 그림으로 바꾸고 배치와 색은 col/sum/parch.css 그대로 */
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex){--pxPanel:url(../assets/ui/parch/panel.png);--pxSlot:url(../assets/ui/parch/slot.png);--pxSlotF:url(../assets/ui/parch/slotf.png);--pxCard:url(../assets/ui/parch/card.png);--pxTab:url(../assets/ui/parch/tab.png);--pxTabOn:url(../assets/ui/parch/tabon.png);--pxBtn:url(../assets/ui/parch/btn.png);--pxBtnG:url(../assets/ui/parch/btngold.png)}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) *{image-rendering:pixelated}
+/* 판 */
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) :is(.colSide,#formArea,#gSide,.sumInfo,.sumBox,.colBox,#tmSel,.dexdet,.mbox,.mpopIn,#detail,.detail),
+#app#app#app>section#temple .colwrap>div:last-child{border-style:solid!important;border-color:transparent!important;border-width:12px!important;border-image:var(--pxPanel) 6 fill stretch!important;background:none!important;box-shadow:none!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) :is(#detail,.detail){filter:drop-shadow(0 6px 10px #0005)}
+#askDlg>div{border:12px solid transparent!important;border-image:url(../assets/ui/parch/panel.png) 6 fill stretch!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 6px 10px #0006);image-rendering:pixelated}
+/* 빈 칸 / 채운 칸 */
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) :is(.form .fc,.ms,.mres){border-style:solid!important;border-color:transparent!important;border-width:4px!important;border-image:var(--pxSlot) 2 fill round!important;background:none!important;box-shadow:none!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) :is(.form .fc,.ms,.mres):has(img){border-image:var(--pxSlotF) 2 fill stretch!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .form .fc:is(.over,.pick){outline:2px solid #e0a030!important}
+/* 카드 */
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card{border-style:solid!important;border-color:transparent!important;border-width:10px!important;border-image:var(--pxCard) 5 fill stretch!important;background:none!important;box-shadow:none!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card.sel{outline:3px solid #f2b84b!important;outline-offset:-1px}
+/* 탭 (아래가 열린 그림) */
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .tabs button{border-style:solid!important;border-color:transparent!important;border-width:8px 8px 2px!important;border-image:var(--pxTab) 4 4 1 fill stretch!important;background:none!important;box-shadow:none!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .tabs button.on{border-image:var(--pxTabOn) 4 4 1 fill stretch!important}
+/* 버튼: 크림 / 금 */
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) button:not(.ibtn):not(.chip):not(.chcard):not(.tabs button),#askNo,#askOk{border-style:solid!important;border-color:transparent!important;border-width:6px 8px 8px!important;border-image:var(--pxBtn,url(../assets/ui/parch/btn.png)) 3 4 4 fill stretch!important;background:none!important;box-shadow:none!important;padding-top:0!important;padding-bottom:0!important;min-height:28px}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) :is(button.primary,#tmGo,.gGo,#p10),#askOk{border-image:var(--pxBtnG,url(../assets/ui/parch/btngold.png)) 3 4 4 fill stretch!important}
+#askNo{border-image:url(../assets/ui/parch/btn.png) 3 4 4 fill stretch!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) button:not(.ibtn):not(:disabled):active,#askNo:active,#askOk:active{transform:translateY(2px);box-shadow:none!important}
+/* 별 등급 카드 배경 (2026-12-25): 1성 동, 2성 파랑, 3성 보라, 4성 빨강, 5성 노랑. 코드로 그린 216x272(카드 화면 크기 2배) 부드러운 그림, 테두리 10px(화면 5px)만 9-slice */
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card:is(.s1,.s2,.s3,.s4,.s5){border-width:5px!important;border-image-slice:10 fill!important;border-image-repeat:stretch!important;image-rendering:auto!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card.s1{border-image-source:url(../assets/ui/parch/cardbg_s1.png)!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card.s2{border-image-source:url(../assets/ui/parch/cardbg_s2.png)!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card.s3{border-image-source:url(../assets/ui/parch/cardbg_s3.png)!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card.s4{border-image-source:url(../assets/ui/parch/cardbg_s4.png)!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card.s5{border-image-source:url(../assets/ui/parch/cardbg_s5.png)!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card:is(.s1,.s2,.s3,.s4,.s5) :is(div,span,.small,.long,.nm,b):not(.inpTag):not(.promoTag):not(.tag):not(.stars){color:#fff!important;text-shadow:1px 0 0 #2a1a14,-1px 0 0 #2a1a14,0 1px 0 #2a1a14,0 -1px 0 #2a1a14!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card:is(.s1,.s2,.s3,.s4,.s5) img{background:none!important}
+#app#app#app>section:is(#quest,#smith,#sum,#col,#temple,#guild,#dex) .card:is(.s1,.s2,.s3,.s4,.s5) .stars{text-shadow:0 1px 0 #2a1a14!important}

@@ -462,3 +462,197 @@
   sha256: 88d4e5231602731c55f43f7e7dbe6af3574f6a4557d45bf1776ffdfaec20acdb   # of evidence/sprite-gen/goldgiant/goldgiant_px.png
   origin: ai
   tool: Gemini image (pixelbanana skill, 60-cell canvas, style sample on the left of the canvas); prompt in evidence/sprite-gen/goldgiant/prompt.txt; green #00FF00 result background keyed out over the whole canvas (the drawing went past the right frame), median-read per cell and reduced to 12 colours
+- path: assets/ui/back.png
+  sha256: 91d31358d2e6eb8eb586f8d8d157e845d8f525bfbce62f4d089fab9fc2456981
+  origin: you   # 사용자 UI (pixel_hero/Assets/Asprite/UI), 투명 여백만 잘라냄
+- path: assets/ui/blue_gem.png
+  sha256: dacede69923a85ad4366ba1c77c0acf689076ed7440d8e65b9f0573a1a1fa249
+  origin: you   # 사용자 UI (pixel_hero/Assets/Asprite/UI), 투명 여백만 잘라냄
+- path: assets/ui/gold.png
+  sha256: c0cd615502aeb4cb43309b60cb15e901b764cce45a65d5be26d909bef32d454b
+  origin: you   # 사용자 UI (pixel_hero/Assets/Asprite/UI), 투명 여백만 잘라냄
+- path: assets/ui/topbar_bg.png
+  sha256: bbb7fcdaefad7b55f31ebe25e7e73c132c3689948fa0b0401f641ee21e38670b
+  origin: you   # 사용자 UI (pixel_hero/Assets/Asprite/UI), 투명 여백만 잘라냄
+- path: assets/ui/topbar_good_bg.png
+  sha256: 1d16110c30d9a3ded253c2cf3f74500c0c4facd785b770d45ff3a86fced1852d
+  origin: you   # 사용자 UI (pixel_hero/Assets/Asprite/UI), 투명 여백만 잘라냄
+- path: assets/ui/lobby_anvil.png
+  sha256: 87b0b7a2833085aa6c3948654d44f4c641a2f3c9cbcb0b49d5bc1c247c2c0bc6
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_book.png
+  sha256: 9d6810e40890867ae820918c64a96318f9921a61316aecfcce9bc8dbe6c068bb
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_gate.png
+  sha256: 0658a47fedcec7c0262d015cccab7649ebeb34d9de68f5d542e4841c53ba14a3
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_guild.png
+  sha256: cefde670ad270e59d7ca7950b5045d947dee1a2824fd271839cc4bbfd2b1b2a7
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_map.png
+  sha256: e94d0ee97088b4e6e64aae3909d7f7f97bf8483668b43dcadb96736278abf31a
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_quest.png
+  sha256: 83d57c7d4689338c2a47d532c74fa953de7265883f5a457c967053b64025a1d2
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_roster.png
+  sha256: d13082da1d04bb7267e2af2a82e30c15d36b9d093f48a7da77390d0d9d372001
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_summon.png
+  sha256: d9dcac5f20e782a83cf83225cc217bfe92280d63b5eae954bdc945166c46bbde
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/lobby_temple.png
+  sha256: a6d23e4556738786397654ded99914cefe9927bbc5790e7d97cd1aa374353309
+  origin: ai   # v2 (2026-12-25): sprite-gen(codex) text-only prompt (no reference image attached), shrunk to 48x48, 40 colors, hard alpha
+  tool: ChatGPT (sprite-gen gen --provider codex --transparent); prompts tmp/icons2/style.txt + list.txt
+- path: assets/ui/mail.png
+  sha256: 3aa499038440e56148d61637b34f8501b028e1f974a0e5b40e3edb8e360eddfd
+  origin: ai   # pixelbanana (Gemini 이미지 생성), 32칸 캔버스 격자 그대로 읽음
+- path: assets/ui/gear.png
+  sha256: ce7065bf32ce0d8e4e088de85f500f5fbfeac5dffa878ae38e23d348d59c4624
+  origin: ai   # pixelbanana (Gemini 이미지 생성), 32칸 캔버스 격자 그대로 읽음
+- path: assets/ui/frame/inset.png
+  sha256: d1548da31b09cbc9b7a7be2584f9838257281d4ae947e084c6c9487afb055930
+  origin: code   # 9-slice 틀 v2, 코드로 그림 (jobs tmp/uif2/draw.py)
+- path: assets/ui/frame/dark.png
+  sha256: 9bb32ec79a752fb652b016ca6f9aac13b64bf734ae26fffd475938a2a0239bce
+  origin: code   # 9-slice 틀 v2, 코드로 그림 (jobs tmp/uif2/draw.py)
+- path: assets/ui/frame/gold.png
+  sha256: a987285e63f6e6863f50c8eab6d92bc90f2262623a7bab660a5438f58569f189
+  origin: code   # 9-slice 틀 v2, 코드로 그림 (jobs tmp/uif2/draw.py)
+- path: assets/ui/frame/cream.png
+  sha256: 8ada525fad059f9273905050837a76da1a161bbea82c4954856a8e02b3ebbf99
+  origin: code   # 9-slice 틀 v2, 코드로 그림 (jobs tmp/uif2/draw.py)
+- path: assets/ui/frame/card.png
+  sha256: a8b0cab35069ed9c548687129a2b729a4daf0178ea92ec6dfa0ad46b0b4bb4e0
+  origin: code   # 9-slice 틀 v2, 코드로 그림 (jobs tmp/uif2/draw.py)
+- path: assets/ui/frame/slot.png
+  sha256: 4bca5d28543293ac4d424d59f3a49d012b838c179fe0de68cc1e4abcde878193
+  origin: ai   # pixelbanana (Gemini 이미지 생성), 24칸 캔버스 격자 그대로 읽음, 9-slice 틀
+- path: assets/ui/frame/parch.png
+  sha256: 37dfe5c3c728d54340b77d092f148bf6ed29c4249b06dc8781e6a24ce0b2ba12
+  origin: code   # v3, 참고 그림(formation_concept.png) 느낌으로 코드로 그림 (jobs tmp/uif2/draw3.py)
+- path: assets/ui/frame/gray.png
+  sha256: c53197dc2802b1ee2f149a442c499e08f1bd6520c787d314ef780e8d2caeb717
+  origin: code   # v3, 참고 그림(formation_concept.png) 느낌으로 코드로 그림 (jobs tmp/uif2/draw3.py)
+- path: assets/ui/frame/paper.png
+  sha256: 2d66bca25f446edb4e9b312281103b70ec020b778911ca745cae9d5dbb0dbd4f
+  origin: code   # v3, 참고 그림(formation_concept.png) 느낌으로 코드로 그림 (jobs tmp/uif2/draw3.py)
+- path: assets/ui/frame/k_panel.png
+  sha256: b7c0a14ab26b5c4d07d995218b2bd6f50f69a6ec7d7dd8c42fcfaf561427fe09
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_inset.png
+  sha256: 5cd2e420fd29dafdd1558183c5dac9adab27a3918cf1df1dad34a4c19c49e69f
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_gold.png
+  sha256: 19c310d30bfad40e962d75b41df1b32371e4145e102df761b1ec540cdcf2fc60
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_goldp.png
+  sha256: c6d72f56d33aff15d661f3a6e83846f2141d5de93e7ab66825d43c1a79684ccc
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_cream.png
+  sha256: 7ca525f0ef6dc97e6640f77efff1d7197020c323eff4e79c3625cd1078cae46e
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_creamp.png
+  sha256: cc15ca19e1e3632de3456165858a9ad0993bf68d93852b47cbfa1136efa78773
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_slot.png
+  sha256: 56f732c694e5847e268440f7269ffb342145ff4123fc877f98da06b2a1028c50
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_card.png
+  sha256: 5860b5c14f0eacd48a089b4dc1b319fcc24816866c1405ffea06028715be4817
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/frame/k_pill.png
+  sha256: fd6155f32da3ff29fc74cad74f483b38c1dc958afabb07400af74f83597592c3
+  origin: ai   # Gemini UI 키트 v2(적용된 화면 스크린샷을 붙여 더 고급스럽게 다시 요청)에서 원본 해상도로 잘라 마젠타 배경·자주색 가장자리 제거
+- path: assets/ui/parch/panel.png
+  sha256: 80047c36f17dcaeba155fc9e98f02366b8359fb8855ba528e8dd532414e6fea2
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/slot.png
+  sha256: 3d6af4ad1a9ae7dbec6f645b1b9087faf167d5d5be0aeb6c1b1b01fc748d3342
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/slotf.png
+  sha256: 769fa479e3cbc7a581f98d76fd12b58dc6d52e35fa819d3f1784ec53cdf70a46
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/card.png
+  sha256: bf23b16413fbfd3f03135c73d5044bf5ece97606b38bd5110befc70854b04890
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/tabon.png
+  sha256: 187e45917b55f604e305a352978fd53fe82ae74484c70ec43e9d4aeee95ec026
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/tab.png
+  sha256: 24c4cccd5086883d394f95e02a647d51b3a096cd819025cf2c0db613b12feda9
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/btngold.png
+  sha256: f12f5bbfe2504046daa77f0d1ad80f967061652519115b091bcbca628c445ce0
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/btn.png
+  sha256: 9091003650975526224df8d6a075335fdc253dcdf37e64958ef2b6657e05f26c
+  origin: ai   # pixelbanana 64칸 UI 키트 1장(사용자 컨셉 그림 용병단·길드에서 자른 부품을 참고로 첨부, 2번째 시도 ON GRID 1.00)을 16px 칸 그대로 1x로 읽어 잘라냄
+- path: assets/ui/parch/cardbg_s1.png
+  sha256: b94e46c73045fda36767b4f62d0b755e690005217c0e8525e06051129cd9b426
+  origin: code   # 별 등급 카드 배경 v2(1동 2파랑 3보라 4빨강 5노랑), 코드로 그린 216x272 부드러운 빛+흐린 빛망울
+- path: assets/ui/parch/cardbg_s2.png
+  sha256: 7c75e54883054626df872ed0de5e64bf819c6954d49d76324b79c37bda341cbc
+  origin: code   # 별 등급 카드 배경 v2(1동 2파랑 3보라 4빨강 5노랑), 코드로 그린 216x272 부드러운 빛+흐린 빛망울
+- path: assets/ui/parch/cardbg_s3.png
+  sha256: 40ac7d614e63d3dc71169ef386ac197331db373d31ef183dc7efebbea9ce5066
+  origin: code   # 별 등급 카드 배경 v2(1동 2파랑 3보라 4빨강 5노랑), 코드로 그린 216x272 부드러운 빛+흐린 빛망울
+- path: assets/ui/parch/cardbg_s4.png
+  sha256: f9a1d020ad3dc065990229ba307d5369102c30345e4bb041782cdd1fc8d93fc6
+  origin: code   # 별 등급 카드 배경 v2(1동 2파랑 3보라 4빨강 5노랑), 코드로 그린 216x272 부드러운 빛+흐린 빛망울
+- path: assets/ui/parch/cardbg_s5.png
+  sha256: e553f2e942edecfb9a27e880c2be7a6f39cfab073bd17ea608d39f02186fa5de
+  origin: code   # 별 등급 카드 배경 v2(1동 2파랑 3보라 4빨강 5노랑), 코드로 그린 216x272 부드러운 빛+흐린 빛망울
+- path: index.html#BGIMG[awtrial]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 4fb3043d04a0aebe15f0bc732282e7082b9706518629b4bd133068406c7a907d   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[forest]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 38569622c08c9111a8a9cb844c99bc8e01d58851f449fb64b8729e9d8589c4e8   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[beach]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 8d86ffaa9df768bf541fcb492f6074b294ac4f375e061f0a347c41b99680a6f8   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[desert]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 3bb3feac386ce7b08407a7acb8b903042a4b6c428a2f7f9b9a7e1e636c2d4525   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[volcano]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 816cd8f158fc6351945e73134779c390bee95238345e440b06deabcef74d0de4   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[dark]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 5c61ac4e1260d1a01fec5dc91b6679bab7b01ce08a0d6ac0078b6598b4c348f3   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[atlantis]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 52f0531912374004091beda1dec482dddf4635b907dc77c2e218256411aa26b7   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[fairy]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 3ca0b0e7fd0e881142c5d86f29d4f19f27d372c7b277b40239bd17708386d1a4   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[jungle]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 9d7d8f6b063be514a2db095fddd79ed332757a0561cf58b17f6f0434ad15ecc1   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[temple]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 56da3e054b8a078163297809bf7c66605e44079679ba4d20cfa9e16aac471019   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json
+- path: index.html#BGIMG[goldcave]   # chapter background v2 (2026-12-25), 1440x600 WebP q85 cropped 2.4:1 from the generated image
+  sha256: 52ae0ccc4e82a2df309cb0c44a5da6d27b6408248d62bf4fcfc5f8efea7acd4b   # of the generated PNG
+  origin: ai
+  tool: ChatGPT (sprite-gen gen --provider codex), text-only prompt (no reference image attached); prompt in tmp/bgs2/style.txt + themes.json

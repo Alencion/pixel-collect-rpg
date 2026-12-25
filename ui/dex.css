@@ -1,0 +1,59 @@
+/* PROTOTYPE - NOT FOR PRODUCTION */
+/* #dex 화면 UI (team-ui). 모든 규칙은 #dex 아래로 한정. 스펙: design/ux/dex.md */
+#app>section#dex:not(.hidden){display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:12px;border:3px solid #000;
+  clip-path:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px))}
+#app>section#dex>.row{display:none}
+#app>section#dex .small{color:#6a5034;font-size:13px}
+#app>section#dex img.dxi{width:12px;height:12px;image-rendering:pixelated;vertical-align:-1px;background:none;border:0}
+
+/* 탭 (P§2 L1) */
+#app>section#dex .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin:0;padding:0;flex:none}
+#app>section#dex .tabs button{min-height:48px;margin:0;font-size:15px;font-weight:400;border:2px solid #000;display:flex;align-items:center;justify-content:center;gap:6px}
+#app>section#dex .tabs button.on{background:#f0b93a;border-bottom:0;font-weight:700}
+#app>section#dex .tabs button:active{transform:translateY(2px)}
+
+/* 본문: 그리드 열 + 옆 패널 */
+#app>section#dex .dexwrap{flex:1;min-height:0;display:grid;grid-template-columns:1fr 370px;gap:12px;align-items:stretch}
+#app>section#dex #dexGrid{overflow-y:auto;min-height:0;height:100%;padding-right:4px}
+#app>section#dex .dexrow{margin:0 0 8px}
+#app>section#dex .dexTier{position:sticky;top:0;z-index:2;background:var(--pa);height:32px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--pi);border-bottom:2px solid var(--pb);margin-bottom:8px}
+#app>section#dex .dexTier img.dxi{width:16px;height:16px}
+#app>section#dex .grid{grid-template-columns:repeat(auto-fill,104px);gap:8px;max-height:none;padding:2px 5px 6px}
+
+/* 카드 (P§3) */
+#app>section#dex .card{width:104px;height:128px;box-sizing:border-box;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;transform:none}
+#app>section#dex .card.s1{border:3px solid var(--s1)}#app>section#dex .card.s2{border:3px solid var(--s2)}#app>section#dex .card.s3{border:3px solid var(--s3)}#app>section#dex .card.s4{border:3px solid var(--s4)}#app>section#dex .card.s5{border:3px solid var(--s5)}
+#app>section#dex .card.sel{box-shadow:none;outline:3px solid #f0b93a;outline-offset:2px}
+#app>section#dex .card:active{transform:translateY(2px)}
+@media (hover:hover){#app>section#dex .card:hover{transform:translateY(-2px)}}
+#app>section#dex .card>img.sp{width:96px;height:76px;object-fit:contain;margin:0;flex:none}
+#app>section#dex .card.off{opacity:1}
+#app>section#dex .card.off>img.sp{filter:grayscale(1);opacity:.45}
+#app>section#dex .card .dn{font-size:13px;line-height:16px;white-space:nowrap;color:var(--pi);font-weight:700}
+#app>section#dex .card .dn.long{font-size:12px;letter-spacing:-.5px}
+#app>section#dex .card .cst{position:absolute;top:3px;left:3px;display:flex;line-height:0}
+#app>section#dex .card .cst img.dxi{width:12px;height:12px}
+#app>section#dex .card .cok{position:absolute;top:3px;right:3px;width:16px;height:16px}
+#app>section#dex .card .crec{position:absolute;bottom:22px;right:3px;width:16px;height:16px}
+#app>section#dex .card .crec img.dxi{position:absolute;right:-3px;bottom:-3px;width:10px;height:10px}
+
+/* 옆 패널 (P§5) */
+#app>section#dex .dexdet{position:static!important;transform:none!important;display:block;overflow-y:auto;min-height:0;max-height:100%;margin:0;padding:12px;background:#e4d3ad;border:2px solid #000;box-shadow:none;text-align:left;
+  clip-path:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px))}
+#app>section#dex .dxId{display:flex;gap:10px;align-items:center}
+#app>section#dex .dxId>img.sp{width:96px;height:96px;object-fit:contain;margin:0;flex:none;background:#d9c49a;border:2px solid var(--pd)}
+#app>section#dex .dxId>img.sp.off{filter:grayscale(1);opacity:.45}
+#app>section#dex .dxId b.nm{font-size:17px;display:block}
+#app>section#dex .dxId .cl{display:flex;align-items:center;gap:1px;font-size:13px;margin:2px 0 4px}
+#app>section#dex .dxId .cl span{margin-left:6px}
+#app>section#dex .band{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;background:#f0b93a;color:#3b2a18;border:2px solid #000}
+#app>section#dex .band.no{background:#5a3e22;color:#f4ead2}
+#app>section#dex .dxH{font-size:13px;font-weight:700;color:var(--pi);margin:8px 0 3px;display:flex;align-items:center;gap:6px}
+#app>section#dex .dxH::after{content:'';flex:1;border-top:2px solid var(--pb)}
+#app>section#dex .chk{display:flex;align-items:center;gap:6px;font-size:13px;line-height:20px}
+#app>section#dex .chk.to{font-weight:700}
+#app>section#dex .dxGo{min-height:48px;min-width:160px;margin:8px 0 0;font-size:15px;font-weight:700;border:2px solid #000;background:#f4ead2}
+#app>section#dex .dxGo:active{transform:translateY(2px)}
+#app>section#dex .dxSt{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:13px}
+#app>section#dex .dxSt>.w{grid-column:1/-1}
+#app>section#dex .chk>span{flex:1;text-align:left}

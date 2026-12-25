@@ -1,0 +1,86 @@
+/* PROTOTYPE - NOT FOR PRODUCTION */
+/* #quest 화면 UI (team-ui). 모든 규칙은 #quest 아래로 한정. 사양: design/ux/quest.md */
+/* 계단 모서리: #app.lob #logo 와 같은 6px/2px 계단. 테두리는 ::before 를 2px 안쪽에 같은 계단으로 깔아 그린다(겉 = 틀 색, 안 = 채움) */
+#app>section#quest{--qstep:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px));
+  --qink:#2a1d10;--qfill:#f4ead2;--qdim:#6a5034;padding:10px 16px 16px;overflow-y:auto}
+#app>section#quest :is(.qrow,.qhero,.qtile,.qstrip,.qb,#qAll,.qtog,.tabs button){position:relative;isolation:isolate;clip-path:var(--qstep);background:var(--qf,var(--qink))!important;border:0!important;box-shadow:none!important;border-radius:0}
+#app>section#quest :is(.qrow,.qhero,.qtile,.qstrip,.qb,#qAll,.qtog,.tabs button)::before{content:'';position:absolute;inset:2px;z-index:-1;clip-path:var(--qstep);background:var(--qb,var(--qfill));box-shadow:var(--qbev,none);pointer-events:none}
+
+/* 머리줄: 탭(48×160) + 오른쪽 안내 + 모두 받기 */
+#app>section#quest .qtop{display:flex;align-items:flex-end;gap:12px;height:56px;margin-bottom:12px;border-bottom:2px solid var(--qink)}
+#app>section#quest .tabs{display:flex;gap:6px;margin:0;padding:0;flex:none}
+#app>section#quest .tabs button{width:160px;height:48px;flex:none;margin:0 0 -2px;padding:0;font-size:17px;font-weight:600;color:var(--qdim);--qb:#e4d3ad;--qbev:inset 0 -3px 0 #c9b384}
+#app>section#quest .tabs button.on{height:52px;font-weight:800;color:#3b2a18;--qb:#f0b93a;--qbev:inset 0 2px 0 #ffe08a;clip-path:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% 100%,0 100%)}
+#app>section#quest .tabs button.on::before{bottom:0;clip-path:none}
+#app>section#quest .tabs .badge{top:4px;right:6px}
+#app>section#quest #qHead{flex:1;margin:0 0 12px;text-align:right;font-size:15px;font-weight:700;color:var(--qdim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app>section#quest #qHead img.ic{width:20px;height:20px;vertical-align:-4px}
+#app>section#quest #qAll{flex:none;height:48px;min-width:160px;margin:0 0 4px;padding:0 16px;font-size:17px;font-weight:800;color:#3b2a18;--qb:#f0b93a;--qbev:inset 0 -3px 0 #c8901c,inset 0 2px 0 #ffe08a}
+#app>section#quest #qAll.hidden{display:none}
+
+/* 버튼 상태: 받기(금) / 이동(양피지+입체) / 진행 중·완료(입체 없음, 흐림 없음) / 잠김(어두운 틀) */
+#app>section#quest .qb{width:120px;height:56px;margin:0;padding:0 6px;flex:none;font-size:16px;font-weight:800;color:#3b2a18;opacity:1;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;--qbev:inset 0 -3px 0 #c9b384,inset 0 2px 0 #fff8e6}
+#app>section#quest .qb.ok{--qb:#f0b93a;--qbev:inset 0 -3px 0 #c8901c,inset 0 2px 0 #ffe08a}
+#app>section#quest .qb:is(.done,.lock,.nogo){--qf:#7a5f3e;--qb:#e4d3ad;--qbev:none;color:var(--qdim);font-size:14px}
+#app>section#quest .qb img.ic{width:20px;height:20px;margin:0}
+#app>section#quest .qck{width:16px;height:16px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px}
+#app>section#quest :is(.qb,#qAll,.qtog,.tabs button,.qtile):active{transform:translateY(2px);--qbev:inset 0 3px 0 #0003}
+@media (hover:hover){#app>section#quest :is(.qb,#qAll,.qtog,.qtile):hover{filter:brightness(1.06)}}
+
+/* 진행 막대: 10px, 검은 2px 틀, 바탕 #d9c49a, 금색 채움, 다 차면 밝은 금 */
+#app>section#quest .qbr{display:flex;align-items:center;gap:8px;margin-top:4px}
+#app>section#quest .qbar{flex:1;height:10px;margin:0;background:#d9c49a;border:2px solid #000;box-sizing:content-box}
+#app>section#quest .qbar>div{height:100%;background:#c8901c}
+#app>section#quest .qbar.full>div{background:#ffc93a}
+#app>section#quest .qn{font-size:13px;font-weight:700;color:var(--qdim);white-space:nowrap}
+#app>section#quest .qrw{display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:800;color:#3b2a18;white-space:nowrap}
+#app>section#quest .qrw img.ic{width:20px;height:20px;margin:0}
+#app>section#quest .qrw+.qrw{margin-left:6px}
+
+/* 줄(616×80): 아이콘 40 · 글(제목+보상 / 설명 14px / 막대) · 버튼 120×56 */
+#app>section#quest .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+#app>section#quest .qrow{opacity:1;display:flex;align-items:center;gap:12px;height:80px;box-sizing:border-box;padding:6px 12px;margin:0;color:#3b2a18}
+#app>section#quest .qic{width:40px;height:40px;flex:none;image-rendering:pixelated}
+#app>section#quest .qi{flex:1;min-width:0}
+#app>section#quest .qt{display:flex;align-items:center;gap:8px;min-width:0}
+#app>section#quest .qt b{flex:1;min-width:0;font-size:16px;font-weight:800;color:#3b2a18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app>section#quest .qd{font-size:14px;color:#5a4128;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app>section#quest .qrow.ok{--qf:#8a5a12;--qb:#fff3cf}
+#app>section#quest .qrow.done{--qf:#7a5f3e;--qb:#ece0c2}
+#app>section#quest .qrow.done :is(.qt b,.qd,.qrw,.qn){color:var(--qdim)}
+#app>section#quest .qrow.done .qic{filter:grayscale(1) sepia(.4)}
+#app>section#quest .qrow.lock{--qf:#000;--qb:#ddcba3}
+#app>section#quest .qrow.lock .qic{filter:grayscale(1) brightness(.7)}
+
+/* 메인: 현재 퀘스트 카드 128 + 다음 3칸 + 이후 N개 + 완료 접기 */
+#app>section#quest .qhero{display:flex;align-items:center;gap:16px;height:128px;box-sizing:border-box;padding:12px 20px;--qf:#000;--qb:#fff3cf;color:#3b2a18}
+#app>section#quest .qhero .qic{width:48px;height:48px}
+#app>section#quest .qhero .qcap{font-size:13px;font-weight:800;color:#8a5a12;letter-spacing:1px}
+#app>section#quest .qhero .qt b{font-size:20px}
+#app>section#quest .qhero .qd{font-size:15px}
+#app>section#quest .qhero .qbar{height:12px}
+#app>section#quest .qrl{font-size:14px;font-weight:700;color:var(--qdim);display:inline-flex;align-items:center;gap:6px}
+#app>section#quest .qhero .qb{width:160px;height:56px;font-size:18px;align-self:flex-end}
+#app>section#quest .qhero.alldone{height:96px;padding-left:28px}
+#app>section#quest .qlbl{margin:12px 2px 6px;font-size:14px;font-weight:800;color:var(--qdim)}
+#app>section#quest .qtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#app>section#quest .qtile{display:flex;align-items:center;gap:8px;height:72px;margin:0;padding:0 16px;text-align:left;--qf:#000;--qb:#ddcba3;color:#3b2a18}
+#app>section#quest .qtile b{flex:1;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3b2a18}
+#app>section#quest .qtile .qlk img.ic{width:24px;height:24px}
+#app>section#quest .qtog{display:block;height:48px;min-width:240px;margin:12px 0 8px;padding:0 20px;font-size:15px;font-weight:800;color:var(--qdim);--qb:#e4d3ad;--qbev:inset 0 -3px 0 #c9b384}
+
+/* 일일 보너스 띠 72: 칸 막대(받은 수) · 보상 · 버튼 */
+#app>section#quest .qstrip{display:flex;align-items:center;gap:14px;height:72px;box-sizing:border-box;padding:0 8px 0 20px;margin-bottom:8px;--qf:#000;--qb:#fff3cf;color:#3b2a18}
+#app>section#quest .qstrip>b{font-size:17px;white-space:nowrap}
+#app>section#quest .qstrip .qd{flex:1;min-width:0;margin:0}
+#app>section#quest .qseg{display:flex;gap:3px}
+#app>section#quest .qseg i{width:16px;height:14px;background:#d9c49a;border:2px solid #000}
+#app>section#quest .qseg i.on{background:#ffc93a}
+#app>section#quest .qstrip.done{--qb:#ece0c2;gap:8px;color:var(--qdim)}
+#app>section#quest .qstrip.done b{color:var(--qdim)}
+
+/* 가이드: 계단 모서리가 바깥 빛을 잘라내므로 빛은 안쪽(::before)에, 손가락은 픽셀 손 */
+#app>section#quest .guide{animation:none}
+#app>section#quest .guide::before{animation:qGlow 1s infinite}
+@keyframes qGlow{0%,100%{box-shadow:inset 0 0 0 3px #fff6c0,inset 0 0 10px 4px #ffd84a}50%{box-shadow:inset 0 0 0 3px #ffd84a,inset 0 0 16px 8px #fff6c0}}
+#app>section#quest .guide::after{content:'';width:20px;height:22px;right:6px;bottom:2px;image-rendering:pixelated;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M3 0h2v4h4v1h1v4H9v2H3V9H2V8H1V7H0V5h2v1h1z'/%3E%3Cpath fill='%23fff' d='M4 1v4h1v1h1V5h3v4H8v1H4V9H3V8H2V7H1V6h2v1h1V1z'/%3E%3C/svg%3E") center/contain no-repeat}

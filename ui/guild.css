@@ -1,0 +1,67 @@
+/* PROTOTYPE - NOT FOR PRODUCTION */
+/* #guild 화면 UI (team-ui). 모든 규칙은 #guild 아래로 한정. 스펙: design/ux/guild.md */
+/* 검은 바깥 틀 + 양피지 판, 안쪽 8px. 탭·옆 패널은 고정, 카드 목록만 스크롤 */
+#app>section#guild:not(.hidden){display:flex;flex-direction:column;overflow:hidden;border:3px solid #0b0d16;box-shadow:inset 0 0 0 3px var(--pa2);padding:8px}
+/* 계단 모서리: #app.lob #logo와 같은 다각형 */
+#app>section#guild :is(.card,button,#gSide,.gSec,.chip){clip-path:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px))}
+/* 빨간 점: 모서리 자르기에 잘리지 않게 안쪽으로 */
+#app>section#guild .badge.dot{top:4px;right:6px}
+/* L1 탭 h48 */
+#app>section#guild>.tabs:first-child{margin:0 0 8px;padding:0;flex:none}
+#app>section#guild>.tabs:first-child button{min-height:48px;font-size:16px;border:2px solid #6e5234}
+#app>section#guild>.tabs:first-child button.on{background:#f0b93a;border-color:#3b2a18;font-weight:800}
+/* L2 글자 탭: 밑줄 4px, L1보다 가볍게 */
+#app>section#guild #gSub{flex:none;gap:4px;padding:0;margin:0 0 8px;border-bottom:2px solid #a3804f}
+#app>section#guild #gSub.hidden{display:none}
+#app>section#guild #gSub button{flex:0 0 auto;min-width:96px;min-height:44px;padding:0 16px;margin:0;background:none;border:0;clip-path:none;color:#6a5034;font-weight:700;font-size:15px}
+#app>section#guild #gSub button.on{color:#3b2a18;box-shadow:inset 0 -4px 0 #c8901c}
+/* 본문: 고용은 왼쪽 패널 304 + 목록, 기간은 L3 120 + 목록 */
+#app>section#guild #gWrap{flex:1;min-height:0;display:flex;flex-direction:column}
+#app>section#guild #gWrap.gHire{display:grid;grid-template-columns:304px 1fr;gap:12px}
+#app>section#guild #gWrap.sumwrap{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:stretch}
+#app>section#guild #gPer{display:flex;flex-direction:column;gap:6px;max-height:none;overflow:visible}
+#app>section#guild #gPer.hidden,#app>section#guild #gSide.hidden{display:none}
+#app>section#guild #gPer button{min-height:56px;margin:0;font-size:15px;font-weight:700;text-align:center;position:relative}
+#app>section#guild #gPer button.on{background:#f0b93a;border-color:#8a5a12;box-shadow:inset 4px 0 0 #6e5234}
+/* 카드 목록 104폭, 목록 안에서만 스크롤 */
+#app>section#guild #guildGrid{flex:1;min-height:0;overflow-y:auto;grid-template-columns:repeat(auto-fill,104px);grid-auto-rows:min-content;align-content:start;gap:8px;padding:0 4px 8px 0}
+#app>section#guild .gSec{grid-column:1/-1;min-height:28px;display:flex;align-items:center;gap:6px;padding:2px 10px;background:#e4d3ad;color:#3b2a18;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}
+#app>section#guild .gSec.gHint{font-weight:400;color:#6a5034;background:none;padding:0 0 0 2px}
+#app>section#guild #guildGrid .card{width:104px;min-height:128px;box-sizing:border-box;padding:4px;gap:2px;border:3px solid #6e5234;font-size:13px;line-height:16px}
+#app>section#guild #guildGrid .card>img{height:44px;width:auto;margin:2px auto 0}
+#app>section#guild .gNm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+#app>section#guild #guildGrid .card .small{font-size:12px;line-height:14px;color:#6a5034;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app>section#guild #guildGrid .card>button,#app>section#guild #guildGrid .card>.gLim{height:48px;margin:auto 0 0;width:100%;font-size:14px}
+#app>section#guild #guildGrid .card>.gLim{display:flex;align-items:center;justify-content:center;color:#3b2a18;font-weight:700}
+/* 등급 테두리 (★3 보라 유지), 충전 꾸러미는 중립 갈색 */
+#app>section#guild #guildGrid .card.s1{border-color:var(--s1)}#app>section#guild #guildGrid .card.s2{border-color:var(--s2)}#app>section#guild #guildGrid .card.s3{border-color:var(--s3)}
+#app>section#guild #guildGrid .card.s4{border-color:var(--s4)}#app>section#guild #guildGrid .card.s5{border-color:var(--s5)}#app>section#guild #guildGrid .card.gPack{border-color:#6e5234}
+/* 선택: 등급 테두리 안쪽에 금색 3px (2px 띄움) */
+#app>section#guild #guildGrid .card.sel{outline:3px solid #f0b93a;outline-offset:-8px;box-shadow:none}
+/* 잠김·구매 완료: 그림·이름만 45%, 띠·횟수는 그대로 */
+#app>section#guild #guildGrid .card.gLock>:not(button){opacity:.45}
+#app>section#guild #guildGrid .card.owned>:not(.ownTag):not(.gLim){opacity:.45}
+#app>section#guild #guildGrid .card.owned{cursor:pointer}
+#app>section#guild .ownTag{top:16px;background:#6e5234;color:#f4ead2;border:0}
+#app>section#guild button.gLockBtn{background:#e4d3ad;color:#3b2a18}
+/* 버튼: 주 버튼 금색, 부족은 빨간 숫자 + '부족' */
+#app>section#guild button.primary{background:#f0b93a;border-color:#8a5a12;font-weight:700}
+#app>section#guild button.short b{color:#b03030}#app>section#guild button.short span{color:#b03030;font-size:12px}
+@media (hover:hover){#app>section#guild #guildGrid .card:hover{transform:translateY(-2px)}}
+#app>section#guild #guildGrid .card.owned:hover{transform:none}
+/* 옆 패널 */
+#app>section#guild #gSide{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;background:#e4d3ad;border:3px solid #0b0d16;overflow:hidden;text-align:center}
+#app>section#guild #gSide img.big{width:auto;height:96px;image-rendering:pixelated}
+#app>section#guild #gSide>b{font-size:18px}
+#app>section#guild #gSide .small{color:#6a5034}
+#app>section#guild .gDiv{align-self:stretch;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#6a5034;margin-top:4px}
+#app>section#guild .gDiv:before,#app>section#guild .gDiv:after{content:'';flex:1;height:2px;background:#a3804f}
+#app>section#guild .gCmp{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+#app>section#guild .chip{background:#f4ead2;box-shadow:none;border:1px solid #a3804f;padding:3px 8px;font-size:14px}
+#app>section#guild .chip.good{color:#276b31}#app>section#guild .chip.bad{color:#b03030}
+#app>section#guild .gConds{align-self:stretch;text-align:left;font-size:13px;display:flex;flex-direction:column;gap:4px}
+#app>section#guild .gAct{align-self:stretch;margin-top:auto}
+#app>section#guild .gAct button{width:100%;min-height:56px;margin:0;font-size:17px}
+#app>section#guild button.gGo{min-height:48px;margin:0;padding:0 16px;font-weight:700}
+#app>section#guild .gSec button.gGo{min-height:44px;margin-left:8px}
+#app>section#guild .gSec.gHint{min-height:48px}

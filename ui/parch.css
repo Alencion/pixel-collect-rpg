@@ -1,0 +1,24 @@
+/* 메뉴 공통 양피지 이중선 스타일 (2026-12-24). 용병단 컨셉(evidence/concept-col-target.png)·길드 컨셉(evidence/concept-guild-target.png) 기준.
+   대장간·길드·신전·도감·퀘스트와 확인창에 씀. 용병단(col.css)·소환(sum.css)은 같은 값을 자기 파일에 가짐. Gemini 키트 틀(frames.css)은 더 안 씀 */
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex){--c-ink:#4a3420;--c-dim:#644a2c;--c-line:#c4a273;--c-line2:#e2cda6;--c-pan:#f4e4c4;
+  background:#f7ead0!important;border:3px solid #6b4a2b!important;box-shadow:inset 0 0 0 3px #f7ead0,inset 0 0 0 5px #c9a87c!important;clip-path:none!important;color:var(--c-ink);border-image:none!important;outline:0!important}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) *{text-shadow:none}
+/* 판: 가는 이중선 */
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) :is(.colSide,#formArea,#gSide,.sumBox,#tmSel,.dexdet,.mbox,.mpopIn),
+#app#app>section#temple .colwrap>div:last-child{background:var(--c-pan)!important;border:2px solid var(--c-line)!important;border-radius:0!important;clip-path:none!important;box-shadow:inset 0 0 0 4px var(--c-pan),inset 0 0 0 5px var(--c-line2)!important;border-image:none!important;outline:0!important;color:var(--c-ink)}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) :is(#detail,.detail),#askDlg>div{background:var(--c-pan,#f4e4c4)!important;border:2px solid #a9824f!important;border-radius:0!important;clip-path:none!important;box-shadow:inset 0 0 0 4px #f4e4c4,inset 0 0 0 5px #e2cda6,0 8px 18px #0005!important;border-image:none!important;color:#4a3420;filter:none}
+/* 묶음 머리줄 (★1 신입 …) */
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) :is(.gSec,.tmSec,.dxH,.mh){background:#ecd8b2;border:0;border-radius:0;color:var(--c-ink);padding:4px 10px;box-shadow:none}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) :is(.small,.fl){color:var(--c-dim)}
+/* 카드 */
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) .card{background:#fbf1de!important;border:2px solid #d2b386!important;border-radius:0!important;clip-path:none!important;box-shadow:inset 0 0 0 2px #fbf1de,inset 0 0 0 3px #e6d2ad,0 2px 0 #c9a87c!important;color:var(--c-ink);border-image:none!important;outline:0!important}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) .card.sel{border-color:#e0a030!important;box-shadow:inset 0 0 0 2px #fbf1de,inset 0 0 0 3px #f2c768,0 0 0 2px #f2b84b!important}
+/* 빈 칸 */
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) :is(.form .fc,.ms,.mres){background:#fbf1dc!important;border:2px dashed #d6ba90!important;border-radius:0!important;box-shadow:none!important;border-image:none!important}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) :is(.form .fc,.ms,.mres):has(img){background:#ecd8b2!important;border:2px solid #d2b386!important;box-shadow:inset 0 0 0 2px #f6e7cb!important}
+/* 버튼: 크림 / 금 (주 동작·선택 탭) */
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) button:not(.ibtn),#askNo,#askOk{background:#f6e6c4!important;color:#4a3420!important;border:2px solid #c4a273!important;border-radius:0!important;clip-path:none!important;box-shadow:inset 0 -3px 0 #e2c99c,0 2px 0 #b08a5a!important;border-image:none!important;text-shadow:none}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) :is(button.primary,.tabs button.on,#tmGo,.gGo),#askOk{background:#f2b84b!important;border-color:#b9771f!important;box-shadow:inset 0 -3px 0 #d9952c,0 2px 0 #8a5a12!important;color:#4a2c08!important}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) button:not(.ibtn):not(:disabled):active,#askNo:active,#askOk:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #d9b98a!important}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) button:disabled{filter:grayscale(.6);opacity:.65}
+#app#app>section:is(#quest,#smith,#temple,#guild,#dex) .chip{background:#fbf1de!important;border:1px solid var(--c-line)!important;border-radius:0!important;box-shadow:0 1px 0 #d9bf96!important;color:var(--c-ink)}

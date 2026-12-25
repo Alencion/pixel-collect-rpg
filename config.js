@@ -17,7 +17,7 @@ window.CONFIG = {
   lv_cost_end: { value: 1000000, min: 10000, max: 10000000, step: 10000 },  // gold for ★1 Lv.199→200 (geometric curve end)
   lv_cost_star_mul: { value: 1.25, min: 1, max: 3, step: 0.05 },           // cost multiplier ★1→★2 and ★2→★3
   lv_cost_mul_4: { value: 1, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★3→★4
-  lv_cost_mul_5: { value: 5, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★4→★5
+  lv_cost_mul_5: { value: 1.25, min: 1, max: 5, step: 0.25 },                  // cost multiplier ★4→★5
   star1_atk: { value: 3, min: 0, max: 20, step: 0.5 },        // attack gained per level at ★1 (warrior; other classes by base-stat ratio)
   star1_def: { value: 1, min: 0, max: 10, step: 0.5 },        // defense gained per level at ★1
   star2_atk: { value: 4, min: 0, max: 20, step: 0.5 },        // ... at ★2
@@ -67,13 +67,14 @@ window.CONFIG = {
   enemy_w_archer: { value: 1, min: 0.5, max: 1.5, step: 0.01 },
   enemy_count_str: { value: 1.05, min: 1, max: 1.5, step: 0.01 }, // normal stage strength x this^(enemies - 5): fewer enemies = a bit weaker, so the stage after an enemy-count step is not easier than the one before
   hire3_price: { value: 100000, min: 10000, max: 1000000, step: 10000 }, // guild gold price of a ★3 mercenary (no promotion/master bonus)
+  hire2_alv: { value: 30, min: 1, max: 200, step: 1 }, // leader (용병단장) level that unlocks ★2 hiring in the guild
   hire3_alv: { value: 80, min: 1, max: 200, step: 1 }, // leader (용병단장) level that unlocks ★3 hiring (with hire3_ch)
   hire3_ch: { value: 3, min: 1, max: 9, step: 1 },    // chapter the player must reach (previous chapter's boss cleared) to unlock ★3 hiring (with hire3_alv)
-  skill_cd_warrior: { value: 6, min: 1, max: 30, step: 0.5 },  // skill cooldown (s): warrior 강타
-  skill_cd_healer: { value: 6, min: 1, max: 30, step: 0.5 },   // healer 치유의 빛
-  skill_cd_rogue: { value: 7, min: 1, max: 30, step: 0.5 },    // rogue 연속 베기
-  skill_cd_archer: { value: 7, min: 1, max: 30, step: 0.5 },   // archer 화살비
-  skill_cd_mage: { value: 8, min: 1, max: 30, step: 0.5 },     // mage 화염 폭발
+  skill_cd_warrior: { value: 6, min: 1, max: 30, step: 0.5 },  // skill cooldown (s), warrior class: 강타 (★2), 방패 돌진·회전 도끼, 기사의 서약·파멸의 내려찍기·일섬·휠윈드
+  skill_cd_healer: { value: 6, min: 1, max: 30, step: 0.5 },   // healer class: 치유의 빛 (★2), 치유의 기도·기공 치유, 성역·천수장 (신념의 맹세·수호의 방패·부활은 자기 쿨타임)
+  skill_cd_rogue: { value: 7, min: 1, max: 30, step: 0.5 },    // rogue class: 기습 (★2), 급소 찌르기·표창 난무, 암살·수리검 폭풍·환영 베기·영혼 수확
+  skill_cd_archer: { value: 7, min: 1, max: 30, step: 0.5 },   // archer class: 이중 사격 (★2), 저격·연사, 야수 소환·그림자 화살비·정령의 화살비
+  skill_cd_mage: { value: 8, min: 1, max: 30, step: 0.5 },     // mage class: 화염구 (★2), 마력 폭풍·저주 토템, 메테오·마력 강타·원소 폭풍 (스켈레톤 소환은 자기 쿨타임)
   skill_stun_sec: { value: 1, min: 0, max: 5, step: 0.25 }, // squire 방패 돌진: stun on the target (no action, no movement)
   skill_awaken_mul: { value: 1.25, min: 1, max: 3, step: 0.05 }, // ★5 awakened units use their ★4 skill at this power
   survive_exp_bonus: { value: 0.1, min: 0, max: 1, step: 0.05 }, // extra EXP (leader and units) when every ally survives a win
@@ -98,8 +99,6 @@ window.CONFIG = {
   gemx_meat: { value: 30, min: 5, max: 500, step: 5 },            // gem exchange tab: meat for one purchase
   gemx_meat_price: { value: 100, min: 5, max: 5000, step: 5 },    // ... gems for it. KEEP ABOVE gemx_meat x 3: a win costs 1 meat and pays 3 gems
   gemx_meat_max: { value: 2, min: 1, max: 20, step: 1 },          // ... purchases per day
-  gemx_job_price: { value: 300, min: 10, max: 5000, step: 10 },   // gem exchange tab: gems for 1 promotion scroll
-  gemx_job_max: { value: 1, min: 1, max: 20, step: 1 },           // ... purchases per day
   gemx_paper: { value: 10, min: 1, max: 200, step: 1 },           // gem exchange tab: torn papers for one purchase
   gemx_paper_price: { value: 100, min: 5, max: 5000, step: 5 },   // ... gems for it
   gemx_paper_max: { value: 3, min: 1, max: 20, step: 1 },         // ... purchases per day
@@ -117,7 +116,10 @@ window.CONFIG = {
   rb_stat_div: { value: 2, min: 1, max: 10, step: 1 },            // rebirth: rebirth stat gained = level / this (Lv.200 -> 100)
   rb_stat_max: { value: 200, min: 10, max: 1000, step: 10 },      // rebirth: most rebirth stat a unit can hold (added to attack)
   gem_shop_test: { value: 0, min: 0, max: 1, step: 1 },           // gem shop: 1 = packs are granted without payment (testing), 0 = "coming soon". SET TO 0 BEFORE SHARING
-  meat_regen_sec: { value: 60, min: 10, max: 600, step: 10 },    // seconds to regain 1 meat
+  meat_regen_sec: { value: 300, min: 10, max: 600, step: 10 },    // seconds to regain 1 meat (300 = 5분)
+  meat_base: { value: 20, min: 1, max: 200, step: 1 },           // meat cap = this + floor(leader level / 2)
+  stage_meat_cost: { value: 1, min: 0, max: 10, step: 1 },       // meat a normal stage win costs; win EXP (leader and units) is multiplied by it
+  boss_meat_cost: { value: 2, min: 0, max: 10, step: 1 },        // meat a boss stage win costs; win EXP (leader and units) is multiplied by it
   melee_range: { value: 45, min: 20, max: 80, step: 1 },      // px between centers where melee units start hitting
   unit_exp_per_gold: { value: 2, min: 0.1, max: 5, step: 0.05 }, // unit EXP = gold × this (level need and win reward)
   stage_gold_start: { value: 300, min: 1, max: 5000, step: 10 },                   // win gold at the first stage
@@ -170,9 +172,24 @@ window.CONFIG = {
   mat_drop_chance: { value: 0.25, min: 0, max: 1, step: 0.05 },   // crafting materials: chance each defeated chapter-1 monster drops its material on a win
   ent_essence_chance: { value: 0.05, min: 0, max: 1, step: 0.05 },  // crafting materials: chance of the corrupted ent essence on a repeat 1-18 win (first clear always gives 1)
   aw_trial_tickets: { value: 3, min: 1, max: 10, step: 1 },        // awakening trial: entry tickets per day (UTC); used only on a win
-  aw_trial_levels: { value: 100, min: 10, max: 200, step: 1 },     // awakening trial: number of levels, spread evenly from stage 1-1 to the last stage
-  aw_trial_repeat_chance: { value: 0.35, min: 0, max: 1, step: 0.05 }, // awakening trial: shard chance on a repeat clear (first clear always gives 1)
+  aw_trial_levels: { value: 6, min: 1, max: 20, step: 1 },        // awakening trial: number of levels, spread evenly from stage 1-1 to the last stage
+  aw_trial_drop_start: { value: 0.01, min: 0, max: 1, step: 0.005 }, // awakening trial: shard chance on a repeat clear of level 1 (first clear of a level always gives 1)
+  aw_trial_drop_step: { value: 0.005, min: 0, max: 0.2, step: 0.005 }, // ... plus this per level above 1 (L6 = 0.01 + 5 × 0.005 = 3.5%)
   aw_trial_gold_mult: { value: 1, min: 0, max: 20, step: 0.5 },   // awakening trial: win gold = gold of the level's matching stage × this
   aw_trial_exp_mult: { value: 1, min: 0, max: 20, step: 0.5 },    // awakening trial: leader and mercenary EXP = the matching stage's EXP × this
   auto_wait: { value: 5, min: 1, max: 15, step: 1 },       // seconds before auto battle starts the next fight
+  mat_lv: { value: 100, min: 1, max: 200, step: 1 },        // ★4 craft: lowest level a material mercenary may have
+  sum_rate_5: { value: 0.02, min: 0, max: 1, step: 0.005 },  // summon (일반 조합서): chance of a ★5 각성서
+  sum_rate_4: { value: 0.08, min: 0, max: 1, step: 0.005 },  // ... chance of a ★4 조합서 (the rest is 찢어진 종이)
+  sum_cost_1: { value: 100, min: 1, max: 5000, step: 10 },   // summon: blue gems for 1 pull
+  sum_cost_10: { value: 900, min: 1, max: 50000, step: 10 }, // summon: blue gems for 10 pulls
+  sum_cost_10_first: { value: 300, min: 1, max: 50000, step: 10 }, // summon: blue gems for the first 10 pulls (once)
+  dup_paper_4: { value: 50, min: 1, max: 1000, step: 5 },    // a duplicate ★4 조합서 becomes this many 찢어진 종이 (also its weekly guild price)
+  dup_paper_5: { value: 200, min: 1, max: 5000, step: 10 },  // a duplicate ★5 각성서 becomes this many 찢어진 종이
+  tix_gold_price: { value: 2000, min: 0, max: 100000, step: 100 }, // guild 일간 shop: gold for 1 extra gold-dungeon ticket
+  tix_aw_price: { value: 5000, min: 0, max: 100000, step: 100 },   // guild 일간 shop: gold for 1 extra awakening-trial ticket
+  tix_day_max: { value: 1, min: 1, max: 10, step: 1 },        // ... purchases of each per day
+  tix_week: { value: 3, min: 0, max: 20, step: 1 },           // guild 주간 shop: free extra tickets of each dungeon, once a week
+  tix_month: { value: 5, min: 0, max: 50, step: 1 },          // guild 월간 shop: free extra tickets of each dungeon, once a month
+  tix_daily_all: { value: 1, min: 0, max: 10, step: 1 },      // daily quest all-clear reward: extra tickets of each dungeon (extra tickets are spent after the day's free ones)
 };

@@ -1,0 +1,89 @@
+/* PROTOTYPE - NOT FOR PRODUCTION */
+/* #sum 화면 UI (team-ui). 모든 규칙은 #sum 아래로 한정 */
+#app>section#sum{--step:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px));padding:12px 16px}
+#app>section#sum:not(.hidden){display:flex;flex-direction:column}
+#app>section#sum .sumwrap{flex:1;min-height:0;grid-template-columns:512px 1fr;grid-template-rows:auto 1fr;gap:0 16px;align-items:stretch}
+#app>section#sum .sumMenu{grid-column:1/-1;flex-direction:row;max-height:none;margin-bottom:8px}
+#app>section#sum .sumMenu.one{display:none}
+/* 왼쪽: 무엇이 나오고 어디에 쓰나 */
+#app>section#sum .sumInfo{display:flex;flex-direction:column;min-height:0}
+#app>section#sum .sumHead{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--pb);padding-bottom:6px}
+#app>section#sum .sumHead b{font-size:22px}
+#app>section#sum #sumI{width:48px;height:48px;margin:0;padding:0;font-size:22px;font-weight:700;clip-path:var(--step)}
+#app>section#sum .sumTbl{width:100%;border-collapse:collapse;margin-top:6px;font-size:16px;color:var(--pi)}
+#app>section#sum .sumTbl th{text-align:left;font-size:13px;color:#6a5034;font-weight:700;padding:4px 4px 6px}
+#app>section#sum .sumTbl td{padding:5px 4px;vertical-align:middle}
+#app>section#sum .sumTbl td:first-child{width:44px}
+#app>section#sum .sumTbl img{width:40px;height:40px;image-rendering:pixelated;object-fit:contain;display:block;background:#d9c49a}
+#app>section#sum .sumTbl .pc{font-weight:700;width:52px}
+#app>section#sum .sumTbl tr.sub td{padding-top:0;font-size:14px;color:#6a5034}
+#app>section#sum .sumTbl tr.sub .chip{margin-left:4px}
+#app>section#sum .chip{box-shadow:none;border:1px solid var(--pb);background:#f4ead2;padding:3px 8px;font-size:14px;cursor:default}
+#app>section#sum .sw{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px;background:var(--s1)}
+#app>section#sum .sw.t2{background:var(--s2)}#app>section#sum .sw.t4{background:var(--s4)}#app>section#sum .sw.t5{background:#e0a020}
+#app>section#sum .sumNote{margin-top:auto;border-top:2px solid var(--pb);padding-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#6a5034;font-size:15px}
+#app>section#sum .sumNote span::before{content:"i";display:inline-block;width:18px;height:18px;margin-right:6px;line-height:18px;text-align:center;background:#6a5034;color:#f4ead2;font-weight:700;font-size:13px}
+#app>section#sum #sumGuild{height:48px;margin:0;padding:0 18px;font-weight:700;clip-path:var(--step)}
+/* 오른쪽: 결과 무대 + 천장 + 소환 버튼 */
+#app>section#sum .sumStage{display:flex;flex-direction:column;gap:10px;min-height:0}
+#app>section#sum .sumBox{position:relative;flex:1;min-height:360px;background:#f4ead2;border:3px solid #000;box-shadow:inset 0 0 0 2px var(--pa2);clip-path:var(--step);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box}
+#app>section#sum #pull{display:grid;grid-template-columns:repeat(5,104px);gap:8px;margin:0;min-height:0;justify-content:center}
+#app>section#sum #pull:empty{display:none}
+#app>section#sum #pull .card{width:104px;height:128px;box-sizing:border-box;padding:6px 4px;border:3px solid var(--s1);background:#f4ead2;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;clip-path:var(--step)}
+#app>section#sum #pull .card.s2{border-color:var(--s2)}#app>section#sum #pull .card.s3{border-color:var(--s3)}
+#app>section#sum #pull .card.s4{border-color:var(--s4)}#app>section#sum #pull .card.s5{border-color:var(--s5);background:#f7e3d6}
+#app>section#sum #pull .card img{width:64px;height:56px;flex-shrink:0;object-fit:contain}
+#app>section#sum #pull .card .nm{font-size:12px;line-height:1.25;color:var(--pi);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+#app>section#sum #pull .card:hover{transform:none}
+@media (hover:hover){#app>section#sum #pull .card:hover{transform:translateY(-2px)}}
+#app>section#sum #pull .band{margin-top:auto;width:calc(100% + 8px);font-size:12px;font-weight:700;line-height:18px;white-space:nowrap}
+#app>section#sum #pull .band.pity{background:#f0b93a;color:var(--pi)}
+#app>section#sum #pull .band.dup{background:#6e5234;color:#f4ead2;letter-spacing:-.5px}
+#app>section#sum #pull .new{position:absolute;top:5px;right:5px;width:10px;height:10px;background:#d03030;box-shadow:0 0 0 2px #f4ead2}
+#app>section#sum .sumBox.skip #pull .card{animation:none}
+#app>section#sum .sumEmpty{display:flex;flex-direction:column;align-items:center;gap:10px;color:#6a5034;font-size:16px}
+#app>section#sum .sumEmpty img{width:96px;height:96px;image-rendering:pixelated}
+#app>section#sum .sumEmpty.hidden{display:none}
+#app>section#sum .sumSummary{font-size:15px;font-weight:700;color:var(--pi);min-height:20px}
+#app>section#sum .sumSummary:empty{display:none}
+#app>section#sum .pstar{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px;background:currentColor;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
+#app>section#sum .sumPity{cursor:pointer;background:#f4ead2;border:2px solid var(--pb);padding:6px 10px 8px;clip-path:var(--step)}
+#app>section#sum .sumPity .pl{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--pi);margin-bottom:4px}
+#app>section#sum .sumPity .pbar{height:10px;background:#d9c49a;border:2px solid #6e5234}
+#app>section#sum #pityBar{height:100%;background:repeating-linear-gradient(90deg,#d49a2c 0 6px,#b07a18 6px 8px);transition:width .4s steps(8)}
+#app>section#sum .sumPity.near{background:#fbe7a6;border-color:#8a5a12}
+#app>section#sum .sumPity.near #pityBar{background:#f0b93a}
+#app>section#sum .sumPity.pulse{animation:sumPulse .4s steps(2) 1}
+@keyframes sumPulse{50%{background:#f0b93a}}
+#app>section#sum .sumAct{display:flex;justify-content:flex-end;align-items:flex-end;gap:16px;margin-top:auto}
+#app>section#sum .sumAct button{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font-weight:700;clip-path:var(--step);border-width:3px}
+#app>section#sum #p1{width:240px;height:56px;font-size:16px}
+#app>section#sum #p10{width:320px;height:64px;font-size:18px}
+#app>section#sum .sumAct button.primary{background:#f0b93a;border-color:#8a5a12;box-shadow:inset -3px -3px 0 #c8901c,inset 3px 3px 0 #ffe08a}
+#app>section#sum .sumAct .cost{font-size:14px;font-weight:700}
+#app>section#sum .sumAct .cost s{color:#6a5034;font-weight:400}
+#app>section#sum .sumAct .gm{color:#1f5f99}
+#app>section#sum .sumAct .short .cost,#app>section#sum .sumAct .cost em{color:#b03030;font-style:normal}
+#app>section#sum .sumAct .rib{position:absolute;right:10px;top:6px;background:#b03030;color:#fff;font-size:12px;padding:1px 6px;clip-path:var(--step)}
+#app>section#sum #p10{position:relative}
+#app>section#sum .sumAct button:disabled{opacity:.7}
+#app>section#sum .sumInfo,#app>section#sum .sumStage{grid-row:2}
+#app>section#sum .sumPity{margin-top:auto}#app>section#sum .sumAct{margin-top:0}
+/* 정리 (2026-12-24): 용병단 컨셉(evidence/concept-col-target.png)과 같은 양피지 이중선 스타일. 키트 틀(frames.css)은 이 화면에 안 씀 */
+#app>section#sum#sum{--c-ink:#4a3420;--c-dim:#644a2c;--c-line:#c4a273;--c-line2:#e2cda6;--c-pan:#f4e4c4;
+  background:#f7ead0!important;border:3px solid #6b4a2b!important;box-shadow:inset 0 0 0 3px #f7ead0,inset 0 0 0 5px #c9a87c!important;clip-path:none;color:var(--c-ink);padding:16px 18px!important}
+#app>section#sum#sum *{text-shadow:none}
+#app>section#sum#sum .sumwrap{gap:0 18px}
+#app>section#sum#sum :is(.sumInfo,.sumBox){background:var(--c-pan)!important;border:2px solid var(--c-line)!important;border-radius:0;clip-path:none!important;box-shadow:inset 0 0 0 4px var(--c-pan),inset 0 0 0 5px var(--c-line2)!important;border-image:none!important;outline:0}
+#app>section#sum#sum .sumInfo{padding:14px 16px}
+#app>section#sum#sum .sumHead{border-bottom:2px solid var(--c-line2)}
+#app>section#sum#sum .sumHead b{color:var(--c-ink)}
+#app>section#sum#sum .sumTbl :is(th,.small){color:var(--c-dim)}
+#app>section#sum#sum .chip{background:#fbf1de!important;color:var(--c-ink);border:1px solid var(--c-line)!important;border-radius:0;box-shadow:0 1px 0 #d9bf96!important;border-image:none!important}
+#app>section#sum#sum .sumNote{border-top:2px solid var(--c-line2);color:var(--c-dim)}
+#app>section#sum#sum .sumPity{background:var(--c-pan);border:2px solid var(--c-line);clip-path:none;box-shadow:inset 0 0 0 3px var(--c-pan),inset 0 0 0 4px var(--c-line2)}
+#app>section#sum#sum .sumPity .pbar{background:#ecd8b2;border:2px solid #a9824f}
+#app>section#sum#sum .sumPity.near{background:#fbe7a6;border-color:#b9771f}
+#app>section#sum#sum button:not(.ibtn):not(.chip){background:#f6e6c4!important;color:#4a3420;border:2px solid #c4a273!important;border-radius:0;clip-path:none;box-shadow:inset 0 -3px 0 #e2c99c,0 2px 0 #b08a5a!important;border-image:none!important}
+#app>section#sum#sum :is(button.primary,#p10){background:#f2b84b!important;border-color:#b9771f!important;box-shadow:inset 0 -3px 0 #d9952c,0 2px 0 #8a5a12!important}
+#app>section#sum#sum button:disabled{filter:grayscale(.6);opacity:.65}

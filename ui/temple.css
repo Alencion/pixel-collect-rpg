@@ -1,0 +1,94 @@
+/* PROTOTYPE - NOT FOR PRODUCTION */
+/* #temple 화면 UI (team-ui). 모든 규칙은 #temple 아래로 한정. 스펙: design/ux/temple.md */
+#app>section#temple{--tmStep:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px));padding:13px 13px;box-sizing:border-box}
+#app>section#temple:not(.hidden){display:flex;flex-direction:column;overflow:hidden}
+#app>section#temple .colwrap{flex:1;min-height:0;margin:0;display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:stretch}
+/* 두 패널: 검은 틀 + 양피지 + 계단 모서리 */
+#app>section#temple #tmSel,#app>section#temple .colwrap>div:last-child{min-height:0;background:#efe3c6;border:3px solid #0b0a14;box-shadow:inset 0 0 0 2px #a3804f;clip-path:var(--tmStep);box-sizing:border-box}
+#app>section#temple #tmSel{display:flex;flex-direction:column;gap:0;padding:14px 16px;font-size:14px;color:#3b2a18;overflow:hidden}
+#app>section#temple .colwrap>div:last-child{display:flex;flex-direction:column;padding:0 0 8px;overflow:hidden}
+/* 탭 48h, 고른 탭은 아래 테두리 없이 패널과 붙는다 */
+#app>section#temple .tabs{gap:0;margin:0;background:#0b0a14;padding:0 0 0;flex:0 0 auto}
+#app>section#temple .tabs button{position:relative;height:48px;font-size:16px;margin:0;border:0;border-right:2px solid #0b0a14;background:#d9c49a;color:#3b2a18;font-weight:700;clip-path:none}
+#app>section#temple .tabs button:last-child{border-right:0}
+#app>section#temple .tabs button.on{background:#efe3c6;font-weight:800;box-shadow:inset 0 4px 0 #f0b93a}
+#app>section#temple .tabs button:active{transform:translateY(2px)}
+#app>section#temple .tmBd{position:absolute;top:4px;right:6px;min-width:22px;height:22px;line-height:18px;padding:0 4px;box-sizing:border-box;background:#d13b3b;color:#fff;border:2px solid #0b0a14;font-size:13px;font-weight:800}
+#app>section#temple .tmBd[hidden]{display:none}
+#app>section#temple #tmHd{flex:0 0 auto;height:28px;line-height:28px;padding:4px 14px 0;font-size:14px;color:#6a5034}
+#app>section#temple #tmHd b{color:#3b2a18}
+/* 카드 목록: 104x128, 간격 8, 패널 안에서만 스크롤 */
+#app>section#temple .colwrap .grid{flex:1;min-height:0;max-height:none;align-content:start;grid-template-columns:repeat(auto-fill,104px);grid-auto-rows:128px;gap:8px;padding:6px 14px;overflow:auto}
+#app>section#temple .colwrap .card{height:128px;width:104px;box-sizing:border-box;padding:6px 4px;font-size:14px;line-height:1.3;clip-path:var(--tmStep);background:#f4ead2;border:2px solid #6e5234}
+#app>section#temple .colwrap .card img{width:66px;height:61px}
+#app>section#temple .colwrap .card .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+#app>section#temple .colwrap .card .stars{font-size:12px}
+#app>section#temple .colwrap .card .small{font-size:12px;color:#6a5034}
+#app>section#temple .colwrap .card:active{transform:translateY(2px)}
+@media (hover:hover){#app>section#temple .colwrap .card:hover{background:#fbf3dd}}
+#app>section#temple .colwrap .card.sel{border-color:#8a5a12;box-shadow:inset 0 0 0 3px #f0b93a,inset 0 0 0 5px #8a5a12;background:#fff4d2}
+#app>section#temple .colwrap .card.tmDim>*:not(.whyTag):not(.tmPBand):not(.promoTag){opacity:.45}
+#app>section#temple .whyTag{position:absolute;left:0;right:0;top:36px;height:26px;display:flex;align-items:center;justify-content:center;background:#4a3420;color:#f4ead2;font-size:14px;font-weight:800;border-top:2px solid #0b0a14;border-bottom:2px solid #0b0a14}
+#app>section#temple .tmPBand{position:absolute;left:0;right:0;top:0;height:20px;line-height:18px;background:#f0b93a;color:#3b2a18;font-size:12px;font-weight:800;border-bottom:2px solid #6e5234}
+#app>section#temple .colwrap .card .promoTag{top:3px;right:3px;z-index:3}
+#app>section#temple .tmEmpty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:16px;padding:120px 0;font-size:16px;color:#3b2a18}
+#app>section#temple .tmEmpty button,#app>section#temple #tmSel button{clip-path:var(--tmStep)}
+#app>section#temple .tmEmpty button{height:48px;min-width:160px;font-size:16px;font-weight:700;border:2px solid #6e5234}
+/* 왼쪽 안내: 위에서 아래까지 채운다 */
+#app>section#temple .tmGuide2{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center;gap:10px}
+#app>section#temple .tmTitle{font-size:24px;font-weight:800;color:#3b2a18}
+#app>section#temple .tmGuide2 .flow{justify-content:center}
+#app>section#temple .chip{height:28px;box-sizing:border-box;padding:0 8px;font-size:14px;background:#f4ead2;box-shadow:0 0 0 2px #6e5234}
+#app>section#temple .arr{color:#8a5a12}
+#app>section#temple .tmRules{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#3b2a18}
+#app>section#temple .tmRule{font-size:14px}
+#app>section#temple .tmNone{font-size:14px;color:#b03030;font-weight:700}
+#app>section#temple .tmPick{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#8a5a12}
+#app>section#temple .tmHand{width:42px;height:33px;image-rendering:pixelated;animation:nudge 1s steps(2) infinite}
+/* 범위 막대 */
+#app>section#temple .tmBar{width:100%;font-size:14px;color:#3b2a18;text-align:left}
+#app>section#temple .tmBarT{font-weight:700;margin-bottom:4px}
+#app>section#temple .tmTrack{position:relative;height:16px;margin-bottom:22px}
+#app>section#temple .tmTrack>i{position:absolute;inset:0;background:linear-gradient(90deg,#5c8f4a,#f0b93a);box-shadow:0 0 0 2px #3b2a18}
+#app>section#temple .tmTrack>em{position:absolute;top:-4px;width:4px;height:24px;margin-left:-2px;background:#0b0a14;box-shadow:0 0 0 2px #f4ead2}
+#app>section#temple .tmTrack>.now{position:absolute;top:20px;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:800;color:#3b2a18}
+#app>section#temple .tmBarL{display:flex;justify-content:space-between;color:#6a5034}
+#app>section#temple .tmGuide2 .tmTrack{margin-bottom:6px}
+/* 고른 뒤 */
+#app>section#temple .tmBody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+#app>section#temple .tmUnit{position:relative;display:flex;gap:12px;align-items:center;flex:0 0 auto}
+#app>section#temple .tmUnit img{width:72px;height:72px;object-fit:contain;image-rendering:pixelated;background:#d9c49a;border:2px solid #6e5234}
+#app>section#temple .tmNm{font-size:18px}
+#app>section#temple .tmParty{position:absolute;top:0;right:0;background:#f0b93a;color:#3b2a18;border:2px solid #6e5234;padding:2px 8px;font-size:12px;font-weight:800}
+#app>section#temple .tmSum{font-size:14px}#temple .tmSum b{font-size:16px;color:#2f7a3a}
+#app>section#temple .tmSec{font-size:14px;font-weight:800;color:#6a5034;border-bottom:2px solid #a3804f;padding-bottom:2px;margin-top:4px}
+#app>section#temple .tmCond{display:flex;align-items:center;gap:6px;font-size:14px}
+#app>section#temple .tmCond.no{color:#b03030}
+#app>section#temple .tmI{width:16px;height:16px;image-rendering:pixelated;flex:0 0 auto}
+#app>section#temple .tmToGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#app>section#temple .tmToGrid.one{grid-template-columns:1fr}
+#app>section#temple .toCard.tmTo{position:relative;height:64px;min-height:64px;padding:6px;font-size:14px;background:#f4ead2;border:2px solid #6e5234;color:#3b2a18}
+#app>section#temple .toCard.tmTo .small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app>section#temple .toCard.tmTo .face{background-color:#d9c49a}
+#app>section#temple .toCard.tmTo.on{background:#fff4d2;box-shadow:inset 0 0 0 3px #f0b93a,inset 0 0 0 5px #8a5a12}
+#app>section#temple .toCard.tmTo .tmI{position:absolute;top:6px;right:6px}
+#app>section#temple .toCard.tmTo:active,#app>section#temple #tmGo:active{transform:translateY(2px)}
+#app>section#temple #tmGo{flex:0 0 auto;height:56px;margin-top:10px;width:100%;font-size:20px;font-weight:800;background:#f0b93a;border:3px solid #0b0a14;color:#3b2a18;box-shadow:inset 0 -4px 0 #c8901c,inset 0 3px 0 #ffe08a}
+#app>section#temple .tmSlot{position:relative;display:flex;gap:10px;align-items:center;padding:6px;min-height:56px;background:#f4ead2;border:2px solid #6e5234;clip-path:var(--tmStep)}
+#app>section#temple .tmSlot.empty{border-style:dashed;background:#efe3c6}
+#app>section#temple .tmSlot img:not(.tmI){width:44px;height:44px;object-fit:contain;image-rendering:pixelated;background:#d9c49a}
+#app>section#temple .tmSlot .tmI{width:20px;height:20px;margin:0 12px}
+#app>section#temple .tmSlot .small{font-size:12px;color:#6a5034}
+#app>section#temple .tmNo{color:#b03030}
+#app>section#temple .tmSlot .tmParty{top:4px;right:4px}
+#app>section#temple .toCard.tmTo .toInfo{padding-right:18px}
+/* ★4 조합 재료 고르기: 칸 버튼, 후보 목록, 자동 채우기 */
+#app>section#temple button.tmSlot{width:100%;text-align:left;color:#3b2a18;font:inherit;border-radius:0;flex:0 0 auto}
+#app>section#temple button.tmSlot.on{border-color:#8a5a12;box-shadow:inset 0 0 0 2px #f0b93a}
+#app>section#temple .tmSecRow{display:flex;align-items:center;gap:8px}
+#app>section#temple #tmAuto{margin-left:auto;height:28px;padding:0 10px;font-size:13px;font-weight:700;background:#f4ead2;color:#3b2a18;border:2px solid #6e5234}
+#app>section#temple .tmPickList{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:#e6d6b2;border:2px dashed #6e5234;flex:0 0 auto}
+#app>section#temple .tmPickU{display:flex;align-items:center;gap:6px;padding:4px 6px;background:#f4ead2;color:#3b2a18;border:2px solid #6e5234;font-size:13px;text-align:left}
+#app>section#temple .tmPickU.on{border-color:#8a5a12;background:#f0d58a}
+#app>section#temple .tmPickU.out{grid-column:1/-1;justify-content:center;color:#b03030}
+#app>section#temple .tmPickU img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;background:#d9c49a}
